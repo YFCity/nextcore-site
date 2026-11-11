@@ -1501,6 +1501,8 @@ var LANG = "en";
 
   /* ══ language ══ */
   function detect(){
+    /* ?lang=de aus dem NextCore-Hinweis auf Kundenseiten (badge.js) */
+    try { var ql = new URLSearchParams(location.search).get('lang'); if (ql && I18N[ql]) return ql; } catch(e){}
     try { var saved = localStorage.getItem('nc-lang'); if (saved && I18N[saved]) return saved; } catch(e){}
     var list = navigator.languages || [navigator.language || 'en'];
     for (var i = 0; i < list.length; i++){
@@ -2551,7 +2553,21 @@ var LANG = "en";
      that accepts a JSON or form POST). While it is empty the form still
      works: it composes the same enquiry as a pre-filled mail draft, so the
      page is never a dead end. Paste an endpoint here to switch it over. */
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://nextcore-anfrage.vercel.app/api/anfrage';
+  /* Quelle: ?ref=<domain> kommt vom NextCore-Hinweis (badge.js) auf gebauten Seiten */
+  var REF = (function(){ try { return (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9.\-]/g,'').slice(0,60); } catch(e){ return ''; } })();
+  if (REF){
+    try { if (!sessionStorage.getItem('nc-ref-' + REF)){ sessionStorage.setItem('nc-ref-' + REF, '1');
+      var bq = JSON.stringify({ ref: REF, test: /[?&]test\b/.test(location.search) });
+      if (navigator.sendBeacon) navigator.sendBeacon(FORM_ENDPOINT.replace('/anfrage', '/besuch'), new Blob([bq], { type: 'text/plain' }));
+    } } catch(e){}
+    document.addEventListener('DOMContentLoaded', function(){
+      var ta = document.querySelector('#cform [name="process"]');
+      if (ta && !ta.value) ta.value = (document.documentElement.lang === 'de'
+        ? 'Ich hätte gern eine Website wie ' + REF + '.'
+        : 'I would like a website like ' + REF + '.');
+    });
+  }
 
   (function(){
     var form = document.getElementById('cform');
@@ -2586,6 +2602,7 @@ var LANG = "en";
       d.forEach(function(v, k){ o[k] = v; });
       o.language = LANG;
       o.page = location.href;
+      o.ref = REF;
       return o;
     }
 
