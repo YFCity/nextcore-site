@@ -146,14 +146,29 @@ entity. Both are served by legibility and visible company facts, not atmosphere.
 - **Type** is one self-hosted variable family, Archivo (weight 100–900, width
   62–125%). Width replaces a second typeface: ~114% for display, 100% for text,
   ~78% uppercase for labels. One woff2 (latin) + one (latin-ext), ~90 KB each.
-- **Motion** is CSS only: reveal on scroll (opacity + translate, ease-out-quart),
-  the run-log stepping through its six lines, nothing else. No GSAP, no Lenis,
-  no canvas, no loader. `prefers-reduced-motion` turns all of it off.
+- **Motion**: see Round 2 below. No GSAP, no Lenis, no loader.
+  `prefers-reduced-motion` turns all of it off.
 - **The page is visible without JavaScript.** The EN text is baked into the
   markup at build time; the script only switches language and adds motion.
 - **Company record** (legal name, form, state, address, managing member) is back
   on the home page in `#company`. The EIN stays on `/imprint/` only.
 - `vendor/` and the old font files are no longer referenced by any page.
+
+### Round 2 (2026-11-16): the Core, motion, effects
+
+- **The Core** (hero object) is a Cycles render, not a 3D library: `_build/blender/core.py`
+  (Blender 5.2, rendered on the Mac Studio, 1600x1600, 60 frames, transparent film with
+  a shadow catcher) and `_build/blender/frames.py` (keeps only the contact shadow, crops
+  to the object, writes `core/d/NNN.webp` 920x1220 for desktop and `core/m/NNN.webp`
+  720 wide, 48 of the frames, for phones). Frame 0 is the poster and is preloaded; the other frames load
+  after `load`, coarse to fine, and are drawn into a canvas by scroll position.
+- While the core opens, the hero pins (`.hero.pinned`, height set by the script). No
+  JS or `prefers-reduced-motion`: no pin, the closed core as a still image.
+- Effects rebuilt in plain CSS/JS after aceternity and magicui originals (21st.dev needs
+  a login): spotlight cards (systems, panels), border beam (run log), animated grid
+  cells (hero), marquee of the real service names, magnetic primary buttons, headline
+  word reveal, blur-in reveals, process line that draws itself, scroll hairline.
+- Still no third-party requests. Everything above is self-hosted.
 
 ### Building index.html
 

@@ -25,6 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/logo.png">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/core/m/000.webp" imagesrcset="/core/m/000.webp 720w, /core/d/000.webp 920w" imagesizes="(min-width:1040px) 480px, 84vw" fetchpriority="high">
 <script type="application/ld+json">
 {{LD_ORG}}
 </script>
@@ -139,9 +140,10 @@ header.scrolled{border-bottom-color:var(--line)}
 .drawer-langs{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
 
 /* ═══ HERO ══════════════════════════════════════════════════════════ */
-.hero{position:relative;padding:clamp(36px,7vw,96px) 0 clamp(48px,7vw,88px);isolation:isolate}
+.hero{position:relative}
+.hero-pin{position:relative;isolation:isolate;padding:clamp(36px,7vw,96px) 0 clamp(40px,6vw,72px)}
 /* engineering paper: a faint ruled grid, faded out with a mask. No blur. */
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.55;-webkit-mask-image:radial-gradient(120% 90% at 85% 0%,#000 0%,transparent 62%);mask-image:radial-gradient(120% 90% at 85% 0%,#000 0%,transparent 62%)}
+.hero-pin::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.55;-webkit-mask-image:radial-gradient(120% 90% at 85% 0%,#000 0%,transparent 62%);mask-image:radial-gradient(120% 90% at 85% 0%,#000 0%,transparent 62%)}
 .hero-grid{display:grid;gap:clamp(40px,6vw,72px)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--clay);flex:none}
@@ -164,12 +166,11 @@ h1,h2{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}
   .keyfacts dd{margin-top:8px;font-size:1.1875rem}
 }
 @media (min-width:1040px){
-  .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
-  .runlog{margin-top:58px}
+  .hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}
 }
 
 /* run log: the one illustration on the page, drawn as a spec, not as art */
-.runlog{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(60,40,25,.28);overflow:hidden}
+.runlog{position:relative;margin:clamp(28px,4vw,40px) 0 0;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(60,40,25,.28);overflow:hidden}
 .runlog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--paper-2)}
 .runlog-bar .label{color:var(--ink-2)}
 .state{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-label);font-weight:650;font-stretch:78%;letter-spacing:.07em;text-transform:uppercase;color:var(--ok)}
@@ -352,20 +353,116 @@ footer p{max-width:80ch;margin-top:6px}
 .mbar.on{transform:none}
 @media (min-width:1040px){.mbar{display:none}}
 
+
+/* ═══ ROUND 2: core, motion, effects ═══════════════════════════════════
+   The Core is a Cycles render on transparent film (only its contact shadow
+   is in the image), so the paper of the page shows through. */
+.hero-copy{position:relative;z-index:2}
+.hero-grid>.core{order:-1}
+.core{position:relative;z-index:1;aspect-ratio:920/1220;pointer-events:none;width:min(70vw,340px);margin:-26px auto 30px}
+/* a pool of studio light behind the object */
+.core::before{content:"";position:absolute;left:-12%;right:-12%;top:6%;bottom:12%;border-radius:50%;background:radial-gradient(closest-side,#FDFBF8 0%,color-mix(in srgb,#FDFBF8 55%,transparent) 45%,transparent 100%);z-index:-1}
+.core-poster,.core-canvas{position:absolute;inset:0;width:100%;height:100%}
+.core-canvas{opacity:0}
+.core.live .core-canvas{opacity:1}
+.core.live .core-poster{visibility:hidden}
+/* crop marks + readout: the frame of a product plate */
+.crop{position:absolute;width:16px;height:16px;border:0 solid var(--ink-3);opacity:.6}
+.c1{left:0;top:4%;border-left-width:1px;border-top-width:1px}
+.c2{right:0;top:4%;border-right-width:1px;border-top-width:1px}
+.c3{left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
+.c4{right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
+.core-read{position:absolute;left:0;right:0;bottom:-28px;display:flex;justify-content:space-between;gap:12px}
+.core-read .label{color:var(--ink-3);font-size:.6875rem}
+.core-read b{color:var(--clay-ink);font-weight:700;display:inline-block;min-width:4ch;text-align:right}
+@media (min-width:1040px){
+  .hero-grid>.core{order:0}
+  .core{width:auto;height:min(68vh,740px);margin:0 0 0 auto}
+}
+@media (max-width:1039px){.hero-grid{gap:4px}.hero-cells{display:none}.hero-pin{padding-top:clamp(20px,5vw,40px)}}
+/* the hero pins while the core opens (height set by the script: content + extra scroll).
+   Desktop with enough height: a full-screen stage. Phones: core and headline stay put. */
+.js .hero.pinned .hero-pin{position:sticky;top:68px}
+@media (min-width:1040px) and (min-height:700px){
+  .js .hero.pinned .hero-pin{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2vh,28px) 0}
+  .js .hero.pinned .keyfacts{margin-top:clamp(12px,3vh,40px)}
+  .js .hero.pinned h1{font-size:min(var(--t-h1),7.4vh)}
+  .js .hero.pinned .lede{margin-top:clamp(14px,2.4vh,30px)}
+}
+/* animated grid: cells on the hero's 56px ruling light up and fade (after magicui "animated grid pattern") */
+.hero-cells{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(110% 80% at 80% 10%,#000 0%,transparent 65%);mask-image:radial-gradient(110% 80% at 80% 10%,#000 0%,transparent 65%)}
+.hero-cells i{position:absolute;width:55px;height:55px;background:var(--clay);opacity:0;transition:opacity 1.6s var(--ease)}
+.hero-cells i.on{opacity:.13}
+
+/* intro: one orchestrated start (eyebrow, headline word by word, lede, actions, core, facts) */
+@keyframes intro{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+@keyframes wordUp{from{transform:translateY(108%) rotate(2deg)}}
+@keyframes coreIn{from{opacity:0;transform:translateY(28px) scale(.95);filter:blur(14px)}}
+.js [data-intro]{animation:intro .9s var(--ease-x) both;animation-delay:calc(var(--i,0)*85ms + 120ms)}
+.js h1:not(.split){animation:intro 1s var(--ease-x) both .18s}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 -.02em -.1em}
+h1 .w>span{display:inline-block;animation:wordUp 1.05s var(--ease-x) both;animation-delay:calc(var(--i)*55ms + 160ms)}
+.js .core{animation:coreIn 1.5s var(--ease-x) both .25s}
+
+/* marquee of the real service names */
+.marq{margin-top:clamp(8px,2vw,24px);border-block:1px solid var(--line);overflow:hidden;padding:clamp(14px,2vw,22px) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;width:max-content;animation:marq 60s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq ul{display:flex;flex:none}
+.marq li{display:flex;align-items:center;white-space:nowrap;font-size:clamp(1.25rem,.9rem + 1.6vw,2.25rem);font-weight:520;font-stretch:112%;letter-spacing:-.025em;color:var(--ink)}
+.marq li:nth-child(even){color:var(--ink-3);font-weight:380}
+.marq li::after{content:"";width:7px;height:7px;margin:0 clamp(20px,2.6vw,40px);background:var(--clay);transform:rotate(45deg);flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* scroll progress: a clay hairline under the header */
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--clay);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
+
+/* spotlight (after aceternity "card spotlight"): a soft clay light follows the pointer, the border catches it */
+[data-spot]{position:relative;isolation:isolate}
+[data-spot]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s var(--ease);background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--clay) 11%,transparent),transparent 65%)}
+[data-spot]::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--clay),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+[data-spot]:hover::after,[data-spot]:hover::before{opacity:1}
+.sys li[data-spot]{padding-inline:16px;margin-inline:-16px}
+.sys li[data-spot]::after{border-radius:14px;inset:6px 0}
+.sys li[data-spot]::before{display:none}
+
+/* border beam on the run log (after magicui "border beam") */
+@property --beam{syntax:"<angle>";inherits:false;initial-value:0deg}
+.runlog::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--beam),transparent 0 70%,color-mix(in srgb,var(--clay) 70%,transparent) 84%,var(--clay) 88%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam 7s linear infinite}
+@keyframes beam{to{--beam:360deg}}
+
+/* hover micro-interactions */
+.svc li h3,.prin li h3{transition:transform .4s var(--ease-x)}
+.svc li:hover h3,.prin li:hover h3{transform:translateX(6px)}
+.svc .n{transition:color .3s var(--ease)}
+.svc li{position:relative}
+.svc li::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--clay);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease-x)}
+.svc li:hover::after{transform:scaleX(1)}
+.step .dot{transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .4s var(--ease-x)}
+.step:hover .dot{background:var(--clay);border-color:var(--clay);transform:scale(1.12)}
+.chip{transition:background-color .25s var(--ease),color .25s var(--ease)}
+.sys li:hover .chip{background:var(--clay-tint);color:var(--ink)}
+[data-mag]{will-change:transform}
+/* the process line draws itself once the steps arrive */
+.js .step::before{transform:scaleY(0);transform-origin:50% 0;transition:transform 1.1s var(--ease-x) calc(var(--d,0ms) + 250ms)}
+.js .step.in::before{transform:none}
+@media (min-width:900px){.js .step::before{transform:scaleX(0);transform-origin:0 50%}}
+
 /* ═══ REVEAL ════════════════════════════════════════════════════════
    Content is visible without JS; the .js class opts into the motion. */
-.js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .8s var(--ease-x);transition-delay:var(--d,0ms)}
-.js [data-reveal].in{opacity:1;transform:none}
+.js [data-reveal]{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .8s var(--ease),transform .9s var(--ease-x),filter .8s var(--ease);transition-delay:var(--d,0ms)}
+.js [data-reveal].in{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .js [data-reveal]{opacity:1;transform:none;filter:none;transition:none}
+  .marq-track{animation:none}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
 
 /* ═══ PRINT ═════════════════════════════════════════════════════════ */
 @media print{
   :root{--paper:#fff;--paper-2:#fff;--night:#fff;--night-ink:#111;--night-ink-2:#333}
-  header,.drawer,.mbar,.actions,.hero::before,.runlog,.cform,.copy,.howcta .btn,.sysnote .btn,.skip{display:none!important}
+  header,.drawer,.mbar,.actions,.hero-pin::before,.runlog,.core,.marq,.hero-cells,.cform,.copy,.howcta .btn,.sysnote .btn,.skip{display:none!important}
   body{font-size:10.5pt}
   section{padding-top:28pt;break-inside:auto}
   .sec-head{position:static}
@@ -426,46 +523,50 @@ footer p{max-width:80ch;margin-top:6px}
 
 <main id="main">
 
-  <!-- ═══ HERO ═══ -->
+  <!-- ═══ HERO ═══
+       The Core: a Blender render (_build/blender/core.py), 60 frames scrubbed by scroll.
+       Frame 0 is the poster (preloaded); the sequence loads after the page has loaded. -->
   <div class="hero" id="hero">
+    <div class="hero-pin" id="heroPin">
+    <div class="hero-cells" id="cells" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-grid">
-        <div>
-          <p class="eyebrow label" data-i18n="hero.eyebrow">{{hero.eyebrow}}</p>
-          <h1 data-i18n-html data-i18n="hero.h1">{{hero.h1}}</h1>
+        <div class="hero-copy">
+          <p class="eyebrow label" data-intro style="--i:0" data-i18n="hero.eyebrow">{{hero.eyebrow}}</p>
+          <h1 id="h1" data-i18n-html data-i18n="hero.h1">{{hero.h1}}</h1>
           <!-- Business description: word for word identical with every account application. Do not edit. -->
-          <p class="lede" data-i18n-html data-i18n="hero.lede">{{hero.lede}}</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#contact"><span data-i18n="hero.cta">{{hero.cta}}</span>
+          <p class="lede" data-intro style="--i:4" data-i18n-html data-i18n="hero.lede">{{hero.lede}}</p>
+          <div class="actions" data-intro style="--i:5">
+            <a class="btn btn-primary" data-mag href="#contact"><span data-i18n="hero.cta">{{hero.cta}}</span>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-quiet" href="#systems" data-i18n="hero.cta2">{{hero.cta2}}</a>
           </div>
-          <p class="hero-note" data-i18n="hero.note">{{hero.note}}</p>
+          <p class="hero-note" data-intro style="--i:6" data-i18n="hero.note">{{hero.note}}</p>
         </div>
 
-        <figure class="runlog" aria-labelledby="runlogNote" style="margin:0">
-          <div class="runlog-bar">
-            <span class="label" data-i18n="panel.title">{{panel.title}}</span>
-            <span class="state" aria-hidden="true"><i></i><span data-i18n="panel.state">{{panel.state}}</span></span>
-          </div>
-          <ol class="trace" id="trace">
-            <li><span class="idx num">00</span><span data-i18n="trace.0">{{trace.0}}</span><span class="tag" data-i18n="trace.0t">{{trace.0t}}</span></li>
-            <li><span class="idx num">01</span><span data-i18n="trace.1">{{trace.1}}</span><span class="tag" data-i18n="trace.1t">{{trace.1t}}</span></li>
-            <li><span class="idx num">02</span><span data-i18n="trace.2">{{trace.2}}</span><span class="tag" data-i18n="trace.2t">{{trace.2t}}</span></li>
-            <li><span class="idx num">03</span><span data-i18n="trace.3">{{trace.3}}</span><span class="tag" data-i18n="trace.3t">{{trace.3t}}</span></li>
-            <li><span class="idx num">04</span><span data-i18n="trace.4">{{trace.4}}</span><span class="tag" data-i18n="trace.4t">{{trace.4t}}</span></li>
-            <li><span class="idx num">05</span><span data-i18n="trace.5">{{trace.5}}</span><span class="tag" data-i18n="trace.5t">{{trace.5t}}</span></li>
-          </ol>
-          <figcaption class="runlog-note" id="runlogNote" data-i18n="panel.note">{{panel.note}}</figcaption>
-        </figure>
+        <div class="core" id="core" aria-hidden="true">
+          <i class="crop c1"></i><i class="crop c2"></i><i class="crop c3"></i><i class="crop c4"></i>
+          <img class="core-poster" id="corePoster" src="/core/m/000.webp" srcset="/core/m/000.webp 720w, /core/d/000.webp 920w" sizes="(min-width:1040px) 480px, 84vw" width="920" height="1220" alt="" fetchpriority="high" decoding="async">
+          <canvas class="core-canvas" id="coreCanvas"></canvas>
+          <div class="core-read"><span class="label">NC&middot;01</span><span class="label"><span data-i18n="core.open">{{core.open}}</span> <b class="num" id="coreRead">0%</b></span></div>
+        </div>
       </div>
 
       <dl class="keyfacts">
-        <div><dt class="label" data-i18n="kf.1k">{{kf.1k}}</dt><dd data-i18n="kf.1v">{{kf.1v}}</dd></div>
-        <div><dt class="label" data-i18n="kf.2k">{{kf.2k}}</dt><dd data-i18n="kf.2v">{{kf.2v}}</dd></div>
-        <div><dt class="label" data-i18n="kf.3k">{{kf.3k}}</dt><dd data-i18n="kf.3v">{{kf.3v}}</dd></div>
+        <div data-intro style="--i:7"><dt class="label" data-i18n="kf.1k">{{kf.1k}}</dt><dd data-i18n="kf.1v">{{kf.1v}}</dd></div>
+        <div data-intro style="--i:8"><dt class="label" data-i18n="kf.2k">{{kf.2k}}</dt><dd data-i18n="kf.2v">{{kf.2v}}</dd></div>
+        <div data-intro style="--i:9"><dt class="label" data-i18n="kf.3k">{{kf.3k}}</dt><dd data-i18n="kf.3v">{{kf.3v}}</dd></div>
       </dl>
+    </div>
+    </div>
+  </div>
+
+  <!-- marquee: the real service and system names, nothing invented. Decorative duplicate of the lists below. -->
+  <div class="marq" aria-hidden="true">
+    <div class="marq-track">
+      <ul><li data-i18n="svc.1h">{{svc.1h}}</li><li data-i18n="sys.1h">{{sys.1h}}</li><li data-i18n="svc.2h">{{svc.2h}}</li><li data-i18n="sys.2h">{{sys.2h}}</li><li data-i18n="svc.3h">{{svc.3h}}</li><li data-i18n="sys.3h">{{sys.3h}}</li><li data-i18n="sys.4h">{{sys.4h}}</li><li data-i18n="sys.5h">{{sys.5h}}</li><li data-i18n="sys.6h">{{sys.6h}}</li></ul>
+      <ul><li data-i18n="svc.1h">{{svc.1h}}</li><li data-i18n="sys.1h">{{sys.1h}}</li><li data-i18n="svc.2h">{{svc.2h}}</li><li data-i18n="sys.2h">{{sys.2h}}</li><li data-i18n="svc.3h">{{svc.3h}}</li><li data-i18n="sys.3h">{{sys.3h}}</li><li data-i18n="sys.4h">{{sys.4h}}</li><li data-i18n="sys.5h">{{sys.5h}}</li><li data-i18n="sys.6h">{{sys.6h}}</li></ul>
     </div>
   </div>
 
@@ -494,6 +595,21 @@ footer p{max-width:80ch;margin-top:6px}
         <p class="label"><b class="num">02</b><span data-i18n="nav.systems">{{nav.systems}}</span></p>
         <h2 id="h-systems" data-reveal data-i18n="sys.h">{{sys.h}}</h2>
         <p class="sub" data-reveal style="--d:80ms" data-i18n="sys.sub">{{sys.sub}}</p>
+        <figure class="runlog" data-reveal style="--d:140ms" aria-labelledby="runlogNote">
+        <div class="runlog-bar">
+          <span class="label" data-i18n="panel.title">{{panel.title}}</span>
+          <span class="state" aria-hidden="true"><i></i><span data-i18n="panel.state">{{panel.state}}</span></span>
+        </div>
+        <ol class="trace" id="trace">
+          <li><span class="idx num">00</span><span data-i18n="trace.0">{{trace.0}}</span><span class="tag" data-i18n="trace.0t">{{trace.0t}}</span></li>
+          <li><span class="idx num">01</span><span data-i18n="trace.1">{{trace.1}}</span><span class="tag" data-i18n="trace.1t">{{trace.1t}}</span></li>
+          <li><span class="idx num">02</span><span data-i18n="trace.2">{{trace.2}}</span><span class="tag" data-i18n="trace.2t">{{trace.2t}}</span></li>
+          <li><span class="idx num">03</span><span data-i18n="trace.3">{{trace.3}}</span><span class="tag" data-i18n="trace.3t">{{trace.3t}}</span></li>
+          <li><span class="idx num">04</span><span data-i18n="trace.4">{{trace.4}}</span><span class="tag" data-i18n="trace.4t">{{trace.4t}}</span></li>
+          <li><span class="idx num">05</span><span data-i18n="trace.5">{{trace.5}}</span><span class="tag" data-i18n="trace.5t">{{trace.5t}}</span></li>
+        </ol>
+        <figcaption class="runlog-note" id="runlogNote" data-i18n="panel.note">{{panel.note}}</figcaption>
+      </figure>
       </div>
       <div>
         <ol class="sys">
@@ -785,6 +901,125 @@ var LANG = "en";
     for (var r2 = 0; r2 < revs.length; r2++) io.observe(revs[r2]);
   }
 
+  /* ═══ headline, word by word (after the language is applied; a later switch just swaps the text) ═══ */
+  var h1 = document.getElementById('h1');
+  if (h1 && !reduce){
+    var wi = 0, frag = document.createDocumentFragment();
+    var wrapText = function(text, parent){
+      text.split(/(\s+)/).forEach(function(part){
+        if (!part) return;
+        if (/^\s+$/.test(part)){ parent.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span'), inner = document.createElement('span');
+        w.className = 'w'; inner.textContent = part; inner.style.setProperty('--i', wi++);
+        w.appendChild(inner); parent.appendChild(w);
+      });
+    };
+    Array.prototype.slice.call(h1.childNodes).forEach(function(n){
+      if (n.nodeType === 3) wrapText(n.textContent, frag);
+      else if (n.nodeType === 1){ var c = n.cloneNode(false); wrapText(n.textContent, c); frag.appendChild(c); }
+    });
+    h1.textContent = ''; h1.appendChild(frag); h1.classList.add('split');
+  }
+
+  /* ═══ spotlight on systems and panels, magnetic primary buttons (fine pointers only) ═══ */
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine){
+    Array.prototype.forEach.call(document.querySelectorAll('.sys li, .panel'), function(el){
+      el.setAttribute('data-spot', '');
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    if (!reduce) Array.prototype.forEach.call(document.querySelectorAll('[data-mag], .nav .btn-primary, #fsubmit, .howcta .btn-primary'), function(el){
+      el.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1), background-color .2s, color .2s, border-color .2s';
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = 'translate(' + (dx * 0.18).toFixed(1) + 'px,' + (dy * 0.3).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+    });
+  }
+
+  /* ═══ animated grid: single cells of the ruling light up and fade ═══ */
+  var cells = document.getElementById('cells');
+  if (cells && !reduce){
+    var pool = [], ci = 0;
+    for (var q = 0; q < 10; q++){ var cel = document.createElement('i'); cells.appendChild(cel); pool.push(cel); }
+    setInterval(function(){
+      if (document.hidden) return;
+      var el = pool[ci++ % pool.length];
+      if (el.classList.contains('on')){ el.classList.remove('on'); return; }
+      var cols = Math.floor(cells.clientWidth / 56), rows = Math.floor(Math.min(cells.clientHeight, 820) / 56);
+      var x = Math.floor(cols * 0.3 + Math.random() * cols * 0.7), y = Math.floor(Math.random() * rows * 0.75);
+      el.style.left = (x * 56 + 1) + 'px'; el.style.top = (y * 56 + 1) + 'px';
+      el.classList.add('on');
+    }, 420);
+  }
+
+  /* ═══ the Core: 60 rendered frames, scrubbed by scroll ═══
+     Desktop (tall enough): the hero pins and the core opens over the extra scroll.
+     Elsewhere: it opens while it passes through the viewport. Frames load after
+     the page has loaded, coarse to fine (every 8th, 4th, 2nd, then the rest). */
+  var core = document.getElementById('core'), cv = document.getElementById('coreCanvas'), readout = document.getElementById('coreRead');
+  var hero0 = document.getElementById('hero'), pin = document.getElementById('heroPin');
+  if (core && cv && cv.getContext && !reduce){
+    var N, frames = [], drawn = -1, rafId = 0, ctx = cv.getContext('2d');
+    var big = window.matchMedia('(min-width: 1040px)').matches && !window.matchMedia('(pointer: coarse)').matches;
+    var dir = big ? '/core/d/' : '/core/m/'; N = big ? 60 : 48;
+    var pinMQ = window.matchMedia('(min-width: 1040px) and (min-height: 700px)');
+    hero0.classList.add('pinned');
+    var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+    /* the hero is as tall as its pinned content plus the scroll it takes to open the core.
+       Recomputed only when the width changes, so a phone's collapsing URL bar does not make it jump. */
+    var lastW = 0;
+    var sizeHero = function(){
+      if (window.innerWidth === lastW) return; lastW = window.innerWidth;
+      hero0.style.height = '';
+      hero0.style.height = (pin.offsetHeight + Math.round(window.innerHeight * (pinMQ.matches ? 0.9 : 0.6))) + 'px';
+    };
+    sizeHero();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastW = 0; sizeHero(); ask(); });
+    var progress = function(){
+      var y = window.scrollY || window.pageYOffset, range = hero0.offsetHeight - pin.offsetHeight;
+      return range > 0 ? clamp(y / range) : 0;
+    };
+    var draw = function(){
+      rafId = 0;
+      var p = progress(), i = Math.round(p * (N - 1));
+      readout.textContent = Math.round(p * 100) + '%';
+      var k = -1;
+      for (var d = 0; d < N; d++){ if (frames[i - d]){ k = i - d; break; } if (frames[i + d]){ k = i + d; break; } }
+      if (k < 0) return;
+      var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+      if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; drawn = -1; }
+      if (k === drawn) return;
+      ctx.clearRect(0, 0, W, H); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(frames[k], 0, 0, W, H); drawn = k;
+      if (!core.classList.contains('live')) core.classList.add('live');
+    };
+    var ask = function(){ if (!rafId) rafId = requestAnimationFrame(draw); };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', function(){ sizeHero(); ask(); });
+    ask();
+    var loadAll = function(){
+      var order = [];
+      [8, 4, 2, 1].forEach(function(st){ for (var j = 0; j < N; j += st) if (order.indexOf(j) < 0) order.push(j); });
+      if (order.indexOf(N - 1) < 0) order.push(N - 1);
+      var at = 0;
+      var stream = function(){
+        if (at >= order.length) return;
+        var j = order[at++], img = new Image();
+        img.decoding = 'async';
+        img.onload = function(){ (img.decode ? img.decode() : Promise.resolve()).catch(function(){}).then(function(){ frames[j] = img; ask(); stream(); }); };
+        img.onerror = stream;
+        img.src = dir + (j < 10 ? '00' : '0') + j + '.webp';
+      };
+      for (var t = 0; t < 4; t++) stream();
+    };
+    var later = function(){ (window.requestIdleCallback || function(f){ setTimeout(f, 300); })(loadAll, { timeout: 1500 }); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+  }
+
   /* ═══ header border, nav spy, mobile action bar ═══ */
   var hdr = document.getElementById('hdr');
   var mbar = document.getElementById('mbar');
@@ -792,7 +1027,11 @@ var LANG = "en";
   var contact = document.getElementById('contact');
   var heroGone = false, contactIn = false;
   function syncBar(){ var on = heroGone && !contactIn; mbar.classList.toggle('on', on); }
-  function onScroll(){ hdr.classList.toggle('scrolled', window.scrollY > 8); }
+  function onScroll(){
+    hdr.classList.toggle('scrolled', window.scrollY > 8);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    hdr.style.setProperty('--sp', max > 0 ? (window.scrollY / max).toFixed(4) : 0);
+  }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(en){ heroGone = !en[0].isIntersecting; syncBar(); }, { threshold: 0 }).observe(hero);
