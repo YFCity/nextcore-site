@@ -1,0 +1,125 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nextcore-technologies.com/#org",
+      "name": "NextCore Technologies Limited Liability Company",
+      "legalName": "NextCore Technologies Limited Liability Company",
+      "alternateName": "NextCore",
+      "url": "https://nextcore-technologies.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://nextcore-technologies.com/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "support@nextcore-technologies.com",
+      "telephone": "+1-757-906-8562",
+      "description": "NextCore builds and operates AI agents and automations for small and mid-sized companies. Engagements run as build projects and monthly retainers. All work is performed remotely.",
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Delaware, United States"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "131 Continental Dr, Suite 305",
+        "addressLocality": "Newark",
+        "addressRegion": "DE",
+        "postalCode": "19713",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "support@nextcore-technologies.com",
+        "telephone": "+1-757-906-8562",
+        "availableLanguage": [
+          "en",
+          "de"
+        ]
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Place",
+          "name": "European Union"
+        }
+      ],
+      "knowsAbout": [
+        "AI agents",
+        "Workflow automation",
+        "Business process automation",
+        "Document generation",
+        "AI operations"
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://delucalegacy.com/#mario",
+        "name": "Mario De Luca",
+        "url": "https://delucalegacy.com/",
+        "sameAs": [
+          "https://delucalegacy.com/",
+          "https://www.linkedin.com/in/mariodeluca-realsalesgenius/",
+          "https://www.youtube.com/@realsalesgenius",
+          "https://x.com/realsalesgenius",
+          "https://www.instagram.com/realsalesgenius/",
+          "https://www.tiktok.com/@realsalesgenius"
+        ]
+      },
+      "employee": {
+        "@id": "https://delucalegacy.com/#mario"
+      },
+      "sameAs": [
+        "https://delucalegacy.com/"
+      ],
+      "image": "https://nextcore-technologies.com/og.png",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI agent build",
+              "description": "We design and build the agent: what it is allowed to do, what it must never do, which tools it can reach, and how it reports back. Delivered inside your existing stack, not as another product your team has to learn."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Workflow automation",
+              "description": "Enquiry handling, follow-up, document generation, research and reporting. Anything made of repeatable steps becomes a process that runs without someone starting it."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Operation & maintenance",
+              "description": "Models change, interfaces change, business rules change. On a retainer we keep the systems running and adjust them, so they still work in twelve months."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nextcore-technologies.com/#website",
+      "url": "https://nextcore-technologies.com/",
+      "name": "NextCore Technologies",
+      "inLanguage": [
+        "en",
+        "de"
+      ],
+      "publisher": {
+        "@id": "https://nextcore-technologies.com/#org"
+      }
+    }
+  ]
+}
