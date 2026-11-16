@@ -186,6 +186,20 @@ entity. Both are served by legibility and visible company facts, not atmosphere.
 - Section headlines rise word by word; FAQ answers open with height where supported.
 - Glow lines of the Core re-rendered in a deeper terracotta (`--glow`, `--g0`, `--g1`).
 
+### Round 4 (2026-11-16): hero fix, dark theme
+
+- **Hero fix.** In round 3 the hero core stayed at "Open 0 %". The frame painter was
+  called `paint`, and the run-log code further down declares `function paint()` inside an
+  `if` block. In sloppy mode that block-level declaration overwrites the outer `var
+  paint` when the block runs, so every scroll repainted the run log instead of the core.
+  Now `paintCore` / `paintTrace`. Keep names unique inside the main IIFE.
+- **Dark theme.** Toggle in the header (`#themeBtn`), choice in `localStorage` under
+  `nc-theme` (try/catch), otherwise `prefers-color-scheme`. Set by an inline script in
+  `<head>` before the first paint, so there is no flash. Dark tokens are defined twice:
+  `:root[data-theme="dark"]` and, for visitors without JS, under the media query. The
+  renders stay as they are: their contact shadow is black with alpha and reads as a soft
+  shadow on anthracite. The dial stays a light ceramic disc. Legal pages are light only.
+
 ### Building index.html
 
 `node _build/build.mjs` generates `index.html` from `_build/index.tpl.html` plus

@@ -173,7 +173,8 @@
   "f.processph": "e.g. Every enquiry from our website is typed into the CRM by hand and answered the next morning.",
   "f.errlink": "Send it by email instead",
   "foot.entity": "NextCore Technologies Limited Liability Company · State of Delaware, USA · Managing member: Mario De Luca",
-  "core.open": "Open"
+  "core.open": "Open",
+  "theme.label": "Dark mode"
  },
  "de": {
   "meta.title": "NextCore Technologies | KI-Agenten und Automatisierung für Unternehmen",
@@ -349,6 +350,7 @@
   "f.processph": "z. B. Jede Anfrage von der Website wird von Hand ins CRM übertragen und am nächsten Morgen beantwortet.",
   "f.errlink": "Stattdessen per E-Mail senden",
   "foot.entity": "NextCore Technologies Limited Liability Company · Bundesstaat Delaware, USA · Geschäftsführender Gesellschafter: Mario De Luca",
-  "core.open": "Offen"
+  "core.open": "Offen",
+  "theme.label": "Dunkelmodus"
  }
 }
