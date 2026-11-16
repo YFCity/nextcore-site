@@ -456,8 +456,7 @@ h3{font-size:var(--t-h3);font-weight:620;font-stretch:104%;letter-spacing:-.012e
 .record dd{margin:0;font-weight:550;line-height:1.45}
 @media (min-width:520px){.record dl>div{grid-template-columns:150px 1fr;gap:16px}}
 .record .more{margin-top:16px;font-size:var(--t-small)}
-.founder{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start}
-.founder img{width:96px;height:120px;object-fit:cover;object-position:50% 12%;border-radius:var(--r);background:var(--paper-2)}
+.founder{display:grid;grid-template-columns:118px 1fr;gap:26px;align-items:center}
 .founder h3{margin-top:4px}
 .founder p{margin-top:8px;color:var(--ink-2);font-size:var(--t-small)}
 .founder .tlink{display:inline-block;margin-top:10px;font-size:var(--t-small)}
@@ -579,7 +578,7 @@ footer p{max-width:80ch;margin-top:6px}
 @media (min-width:1040px) and (min-height:700px){
   .js .hero.pinned .hero-pin{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2vh,28px) 0}
   .js .hero.pinned .keyfacts{margin-top:clamp(12px,3vh,40px)}
-  .js .hero.pinned h1{font-size:min(var(--t-h1),7.4vh)}
+  .js .hero.pinned h1{font-size:min(var(--t-h1),6.6vh)}
   .js .hero.pinned .lede{margin-top:clamp(14px,2.4vh,30px)}
 }
 /* animated grid: cells on the hero's 56px ruling light up and fade (after magicui "animated grid pattern") */
@@ -641,6 +640,92 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5
 .js .step.in::before{transform:none}
 @media (min-width:900px){.js .step::before{transform:scaleX(0);transform-origin:0 50%}}
 
+
+/* ═══ ROUND 3: every section gets its moment ══════════════════════════ */
+:root{interpolate-size:allow-keywords}
+/* rendered objects (24-frame turn in one strip, scrubbed by scroll) */
+.obj{display:block;aspect-ratio:1;background:no-repeat 0 0/2400% 100%;pointer-events:none;transition:transform .6s var(--ease-x)}
+.svc li{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"o n" "o h" "p p";align-items:center;column-gap:14px}
+.svc .obj{grid-area:o;width:104px;margin:-10px 0 -10px -8px}
+.svc .n{grid-area:n;grid-row:auto;align-self:end}
+.svc h3{grid-area:h;align-self:start}
+.svc p{grid-area:p;margin-top:6px}
+@media (min-width:760px){
+  .svc li{grid-template-columns:150px 48px minmax(0,1fr);grid-template-areas:"o n h" "o . p";row-gap:8px;padding:26px 0 30px}
+  .svc .obj{width:150px;margin:-14px 0 -14px -6px}
+  .svc .n,.svc h3{align-self:end}
+  .svc h3{font-size:clamp(1.25rem,1rem + .8vw,1.75rem);font-stretch:108%;letter-spacing:-.02em}
+  .svc p{margin-top:0;align-self:start}
+}
+.svc li:hover .obj,.sys li:hover .obj{transform:translateY(-6px) scale(1.03)}
+.sys .obj{width:132px;margin:-6px 0 -2px -10px}
+.sys li{position:relative}
+
+/* how we work: a dial and one step at a time */
+.how-stage{margin-top:clamp(36px,5vw,56px)}
+.dial{display:none}
+.how-live .how-stage{position:relative}
+.how-live .how-pin{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);display:grid;align-content:start;justify-items:center;padding-top:clamp(16px,4svh,40px);gap:clamp(18px,4vh,36px)}
+.how-live .dial{display:block;position:relative;width:min(70vw,34svh,520px);aspect-ratio:1}
+.dial::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFFDFA 0%,#F3EEE7 46%,#E4DCD1 100%);box-shadow:0 42px 70px -34px rgba(60,40,25,.42),inset 0 -10px 24px rgba(60,40,25,.08),inset 0 2px 0 #fff}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial-ticks line{stroke:var(--ink-3);stroke-width:1;opacity:.55}
+.dial-ticks line.long{stroke:var(--ink);opacity:.9;stroke-width:1.3}
+.dial-track{fill:none;stroke:var(--line-2);stroke-width:1}
+.dial-arc{fill:none;stroke:var(--clay);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;transform:rotate(-90deg);transform-origin:200px 200px}
+.dial-spin{transform-origin:200px 200px}
+.dial-inner{fill:none;stroke:var(--ink-3);stroke-opacity:.35;stroke-width:1;stroke-dasharray:1.5 7}
+.dial-bead{fill:var(--clay)}
+.dial-nodes circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.3;transition:fill .4s var(--ease),stroke .4s var(--ease)}
+.dial-nodes circle.on{fill:var(--clay);stroke:var(--clay)}
+.dial-c{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center}
+.dial-c b{font-size:clamp(4rem,2rem + 7vw,8.5rem);font-weight:280;font-stretch:120%;line-height:.85;letter-spacing:-.06em;color:var(--ink)}
+.dial-c b.tick{animation:dialTick .7s var(--ease-x)}
+.dial-c .label{color:var(--clay-ink)}
+@keyframes dialTick{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+.how-live .how-pin .steps{display:block;position:relative;justify-self:stretch;width:100%;max-width:560px;height:clamp(230px,34svh,300px)}
+.how-live .how-pin .steps .step{position:absolute;left:0;right:0;top:0;padding:0;opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity .55s var(--ease),transform .7s var(--ease-x),filter .55s var(--ease);pointer-events:none}
+.how-live .how-pin .steps .step.past{transform:translateY(-26px)}
+.how-live .how-pin .steps .step.cur{opacity:1;transform:none;filter:none;pointer-events:auto}
+.how-live .how-pin .steps .step::before,.how-live .how-pin .steps .step .dot{display:none}
+.how-live .how-pin .steps .step h3{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.5rem);font-stretch:110%;letter-spacing:-.025em;line-height:1.08}
+.how-live .how-pin .steps .step p{font-size:var(--t-lede);max-width:44ch;margin:12px 0 0}
+.how-live .how-pin .steps .step .tagline{display:none}
+@media (min-width:900px){
+  .how-live .how-pin{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;padding-top:0;align-items:center;gap:clamp(40px,6vw,96px)}
+  .how-live .dial{width:min(40vw,62svh,540px);justify-self:end}
+  .how-live .how-pin .steps{justify-self:start;height:clamp(240px,30svh,300px)}
+}
+
+/* founder: portrait in an arch, a bead on an orbit */
+.fd-pic{position:relative;width:118px}
+.fd-pic img{width:118px;height:158px;object-fit:cover;object-position:50% 12%;border-radius:999px 999px 16px 16px;background:var(--paper-2);box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--line-2),0 26px 40px -24px rgba(60,40,25,.5);transition:transform .8s var(--ease-x)}
+.founder:hover .fd-pic img{transform:translateY(-4px)}
+.fd-orbit{position:absolute;left:-32%;width:164%;top:50%;transform:translateY(-50%) rotate(-16deg);overflow:visible;pointer-events:none}
+.fd-orbit ellipse{fill:none;stroke:var(--clay-ink);stroke-opacity:.5;stroke-width:.9}
+.fd-bead{fill:var(--clay)}
+.founder h3{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);font-stretch:112%;letter-spacing:-.025em;line-height:1.05}
+@media (min-width:520px){.founder{grid-template-columns:150px 1fr}.fd-pic,.fd-pic img{width:150px}.fd-pic img{height:200px}}
+
+/* faq: answers open with height, not a jump (where the browser can) */
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .55s var(--ease-x),content-visibility .55s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+.faq summary span{transition:transform .4s var(--ease-x)}
+.faq summary:hover span{transform:translateX(6px)}
+
+/* contact: the core closes again */
+.close-stage{display:flex;justify-content:center;position:relative;z-index:1;margin-bottom:calc(-1*clamp(48px,7vw,96px));pointer-events:none}
+.core.core-close{width:min(56vw,330px);height:auto;margin:0}
+@media (min-width:1040px){.core.core-close{width:400px}}
+.js .core-close{animation:none}
+.core-close .core-read{bottom:calc(clamp(48px,7vw,96px) + 10px);opacity:0}
+.cpanel{position:relative;z-index:2}
+
+/* section headlines, word by word */
+.js h2.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 -.02em -.1em}
+.js h2.split .w>span{display:inline-block;transform:translateY(108%);transition:transform .95s var(--ease-x);transition-delay:calc(var(--i)*55ms + 60ms)}
+.js h2.split.in .w>span{transform:none}
+
 /* ═══ REVEAL ════════════════════════════════════════════════════════
    Content is visible without JS; the .js class opts into the motion. */
 .js [data-reveal]{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .8s var(--ease),transform .9s var(--ease-x),filter .8s var(--ease);transition-delay:var(--d,0ms)}
@@ -649,13 +734,14 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5
   html{scroll-behavior:auto}
   .js [data-reveal]{opacity:1;transform:none;filter:none;transition:none}
   .marq-track{animation:none}
+  .js h2.split .w>span{transform:none}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
 
 /* ═══ PRINT ═════════════════════════════════════════════════════════ */
 @media print{
   :root{--paper:#fff;--paper-2:#fff;--night:#fff;--night-ink:#111;--night-ink-2:#333}
-  header,.drawer,.mbar,.actions,.hero-pin::before,.runlog,.core,.marq,.hero-cells,.cform,.copy,.howcta .btn,.sysnote .btn,.skip{display:none!important}
+  header,.drawer,.mbar,.actions,.hero-pin::before,.runlog,.core,.marq,.hero-cells,.obj,.dial,.close-stage,.fd-orbit,.cform,.copy,.howcta .btn,.sysnote .btn,.skip{display:none!important}
   body{font-size:10.5pt}
   section{padding-top:28pt;break-inside:auto}
   .sec-head{position:static}
@@ -774,9 +860,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5
         <p class="sub" data-reveal style="--d:80ms" data-i18n="services.sub">Three services, delivered as one system. You keep the business; we supply the machinery that runs inside it.</p>
       </div>
       <ol class="svc">
-        <li data-reveal><span class="n num">01</span><h3 data-i18n="svc.1h">AI agent build</h3><p data-i18n="svc.1p">We design and build the agent: what it is allowed to do, what it must never do, which tools it can reach, and how it reports back. Delivered inside your existing stack, not as another product your team has to learn.</p></li>
-        <li data-reveal style="--d:60ms"><span class="n num">02</span><h3 data-i18n="svc.2h">Workflow automation</h3><p data-i18n="svc.2p">Enquiry handling, follow-up, document generation, research and reporting. Anything made of repeatable steps becomes a process that runs without someone starting it.</p></li>
-        <li data-reveal style="--d:120ms"><span class="n num">03</span><h3 data-i18n="svc.3h">Operation &amp; maintenance</h3><p data-i18n="svc.3p">Models change, interfaces change, business rules change. On a retainer we keep the systems running and adjust them, so they still work in twelve months.</p></li>
+        <li data-reveal><i class="obj" data-obj="s1" aria-hidden="true"></i><span class="n num">01</span><h3 data-i18n="svc.1h">AI agent build</h3><p data-i18n="svc.1p">We design and build the agent: what it is allowed to do, what it must never do, which tools it can reach, and how it reports back. Delivered inside your existing stack, not as another product your team has to learn.</p></li>
+        <li data-reveal style="--d:60ms"><i class="obj" data-obj="s2" aria-hidden="true"></i><span class="n num">02</span><h3 data-i18n="svc.2h">Workflow automation</h3><p data-i18n="svc.2p">Enquiry handling, follow-up, document generation, research and reporting. Anything made of repeatable steps becomes a process that runs without someone starting it.</p></li>
+        <li data-reveal style="--d:120ms"><i class="obj" data-obj="s3" aria-hidden="true"></i><span class="n num">03</span><h3 data-i18n="svc.3h">Operation &amp; maintenance</h3><p data-i18n="svc.3p">Models change, interfaces change, business rules change. On a retainer we keep the systems running and adjust them, so they still work in twelve months.</p></li>
       </ol>
     </div>
   </section>
@@ -806,12 +892,12 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5
       </div>
       <div>
         <ol class="sys">
-          <li data-reveal><span class="label sysn num">01</span><h3 data-i18n="sys.1h">Enquiry &amp; qualification agent</h3><p data-i18n="sys.1p">Every inbound enquiry (form, inbox, DM) gets read, classified against your own fit criteria, written into the CRM, answered, and put on a follow-up date. The enquiry that used to wait until nine the next morning is handled at three in the night.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.1r"></span></p></li>
-          <li data-reveal style="--d:60ms"><span class="label sysn num">02</span><h3 data-i18n="sys.2h">Customer support agent</h3><p data-i18n="sys.2p">Answers the questions your team answers a hundred times a month, out of your own documents and resolved tickets. Anything outside its brief is escalated to a person with the context already assembled. It is built to say “I don’t know” rather than to improvise.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.2r"></span></p></li>
-          <li data-reveal><span class="label sysn num">03</span><h3 data-i18n="sys.3h">Content production line</h3><p data-i18n="sys.3p">One source (a recorded call, a document, a briefing) becomes the formats you actually publish: posts, newsletters, clips, product copy. Output is draft quality by design; a person still approves before anything goes out.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.3r"></span></p></li>
-          <li data-reveal style="--d:60ms"><span class="label sysn num">04</span><h3 data-i18n="sys.4h">Document generation</h3><p data-i18n="sys.4p">Offers, contracts, reports and handover summaries assembled from your data and your templates, worded the same way every time. It removes the copy-and-paste step, which is where the wrong client name and the old price come from.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.4r"></span></p></li>
-          <li data-reveal><span class="label sysn num">05</span><h3 data-i18n="sys.5h">Research &amp; reporting</h3><p data-i18n="sys.5p">Standing questions answered on a schedule: what moved in these accounts, what did competitors publish, what do this week’s numbers say. Delivered as a short written briefing to the people who decide, not as another dashboard nobody opens.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.5r"></span></p></li>
-          <li data-reveal style="--d:60ms"><span class="label sysn num">06</span><h3 data-i18n="sys.6h">Internal workflow orchestration</h3><p data-i18n="sys.6p">The handovers between tools and people: onboarding a client, closing a month, routing an approval, chasing the missing document. These are the steps that get forgotten, because they live in one person’s head and that person was on holiday.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.6r"></span></p></li>
+          <li data-reveal><i class="obj" data-obj="y1" aria-hidden="true"></i><span class="label sysn num">01</span><h3 data-i18n="sys.1h">Enquiry &amp; qualification agent</h3><p data-i18n="sys.1p">Every inbound enquiry (form, inbox, DM) gets read, classified against your own fit criteria, written into the CRM, answered, and put on a follow-up date. The enquiry that used to wait until nine the next morning is handled at three in the night.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.1r"></span></p></li>
+          <li data-reveal style="--d:60ms"><i class="obj" data-obj="y2" aria-hidden="true"></i><span class="label sysn num">02</span><h3 data-i18n="sys.2h">Customer support agent</h3><p data-i18n="sys.2p">Answers the questions your team answers a hundred times a month, out of your own documents and resolved tickets. Anything outside its brief is escalated to a person with the context already assembled. It is built to say “I don’t know” rather than to improvise.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.2r"></span></p></li>
+          <li data-reveal><i class="obj" data-obj="y3" aria-hidden="true"></i><span class="label sysn num">03</span><h3 data-i18n="sys.3h">Content production line</h3><p data-i18n="sys.3p">One source (a recorded call, a document, a briefing) becomes the formats you actually publish: posts, newsletters, clips, product copy. Output is draft quality by design; a person still approves before anything goes out.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.3r"></span></p></li>
+          <li data-reveal style="--d:60ms"><i class="obj" data-obj="y4" aria-hidden="true"></i><span class="label sysn num">04</span><h3 data-i18n="sys.4h">Document generation</h3><p data-i18n="sys.4p">Offers, contracts, reports and handover summaries assembled from your data and your templates, worded the same way every time. It removes the copy-and-paste step, which is where the wrong client name and the old price come from.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.4r"></span></p></li>
+          <li data-reveal><i class="obj" data-obj="y5" aria-hidden="true"></i><span class="label sysn num">05</span><h3 data-i18n="sys.5h">Research &amp; reporting</h3><p data-i18n="sys.5p">Standing questions answered on a schedule: what moved in these accounts, what did competitors publish, what do this week’s numbers say. Delivered as a short written briefing to the people who decide, not as another dashboard nobody opens.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.5r"></span></p></li>
+          <li data-reveal style="--d:60ms"><i class="obj" data-obj="y6" aria-hidden="true"></i><span class="label sysn num">06</span><h3 data-i18n="sys.6h">Internal workflow orchestration</h3><p data-i18n="sys.6p">The handovers between tools and people: onboarding a client, closing a month, routing an approval, chasing the missing document. These are the steps that get forgotten, because they live in one person’s head and that person was on holiday.</p><p class="sysrun"><span class="label" data-i18n="sys.runs">Runs on</span><span class="chips" data-chips="sys.6r"></span></p></li>
         </ol>
         <div class="sysnote" data-reveal>
           <p data-i18n="sys.note">If your process is not on this list, that is the normal case. The assessment finds out which of your work fits and which does not.</p>
@@ -828,12 +914,27 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5
       <h2 id="h-how" data-reveal data-i18n="how.h">How we work</h2>
       <p class="sub" data-reveal style="--d:80ms" data-i18n="how.sub">Four steps, the same for every engagement.</p>
     </div>
-    <ol class="steps" style="margin-top:clamp(36px,5vw,56px)">
-      <li class="step" data-reveal><span class="dot num">1</span><h3 data-i18n="step.1h">Assessment</h3><p data-i18n="step.1p">We map which work is repeated and which of it can be handed over. Fixed scope, fixed fee.</p><span class="tagline" data-i18n="step.1t">Fixed scope</span></li>
-      <li class="step" data-reveal style="--d:80ms"><span class="dot num">2</span><h3 data-i18n="step.2h">Build</h3><p data-i18n="step.2p">We implement the agents and automations and connect them to the tools already in use. Typical build time is two to four weeks.</p><span class="tagline" data-i18n="step.2t">2–4 weeks</span></li>
-      <li class="step" data-reveal style="--d:160ms"><span class="dot num">3</span><h3 data-i18n="step.3h">Operation</h3><p data-i18n="step.3p">We run and adjust the systems. Reporting is weekly, against numbers agreed up front.</p><span class="tagline" data-i18n="step.3t">Weekly reporting</span></li>
-      <li class="step" data-reveal style="--d:240ms"><span class="dot num">4</span><h3 data-i18n="step.4h">Handover or continuation</h3><p data-i18n="step.4p">The client either takes the systems over or we keep operating them on a retainer.</p><span class="tagline" data-i18n="step.4t">Your call</span></li>
-    </ol>
+    <!-- process: with JS the four steps play as one pinned sequence around a dial; without JS (or with reduced motion) they are a plain timeline -->
+    <div class="how-stage" id="howStage">
+      <div class="how-pin">
+        <div class="dial" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <g class="dial-ticks"></g>
+            <circle class="dial-track" cx="200" cy="200" r="176"/>
+            <circle class="dial-arc" id="dialArc" cx="200" cy="200" r="176" pathLength="1000"/>
+            <g class="dial-spin" id="dialSpin"><circle class="dial-inner" cx="200" cy="200" r="138"/><circle class="dial-bead" cx="200" cy="62" r="6"/></g>
+            <g class="dial-nodes"><circle cx="200" cy="24" r="9"/><circle cx="376" cy="200" r="9"/><circle cx="200" cy="376" r="9"/><circle cx="24" cy="200" r="9"/></g>
+          </svg>
+          <div class="dial-c"><b class="num" id="dialN">1</b><span id="dialT" class="label"></span></div>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal><span class="dot num">1</span><h3 data-i18n="step.1h">Assessment</h3><p data-i18n="step.1p">We map which work is repeated and which of it can be handed over. Fixed scope, fixed fee.</p><span class="tagline" data-i18n="step.1t">Fixed scope</span></li>
+          <li class="step" data-reveal style="--d:80ms"><span class="dot num">2</span><h3 data-i18n="step.2h">Build</h3><p data-i18n="step.2p">We implement the agents and automations and connect them to the tools already in use. Typical build time is two to four weeks.</p><span class="tagline" data-i18n="step.2t">2–4 weeks</span></li>
+          <li class="step" data-reveal style="--d:160ms"><span class="dot num">3</span><h3 data-i18n="step.3h">Operation</h3><p data-i18n="step.3p">We run and adjust the systems. Reporting is weekly, against numbers agreed up front.</p><span class="tagline" data-i18n="step.3t">Weekly reporting</span></li>
+          <li class="step" data-reveal style="--d:240ms"><span class="dot num">4</span><h3 data-i18n="step.4h">Handover or continuation</h3><p data-i18n="step.4p">The client either takes the systems over or we keep operating them on a retainer.</p><span class="tagline" data-i18n="step.4t">Your call</span></li>
+        </ol>
+      </div>
+    </div>
     <div class="howcta" data-reveal>
       <a class="btn btn-primary" href="#contact" data-i18n="hero.cta">Start an assessment</a>
       <p data-i18n="how.cta">Step one is a short description of your process. A rough one is enough to say whether it fits.</p>
@@ -873,7 +974,10 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5
 
       <div style="display:grid;gap:20px;align-content:start">
         <div class="panel founder" data-reveal style="--d:80ms">
-          <img src="/mario-de-luca.webp" alt="Mario De Luca" width="480" height="732" loading="lazy" decoding="async">
+          <div class="fd-pic">
+            <img src="/mario-de-luca.webp" alt="Mario De Luca" width="480" height="732" loading="lazy" decoding="async">
+            <svg class="fd-orbit" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="100" rx="96" ry="30"/><circle class="fd-bead" r="4.5" cx="100" cy="100"><animateMotion dur="14s" repeatCount="indefinite" path="M96,0 A96,30 0 1,1 -96,0 A96,30 0 1,1 96,0"/></circle></svg>
+          </div>
           <div>
             <p class="label" data-i18n="fd.k">Founder &amp; managing member</p>
             <h3>Mario De Luca</h3>
@@ -929,6 +1033,14 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5
 
   <!-- ═══ CONTACT ═══ -->
   <section id="contact" aria-labelledby="h-contact">
+    <!-- the closing moment: the core from the top of the page closes again -->
+    <div class="close-stage" aria-hidden="true">
+      <div class="core core-close" id="coreClose">
+        <img class="core-poster" src="/core/m/000.webp" srcset="/core/m/000.webp 720w, /core/d/000.webp 920w" sizes="(min-width:1040px) 400px, 56vw" width="920" height="1220" alt="" loading="lazy" decoding="async">
+        <canvas class="core-canvas"></canvas>
+        <div class="core-read"><span class="label">NC&middot;01</span><span class="label"><span data-i18n="core.open">Open</span> <b class="num">0%</b></span></div>
+      </div>
+    </div>
     <div class="cpanel">
       <div class="chead">
         <div class="sec-head" style="position:static">
@@ -1177,19 +1289,32 @@ var LANG = "en";
       var y = window.scrollY || window.pageYOffset, range = hero0.offsetHeight - pin.offsetHeight;
       return range > 0 ? clamp(y / range) : 0;
     };
-    var draw = function(){
-      rafId = 0;
-      var p = progress(), i = Math.round(p * (N - 1));
-      readout.textContent = Math.round(p * 100) + '%';
+    /* two places draw from the same frames: the hero (opens) and the contact stage (closes again) */
+    var closeEl = document.getElementById('coreClose');
+    var targets = [{ el: core, cv: cv, ctx: ctx, read: readout, drawn: -1, p: progress }];
+    if (closeEl){
+      var ccv = closeEl.querySelector('canvas');
+      targets.push({ el: closeEl, cv: ccv, ctx: ccv.getContext('2d'), read: closeEl.querySelector('.core-read b'), drawn: -1, p: function(){
+        var r = closeEl.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < -200 || r.top > vh + 200) return null;           /* off screen: skip the work */
+        return 1 - clamp((vh - r.top) / (vh * 0.62));                   /* open as it enters, closed by the time it sits in the upper half */
+      } });
+    }
+    var paint = function(t){
+      var p = t.p(); if (p === null) return;
+      var i = Math.round(p * (N - 1));
+      t.read.textContent = Math.round(p * 100) + '%';
       var k = -1;
       for (var d = 0; d < N; d++){ if (frames[i - d]){ k = i - d; break; } if (frames[i + d]){ k = i + d; break; } }
       if (k < 0) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
-      if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; drawn = -1; }
-      if (k === drawn) return;
-      ctx.clearRect(0, 0, W, H); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(frames[k], 0, 0, W, H); drawn = k;
-      if (!core.classList.contains('live')) core.classList.add('live');
+      var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(t.cv.clientWidth * dpr), H = Math.round(t.cv.clientHeight * dpr);
+      if (!W || !H) return;
+      if (t.cv.width !== W || t.cv.height !== H){ t.cv.width = W; t.cv.height = H; t.drawn = -1; }
+      if (k === t.drawn) return;
+      t.ctx.clearRect(0, 0, W, H); t.ctx.imageSmoothingQuality = 'high'; t.ctx.drawImage(frames[k], 0, 0, W, H); t.drawn = k;
+      if (!t.el.classList.contains('live')) t.el.classList.add('live');
     };
+    var draw = function(){ rafId = 0; for (var ti = 0; ti < targets.length; ti++) paint(targets[ti]); };
     var ask = function(){ if (!rafId) rafId = requestAnimationFrame(draw); };
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', function(){ sizeHero(); ask(); });
@@ -1212,6 +1337,85 @@ var LANG = "en";
     var later = function(){ (window.requestIdleCallback || function(f){ setTimeout(f, 300); })(loadAll, { timeout: 1500 }); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   }
+
+  /* ═══ section headlines rise word by word when they arrive ═══ */
+  if (!reduce) Array.prototype.forEach.call(document.querySelectorAll('section h2[data-reveal]'), function(h){
+    var n = 0;
+    h.innerHTML = h.textContent.split(/\s+/).filter(Boolean).map(function(w){ return '<span class="w"><span style="--i:' + (n++) + '">' + esc(w) + '</span></span>'; }).join(' ');
+    h.classList.add('split');
+  });
+
+  /* ═══ objects: each service and system has a rendered object that turns as it crosses the screen ═══
+     24 frames in one horizontal strip per object; loaded only when it comes near. */
+  var objs = Array.prototype.slice.call(document.querySelectorAll('.obj[data-obj]'));
+  if (objs.length){
+    var small = !window.matchMedia('(min-width: 1040px)').matches || window.matchMedia('(pointer: coarse)').matches;
+    var stripDir = small ? '/obj/m/' : '/obj/d/';
+    var load = function(el){ if (!el.style.backgroundImage) el.style.backgroundImage = 'url(' + stripDir + el.getAttribute('data-obj') + '.webp)'; };
+    if ('IntersectionObserver' in window){
+      var oio = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting){ load(e.target); oio.unobserve(e.target); } }); }, { rootMargin: '600px 0px' });
+      objs.forEach(function(el){ oio.observe(el); });
+    } else objs.forEach(load);
+    var turn = function(){
+      objRaf = 0;
+      var vh = window.innerHeight;
+      for (var i = 0; i < objs.length; i++){
+        var r = objs[i].getBoundingClientRect();
+        if (r.bottom < -50 || r.top > vh + 50) continue;
+        var t = 1 - (r.top + r.height / 2) / vh;                 /* 0 at the bottom edge, 1 at the top edge */
+        var f = Math.round(Math.min(1, Math.max(0, (t - 0.1) / 0.8)) * 23);   /* sweeps left to right while it crosses */
+        objs[i].style.backgroundPositionX = (f / 23 * 100).toFixed(3) + '%';
+      }
+    };
+    var objRaf = 0;
+    if (!reduce){
+      window.addEventListener('scroll', function(){ if (!objRaf) objRaf = requestAnimationFrame(turn); }, { passive: true });
+      turn();
+    } else objs.forEach(function(el){ el.style.backgroundPositionX = (12 / 23 * 100).toFixed(3) + '%'; });
+  }
+
+  /* ═══ how we work: the four steps as one pinned sequence around a dial ═══ */
+  var howS = document.getElementById('how'), stage = document.getElementById('howStage');
+  if (howS && stage && !reduce){
+    var ticks = stage.querySelector('.dial-ticks'), tk = '';
+    for (var ai = 0; ai < 120; ai++){
+      var ang = ai * 3 * Math.PI / 180, long = ai % 10 === 0, r1 = long ? 186 : 190, r2 = 197;
+      tk += '<line x1="' + (200 + Math.sin(ang) * r1).toFixed(1) + '" y1="' + (200 - Math.cos(ang) * r1).toFixed(1) + '" x2="' + (200 + Math.sin(ang) * r2).toFixed(1) + '" y2="' + (200 - Math.cos(ang) * r2).toFixed(1) + '"' + (long ? ' class="long"' : '') + '/>';
+    }
+    ticks.innerHTML = tk;
+    howS.classList.add('how-live');
+    var hpin = stage.querySelector('.how-pin'), hsteps = stage.querySelectorAll('.step'), nodes = stage.querySelectorAll('.dial-nodes circle');
+    var arc = document.getElementById('dialArc'), spin = document.getElementById('dialSpin'), dn = document.getElementById('dialN'), dt = document.getElementById('dialT');
+    var lastHW = 0, cur = -1;
+    var sizeHow = function(){ if (window.innerWidth === lastHW) return; lastHW = window.innerWidth; stage.style.height = (hpin.offsetHeight + Math.round(window.innerHeight * 2.4)) + 'px'; };
+    var howDraw = function(){
+      howRaf = 0;
+      var r = stage.getBoundingClientRect(), range = stage.offsetHeight - hpin.offsetHeight;
+      var p = range > 0 ? Math.min(1, Math.max(0, (68 - r.top) / range)) : 0;
+      arc.style.strokeDashoffset = (1000 - 1000 * p).toFixed(1);
+      spin.style.transform = 'rotate(' + (p * 270).toFixed(2) + 'deg)';
+      var idx = Math.min(3, Math.floor(p * 4 + 0.08));
+      if (idx !== cur){
+        cur = idx;
+        for (var i = 0; i < hsteps.length; i++){ hsteps[i].classList.toggle('cur', i === idx); hsteps[i].classList.toggle('past', i < idx); }
+        for (var j = 0; j < nodes.length; j++) nodes[j].classList.toggle('on', j <= idx);
+        dn.textContent = idx + 1;
+        var tg = hsteps[idx].querySelector('.tagline'); dt.textContent = tg ? tg.textContent : '';
+        dn.classList.remove('tick'); void dn.offsetWidth; dn.classList.add('tick');
+      }
+    };
+    var howRaf = 0;
+    sizeHow();
+    window.addEventListener('scroll', function(){ if (!howRaf) howRaf = requestAnimationFrame(howDraw); }, { passive: true });
+    window.addEventListener('resize', function(){ sizeHow(); howDraw(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastHW = 0; sizeHow(); howDraw(); });
+    howDraw();
+    /* a language switch rewrites the tagline under the number */
+    document.addEventListener('click', function(e){ if (e.target.closest('.langs button')) setTimeout(function(){ cur = -1; howDraw(); }, 0); });
+  }
+
+  /* ═══ founder orbit: stop the bead for reduced motion ═══ */
+  if (reduce){ var orb = document.querySelector('.fd-orbit'); if (orb && orb.pauseAnimations) orb.pauseAnimations(); }
 
   /* ═══ header border, nav spy, mobile action bar ═══ */
   var hdr = document.getElementById('hdr');

@@ -170,6 +170,22 @@ entity. Both are served by legibility and visible company facts, not atmosphere.
   word reveal, blur-in reveals, process line that draws itself, scroll hairline.
 - Still no third-party requests. Everything above is self-hosted.
 
+### Round 3 (2026-11-16): every section gets its moment
+
+- **Objects:** each service and each system has its own small rendered object in the
+  same studio as the Core (`_build/blender/objects.py`, 9 objects, 24 frames each, a
+  110-degree sweep so the face never turns edge-on). `_build/blender/objframes.py` lays the frames side by side into one strip
+  per object: `obj/d/<name>.webp` (392 px frames) and `obj/m/<name>.webp` (240 px). The
+  page loads a strip when it comes near and turns it with scroll (background-position).
+- **How we work** plays as one pinned sequence: a ceramic dial with a terracotta arc
+  that fills, one step at a time. Without JS or with reduced motion it is the plain
+  four-step timeline as before.
+- **Founder:** portrait in an arch with a bead on an orbit.
+- **Contact:** the Core from the hero closes again above the contact panel. It reuses
+  the frames already loaded for the hero, so it costs nothing extra.
+- Section headlines rise word by word; FAQ answers open with height where supported.
+- Glow lines of the Core re-rendered in a deeper terracotta (`--glow`, `--g0`, `--g1`).
+
 ### Building index.html
 
 `node _build/build.mjs` generates `index.html` from `_build/index.tpl.html` plus

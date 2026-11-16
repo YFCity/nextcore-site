@@ -55,7 +55,7 @@ b.inputs["Base Color"].default_value = lin("#F3EEE7"); b.inputs["Roughness"].def
 b.inputs["Coat Weight"].default_value = 0.6; b.inputs["Coat Roughness"].default_value = 0.04
 m_in, b = mat("Innen"); b.inputs["Base Color"].default_value = lin("#3B302A"); b.inputs["Roughness"].default_value = 0.42
 m_glow, b_glow = mat("Glut")
-b_glow.inputs["Base Color"].default_value = lin("#7A2E16"); b_glow.inputs["Roughness"].default_value = 0.8; b_glow.inputs["Emission Color"].default_value = lin("#DA6B42")
+b_glow.inputs["Base Color"].default_value = lin(arg("--glowbase", "#5E200E")); b_glow.inputs["Roughness"].default_value = 0.85; b_glow.inputs["Emission Color"].default_value = lin(arg("--glow", "#B63E18"))
 b_glow.inputs["Emission Strength"].default_value = 4
 m_alu, b = mat("Alu")
 b.inputs["Base Color"].default_value = lin("#CFC6BB"); b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = 0.26
@@ -157,7 +157,7 @@ for f in range(FRAMES):
         o.rotation_euler = (0, 0, math.radians(base + SPIN[i] * e))
     halo.rotation_euler = (0, 0, math.radians(-40 + 210 * e)); halo_tilt.rotation_euler[0] = math.radians(74 - 8 * e)
     ring.rotation_euler = (math.radians(72 - 18 * e), 0, math.radians(20 + 140 * e))
-    b_glow.inputs["Emission Strength"].default_value = 2.5 + 3.5 * e
+    b_glow.inputs["Emission Strength"].default_value = float(arg("--g0", "1.2")) + float(arg("--g1", "1.2")) * e
     b_core.inputs["Emission Strength"].default_value = 2 + 16 * e
     sc.render.filepath = os.path.join(OUT, f"{f:03d}.png")
     bpy.ops.render.render(write_still=True)
