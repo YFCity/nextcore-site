@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Leistungskatalog | NextCore von M. De Luca</title>
-<meta name="description" content="Was NextCore von M. De Luca baut: Angebots- und 3D-Systeme für Handwerk und Bau, Meeting-KI für den Vertrieb, CRM, KI-Assistenten, Automationen, Websites und Produktbilder. Mit Bildern aus den echten Systemen.">
+<meta name="description" content="Was NextCore von M. De Luca baut: Acuvend, KI-Lösungen durch visuelle Systeme für jede Branche, Meeting-KI für den Vertrieb, CRM, KI-Assistenten, Automationen, Websites und Produktbilder. Mit Bildern aus den echten Systemen.">
 <link rel="canonical" href="https://nextcore-technologies.com/katalog/">
 <meta name="theme-color" content="#F7F4EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NextCore">
 <meta property="og:title" content="Leistungskatalog | NextCore von M. De Luca">
-<meta property="og:description" content="Software, die in Ihrem Betrieb läuft: Angebote mit 3D, Meeting-KI, CRM, KI-Assistenten, Automationen, Websites, Produktbilder.">
+<meta property="og:description" content="Software, die in Ihrem Betrieb läuft: Acuvend (visuelle Systeme für jede Branche), Meeting-KI, CRM, KI-Assistenten, Automationen, Websites, Produktbilder.">
 <meta property="og:url" content="https://nextcore-technologies.com/katalog/">
 <meta property="og:image" content="https://nextcore-technologies.com/og.png">
 <meta property="og:locale" content="de_DE">
@@ -437,6 +437,31 @@ footer p{max-width:80ch;margin-top:6px}
   .track.t2{grid-template-columns:1fr 1fr!important}
   .pa li{grid-template-columns:5fr 6fr!important}.pa .go{display:none}
 }
+
+/* report bits shared with /katalog/bericht.css (case study, report cards, Acuvend logo) */
+.stats{display:grid;gap:12px;margin-top:clamp(28px,4vw,44px)}
+@media (min-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stats.s3{grid-template-columns:repeat(3,1fr)}}
+.stat{border:1px solid var(--line-2);border-radius:var(--r-lg);padding:clamp(18px,2.4vw,26px);background:var(--paper)}
+.stat .label{display:block}
+.stat .v{display:block;margin-top:10px;font-size:clamp(2.2rem,1.6rem + 2.4vw,3.6rem);font-weight:650;font-stretch:108%;letter-spacing:-.035em;line-height:1;color:var(--ink)}
+.stat .v em{font-style:normal;color:var(--clay-ink)}
+.prod-head .stat .v{font-size:clamp(2rem,1.5rem + 1.4vw,2.6rem)}
+.stat .v small{font-size:.45em;font-weight:600;letter-spacing:-.01em;color:var(--ink-3)}
+.stat p{margin-top:10px;color:var(--ink-2);font-size:var(--t-small)}
+.src{margin-top:10px;font-size:.8125rem;color:var(--ink-3);line-height:1.5}
+.src b{font-weight:650;color:var(--ink-2)}
+.rcards{display:grid;gap:14px;margin-top:clamp(24px,3vw,36px)}
+@media (min-width:760px){.rcards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.rcards.c4{grid-template-columns:repeat(4,1fr)}.rcards.c3{grid-template-columns:repeat(3,1fr)}}
+.rcard{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line-2);border-radius:var(--r-lg);padding:20px 22px;text-decoration:none;background:var(--paper);transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.rcard:hover{border-color:var(--clay);transform:translateY(-2px)}
+.rcard .label{color:var(--clay-ink)}
+.rcard b{font-size:1.125rem;font-weight:620;font-stretch:104%;letter-spacing:-.01em;line-height:1.25}
+.rcard span.d{color:var(--ink-2);font-size:var(--t-small)}
+.rcard i{margin-top:auto;padding-top:8px;font-style:normal;font-size:.875rem;font-weight:600;color:var(--clay-ink)}
+.acu-logo{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:8px 12px}
+.acu-logo img{height:26px;width:auto}
+@media print{.stats{grid-template-columns:repeat(2,1fr)!important}.prod-head .stats{grid-template-columns:1fr!important;gap:8pt}.prod-head .stat{padding:10pt 12pt}.prod-head .stat .v{font-size:22pt}footer .foot-top,footer .footnav{display:none!important}.direct .print-only{display:none!important}.next li{padding:6pt 0!important}.direct{margin-top:10pt!important;padding-top:8pt!important}footer{padding-top:4pt!important}footer p{margin-top:2pt}footer{padding-top:8pt!important}footer .footnav{margin:0 0 6pt!important}footer .footnav a{padding:2pt 6pt 2pt 0!important}.rcards{grid-template-columns:repeat(2,1fr)!important}.stat,.rcard{break-inside:avoid}}
 .print-only{display:none}
 </style>
 </head>
@@ -452,7 +477,7 @@ footer p{max-width:80ch;margin-top:6px}
       </a>
       <div class="navlinks">
         <a href="#uebersicht" data-spy="uebersicht">Übersicht</a>
-        <a href="#handwerk" data-spy="handwerk">Handwerk &amp; Bau</a>
+        <a href="#acuvend-bereich" data-spy="acuvend-bereich">Acuvend</a>
         <a href="#vertrieb" data-spy="vertrieb">Vertrieb</a>
         <a href="#marketing" data-spy="marketing">Marketing</a>
         <a href="#betrieb" data-spy="betrieb">Betrieb</a>
@@ -475,7 +500,9 @@ footer p{max-width:80ch;margin-top:6px}
 <div class="drawer" id="drawer" hidden>
   <nav aria-label="Abschnitte">
     <a href="#uebersicht">Übersicht</a>
-    <a href="#handwerk">Handwerk &amp; Bau</a>
+    <a href="#acuvend-bereich">Acuvend · visuelle Systeme</a>
+    <a href="/katalog/berichte/">Datenberichte</a>
+    <a href="/katalog/skalierung/">Skalierungspläne</a>
     <a href="#vertrieb">Vertrieb &amp; Meetings</a>
     <a href="#marketing">Marketing &amp; Content</a>
     <a href="#betrieb">Betrieb &amp; Automation</a>
@@ -497,7 +524,7 @@ footer p{max-width:80ch;margin-top:6px}
       <div>
         <p class="eyebrow label">Leistungskatalog · NextCore von M. De Luca</p>
         <h1 id="h-hero">Software, die in Ihrem Betrieb <em>wirklich arbeitet</em>.</h1>
-        <p class="lede">Wir bauen Systeme für Unternehmen: <strong>Angebote mit 3D-Planung für Handwerk und Bau, Meeting-KI für den Vertrieb, CRM, KI-Assistenten, Automationen, Websites und Produktbilder.</strong> Jedes Bild in diesem Katalog stammt aus einem System, das es gibt. Wo Beispieldaten zu sehen sind, steht es daneben.</p>
+        <p class="lede">Wir bauen Systeme für Unternehmen: <strong>Acuvend, KI-Lösungen durch visuelle Systeme für jede Branche, dazu Meeting-KI für den Vertrieb, CRM, KI-Assistenten, Automationen, Websites und Produktbilder.</strong> Jedes Bild in diesem Katalog stammt aus einem System, das es gibt. Wo Beispieldaten zu sehen sind, steht es daneben.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#anfrage">Projekt anfragen <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
           <a class="btn btn-quiet" href="#uebersicht">Katalog ansehen</a>
@@ -507,7 +534,7 @@ footer p{max-width:80ch;margin-top:6px}
       <figure class="hero-shot">
         <span class="tag">Beispiel-Rendering</span>
         <img src="/katalog/img/kino-efh-strasse-640.webp" srcset="/katalog/img/kino-efh-strasse-640.webp 640w, /katalog/img/kino-efh-strasse-960.webp 952w" sizes="(min-width:1040px) 560px, 92vw" width="952" height="531" alt="Gerendertes Einfamilienhaus mit Solarmodulen auf dem Dach, Blick von der Straße" fetchpriority="high">
-        <figcaption>Kamerafahrt aus der Angebots-Plattform für Handwerk und Bau (Standbild). Fiktive Beispielfirma „Musterbau“, Gebäude und Umgebung als Darstellung, nicht vermessen.</figcaption>
+        <figcaption>Kamerafahrt aus Acuvend (Standbild). Fiktive Beispielfirma „Musterbau“, Gebäude und Umgebung als Darstellung, nicht vermessen.</figcaption>
       </figure>
     </div>
     <dl class="keyfacts">
@@ -526,7 +553,7 @@ footer p{max-width:80ch;margin-top:6px}
       <p class="sub">Die meisten Anfragen beginnen mit einem dieser Sätze. Rechts steht, welches System wir dafür bauen.</p>
     </div>
     <ul class="pa mt">
-      <li data-reveal><p class="q"><b>„Ein Angebot dauert bei uns Tage.“</b>Aufmaß, Mengen, Plan und PDF entstehen von Hand.</p><p class="a"><b>Angebot mit 3D aus der Adresse</b><span>Gebäude scannen, Gewerk planen, Angebot und Präsentation als PDF.</span></p><a class="tlink go" href="#handwerk">Handwerk &amp; Bau</a></li>
+      <li data-reveal><p class="q"><b>„Ein Angebot dauert bei uns Tage.“</b>Aufmaß, Mengen, Plan und PDF entstehen von Hand.</p><p class="a"><b>Acuvend: Angebot als Bild aus der Adresse</b><span>Gebäude scannen, planen, Angebot und Präsentation als PDF, in jeder Branche mit Objekt.</span></p><a class="tlink go" href="#acuvend-bereich">Acuvend</a></li>
       <li data-reveal><p class="q"><b>„Was im Termin gesagt wurde, ist danach weg.“</b>Wünsche und Einwände stehen in niemandes Notizen.</p><p class="a"><b>Meeting-Board mit Originalzitat</b><span>Jede Notiz mit dem Satz, aus dem sie stammt. Wünsche gehen nach Freigabe ins Projekt.</span></p><a class="tlink go" href="#plenro">Meeting-KI</a></li>
       <li data-reveal><p class="q"><b>„Neue Anfragen liegen zu lange.“</b>Niemand merkt, dass ein Lead reinkam.</p><p class="a"><b>CRM mit Lead-Alarm</b><span>Neue Anfrage geht sofort mit Quelle an Ihr Team, Anrufe mit Wiedervorlage.</span></p><a class="tlink go" href="#coredex">CRM</a></li>
       <li data-reveal><p class="q"><b>„Wir machen jeden Tag dieselben Handgriffe.“</b>Abtippen, Erinnern, Ablegen, Nachfassen.</p><p class="a"><b>Automationen und KI-Assistent</b><span>Abläufe, die in Ihren Konten laufen, mit Freigabe vor jedem Versand nach außen.</span></p><a class="tlink go" href="#betrieb">Betrieb</a></li>
@@ -542,12 +569,14 @@ footer p{max-width:80ch;margin-top:6px}
     </div>
     <div class="cat">
       <div class="grp wide" data-reveal>
-        <span class="n">A</span><h3>Handwerk &amp; Bau</h3><p class="k">Vom Gebäude zum fertigen Angebot.</p>
+        <span class="n">A</span><h3>Acuvend · visuelle Systeme</h3><p class="k">Für jede Branche: aus Adresse, Plan oder Foto ein Bild, das der Kunde versteht.</p>
         <ul>
+          <li><a href="#fall-solar"><span><b>Fallbeispiel Solar</b><small>Antwortquote 5 % auf 37 %, mit Quelle</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#acuvend"><span><b>Angebots- und 3D-Plattform</b><small>Adresse, Dach, Gewerk, Angebot, PDF</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#gewerke"><span><b>11 Gewerke mit eigenem Katalog</b><small>Solar bis Elektro, Treppen nach DIN 18065</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#kino"><span><b>Kamerafahrten</b><small>Anflug, Straße, Dach als Bild und Video</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#kundenlink"><span><b>Erklärseiten und Kunden-Link</b><small>Ihr Kunde sieht nur, was Sie freigeben</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#branchen"><span><b>Weitere Branchen</b><small>Immobilien, Interior, Messebau und mehr</small></span><i aria-hidden="true">→</i></a></li>
         </ul>
       </div>
       <div class="grp wide" data-reveal>
@@ -607,7 +636,7 @@ footer p{max-width:80ch;margin-top:6px}
         <rect class="dn" x="428" y="60" width="176" height="96" rx="8"/>
         <text class="dk" x="444" y="88">03 · TERMIN</text><text class="dt" x="444" y="114">Meeting-KI</text><text class="ds" x="444" y="134">Zitat je Notiz</text>
         <rect class="dn-f" x="636" y="60" width="176" height="96" rx="8"/>
-        <text class="dk" x="652" y="88">04 · ANGEBOT</text><text class="dt" x="652" y="114">Plan, 3D &amp; PDF</text><text class="ds" x="652" y="134">11 Gewerke</text>
+        <text class="dk" x="652" y="88">04 · ANGEBOT</text><text class="dt" x="652" y="114">Acuvend: Bild &amp; PDF</text><text class="ds" x="652" y="134">3D, Plan, Angebot</text>
         <rect class="dn" x="844" y="60" width="184" height="96" rx="8"/>
         <text class="dk" x="860" y="88">05 · KUNDE</text><text class="dt" x="860" y="114">Kunden-Link</text><text class="ds" x="860" y="134">nur Freigegebenes</text>
         <rect class="dn-b" x="12" y="220" width="1016" height="64" rx="8"/>
@@ -629,7 +658,7 @@ footer p{max-width:80ch;margin-top:6px}
         <rect class="dn-s" x="8" y="8" width="248" height="76" rx="8"/><text class="dk" x="24" y="32">01 · ANFRAGE</text><text class="dt" x="24" y="56">Website &amp; Formular</text><text class="ds" x="24" y="74">Akquise, Demo-Seiten</text>
         <rect class="dn" x="8" y="108" width="248" height="76" rx="8"/><text class="dk" x="24" y="132">02 · CRM</text><text class="dt" x="24" y="156">Lead &amp; Anruf</text><text class="ds" x="24" y="174">Pipeline, Dialer</text>
         <rect class="dn" x="8" y="208" width="248" height="76" rx="8"/><text class="dk" x="24" y="232">03 · TERMIN</text><text class="dt" x="24" y="256">Meeting-KI</text><text class="ds" x="24" y="274">Zitat je Notiz</text>
-        <rect class="dn-f" x="8" y="308" width="248" height="76" rx="8"/><text class="dk" x="24" y="332">04 · ANGEBOT</text><text class="dt" x="24" y="356">Plan, 3D &amp; PDF</text><text class="ds" x="24" y="374">11 Gewerke</text>
+        <rect class="dn-f" x="8" y="308" width="248" height="76" rx="8"/><text class="dk" x="24" y="332">04 · ANGEBOT</text><text class="dt" x="24" y="356">Acuvend: Bild &amp; PDF</text><text class="ds" x="24" y="374">3D, Plan, Angebot</text>
         <rect class="dn" x="8" y="408" width="248" height="76" rx="8"/><text class="dk" x="24" y="432">05 · KUNDE</text><text class="dt" x="24" y="456">Kunden-Link</text><text class="ds" x="24" y="474">nur Freigegebenes</text>
         <rect class="dn-b" x="8" y="508" width="344" height="84" rx="8"/>
         <text class="dt" x="24" y="536">KI-Assistent &amp; Automationen</text>
@@ -641,17 +670,37 @@ footer p{max-width:80ch;margin-top:6px}
   </section>
 
   <!-- ═══ A · HANDWERK & BAU ═══ -->
-  <section id="handwerk" class="print-break" aria-labelledby="h-hw">
+  <section id="acuvend-bereich" class="print-break" aria-labelledby="h-hw">
     <div class="sec-head">
-      <p class="label"><b>A</b> Handwerk &amp; Bau</p>
-      <h2 id="h-hw">Vom Gebäude zum Angebot, das der Kunde versteht.</h2>
+      <p class="label"><b>A</b> Acuvend · visuelle Systeme</p>
+      <span class="acu-logo"><img src="/katalog/img/acuvend-logo.svg" width="110" height="26" alt="Acuvend"></span>
+      <h2 id="h-hw" style="margin-top:18px">KI-Lösungen durch visuelle Systeme. Für jede Branche.</h2>
+      <p class="sub">Acuvend ist unsere Plattform, die aus Adresse, Plan oder Foto ein Bild macht, das Ihr Kunde versteht: Gebäude in 3D, Plan, Angebot und Kamerafahrt. Solar ist ein Fall davon. Wohnbau, Ausbau, Garten, Pool und Architektur laufen auf derselben Maschine, weitere Branchen sind möglich.</p>
     </div>
+
+    <article class="prod" id="fall-solar" aria-labelledby="h-fall">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Fallbeispiel</span><span class="pill">Solar</span></div>
+          <h3 id="h-fall">Im Solarprojekt: Antwortquote von 5 % auf 37 %</h3>
+          <p class="body">Statt eines Textes über Photovoltaik zeigte Acuvend den angesprochenen Betrieben ihr eigenes Gebäude: Dachfläche aus der Adresse, Belegung in 3D, Rechnung und Präsentation als PDF. Vorher wurden die Dächer geprüft, bestehende Anlagen fielen raus.</p>
+          <p class="body" style="margin-top:12px;font-size:var(--t-small)"><a class="tlink" href="/katalog/berichte/solar/">Fallbericht lesen: Ablauf, Kampagnendaten, Methode und Grenzen</a><span class="print-only">nextcore-technologies.com/katalog/berichte/solar/</span></p>
+        </div>
+        <div>
+          <div class="stats" style="margin-top:0">
+            <div class="stat"><span class="label">Antwortquote</span><span class="v">5&nbsp;% <small>&rarr;</small> <em>37&nbsp;%</em></span><p class="src"><b>Quelle:</b> Projektauswertung NextCore, Solar-Kampagne</p></div>
+            <div class="stat"><span class="label">Umsatz im Projekt</span><span class="v"><em>+180&nbsp;%</em></span><p class="src"><b>Quelle:</b> Projektauswertung NextCore, Solar-Kampagne</p></div>
+          </div>
+          <p class="shot-cap">Vergleich vor und nach dem Einsatz des visuellen Systems in einem Projekt. Mit dem Bild kam auch die Vorprüfung der Dächer; die Auswertung trennt beides nicht. Keine Zusage für andere Betriebe.</p>
+        </div>
+      </div>
+    </article>
 
     <article class="prod" id="acuvend" aria-labelledby="h-acu">
       <div class="prod-head">
         <div>
           <div class="pk"><span class="pill c">Plattform</span></div>
-          <h3 id="h-acu">Angebots- und 3D-Plattform für Handwerk und Bau</h3>
+          <h3 id="h-acu">Die Plattform: vom Objekt zum Angebot, das der Kunde versteht</h3>
           <p class="body">Adresse oder Firmenname eingeben, Gebäude auf dem Luftbild bestätigen, Gewerk planen. Die Plattform rechnet mit Ihren eigenen Katalogpreisen und erzeugt Angebot, Präsentation und Planblätter als PDF.</p>
         </div>
         <ul class="does">
@@ -705,7 +754,7 @@ footer p{max-width:80ch;margin-top:6px}
           <div class="chips" aria-label="Gewerke">
             <span class="chip">Solar</span><span class="chip">Wohnbau</span><span class="chip">Tiny Houses</span><span class="chip">Fliesen</span><span class="chip">Innenausbau <em>DIN 18065</em></span><span class="chip">Garten- und Landschaftsbau</span><span class="chip">Pool</span><span class="chip">Architektur <em>DIN 277 · WoFlV</em></span><span class="chip">Dach</span><span class="chip">Fenster</span><span class="chip">Elektro</span>
           </div>
-          <p class="body" style="margin-top:16px;font-size:var(--t-small)">Ihr Gewerk fehlt? Ein neues Modul folgt demselben Aufbau: Katalog, Mengen, Prüfregeln, Erklärseite.</p>
+          <p class="body" style="margin-top:16px;font-size:var(--t-small)">Solar ist eines von elf Gewerken. Ihr Gewerk fehlt? Ein neues Modul folgt demselben Aufbau: Katalog, Mengen, Prüfregeln, Erklärseite.</p>
         </div>
       </div>
     </article>
@@ -748,7 +797,30 @@ footer p{max-width:80ch;margin-top:6px}
         <figure><div class="shot"><img src="/katalog/img/acuvend-erklaer-640.webp" srcset="/katalog/img/acuvend-erklaer-640.webp 640w, /katalog/img/acuvend-erklaer-1200.webp 1200w" sizes="(min-width:860px) 680px, 92vw" width="1200" height="750" loading="lazy" decoding="async" alt="Erklärseite Pool: Umriss und Tiefenprofil ergeben Wasserfläche, mittlere Tiefe und Wasserinhalt"></div><figcaption class="shot-cap">Erklärseite Pool: woher der Wasserinhalt im Angebot kommt.</figcaption></figure>
         <figure><div class="shot"><img src="/katalog/img/acuvend-kunde-560.webp" srcset="/katalog/img/acuvend-kunde-560.webp 560w, /katalog/img/acuvend-kunde-960.webp 928w" sizes="(min-width:860px) 480px, 92vw" width="928" height="844" loading="lazy" decoding="async" alt="Kundenansicht Fliesen mit Mengen und Hinweisen, fiktive Firma Muster Fliesen GmbH"></div><figcaption class="shot-cap"><span class="ex">Beispieldaten</span> Kundenansicht, fiktive „Muster Fliesen GmbH“.</figcaption></figure>
       </div>
-      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Angebots- und 3D-Plattform (Handwerk &amp; Bau)">Für meinen Betrieb anfragen</a><span class="note">Demo mit Ihrem Gewerk im Gespräch.</span></div>
+    </article>
+
+    <article class="prod" id="branchen" aria-labelledby="h-br">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Weitere Branchen</span><span class="pill">Möglichkeiten</span></div>
+          <h3 id="h-br">Dieselbe Maschine passt überall, wo Kunden sich etwas vorstellen müssen</h3>
+          <p class="body">Daten rein, Ihr Katalog, Prüfregeln, Bild und Angebot raus. In diesen Branchen haben wir noch kein Projekt umgesetzt. Sie stehen hier als Möglichkeit, nicht als Referenz.</p>
+        </div>
+        <ul class="does">
+          <li><b>Immobilienvermarktung:</b> Objekt als Kamerafahrt, Grundriss, Exposé je Einheit.</li>
+          <li><b>Möbel und Interior:</b> Raum mit Ihren Möbeln, Varianten, Stückliste mit Preisen.</li>
+          <li><b>Messebau und Event:</b> Stand oder Fläche im Hallenplan, Bestuhlung, Kamerafahrt.</li>
+          <li><b>Industrieanlagen:</b> Halle mit Anlagen, Wege und Ausbaustufen als Film.</li>
+          <li><b>Landschaftsplanung:</b> Gelände und Bauabschnitte, aufbauend auf dem Modul Garten- und Landschaftsbau.</li>
+        </ul>
+      </div>
+      <div class="rcards c4">
+        <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht</span><b>Solar: 5 % auf 37 %</b><span class="d">Zahlen, Ablauf, Kampagnendaten mit Quelle, Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
+        <a class="rcard" href="/katalog/berichte/wirkung/"><span class="label">Wirkungsbericht</span><b>Warum visuelle Systeme verkaufen</b><span class="d">Reaktionen der Kunden, Forschung mit Quellen, Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/wirkung/</small></a>
+        <a class="rcard" href="/katalog/berichte/branchen/"><span class="label">Branchen-Übertrag</span><b>Je Branche: Bild, Daten, Aufwand</b><span class="d">Elf Gewerke vorhanden, sechs weitere als Möglichkeit.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/branchen/</small></a>
+        <a class="rcard" href="/katalog/skalierung/"><span class="label">Skalierungspläne</span><b>Pilot 30 Tage, Team, Standorte</b><span class="d">Mit Szenario-Rechner und unserem Plan für Acuvend.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/skalierung/</small></a>
+      </div>
+      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Acuvend: visuelle Systeme (jede Branche)">Acuvend für meine Branche anfragen</a><span class="note">Demo mit Ihrem Gewerk oder Ihrer Branche im Gespräch.</span></div>
     </article>
   </section>
 
@@ -762,7 +834,7 @@ footer p{max-width:80ch;margin-top:6px}
     <article class="prod" id="plenro" aria-labelledby="h-pl">
       <div class="prod-head">
         <div>
-          <div class="pk"><span class="pill c">Meeting-KI</span></div>
+          <div class="pk"><span class="pill c">Meeting-KI</span><span class="pill">Vorführung im Gespräch</span></div>
           <h3 id="h-pl">Ein Board, das mitschreibt, und ein Pult nur für Sie</h3>
           <p class="body">Während des Termins entstehen Notizen auf einem gemeinsamen Board: Wünsche, Fragen, Einwände, jeweils mit dem Satz, aus dem sie stammen. Am Pult sieht nur der Gesprächsführer Zahlen aus dem Angebot und Antworten auf Fragen.</p>
         </div>
@@ -775,7 +847,7 @@ footer p{max-width:80ch;margin-top:6px}
       </div>
       <figure><div class="shot"><img src="/katalog/img/plenro-board-720.webp" srcset="/katalog/img/plenro-board-720.webp 720w, /katalog/img/plenro-board-1400.webp 1400w" sizes="(min-width:1240px) 1144px, 92vw" width="1400" height="967" loading="lazy" decoding="async" alt="Meeting-Board mit Einwilligung, zwei Kundenwünschen und einer offenen Frage, rechts Pitch-Zahlen je Gewerk"></div><figcaption class="shot-cap"><span class="ex">Beispieldaten</span> Board links, Pitch-Zahlen am Pult rechts. Alle Werte aus einer Vorschau-Firma.</figcaption></figure>
       <figure><div class="shot"><img src="/katalog/img/plenro-transfer-640.webp" srcset="/katalog/img/plenro-transfer-640.webp 640w, /katalog/img/plenro-transfer-1200.webp 1200w" sizes="(min-width:1240px) 1144px, 92vw" width="1200" height="475" loading="lazy" decoding="async" alt="Liste der bestätigten Wünsche und Fragen mit Knopf Freigeben und Übertragen in die Projektakte"></div><figcaption class="shot-cap">Übergabe in die Projektakte: ohne Freigabe geht ein Eintrag nur als Anzahl raus.</figcaption></figure>
-      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Meeting-KI">Meeting-KI anfragen</a></div>
+      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Meeting-KI">Meeting-KI anfragen</a><span class="note">Vorführung im Gespräch, mit Beispieldaten.</span></div>
     </article>
 
     <article class="prod" id="coredex" aria-labelledby="h-cd">
@@ -1075,6 +1147,7 @@ footer p{max-width:80ch;margin-top:6px}
     <div class="faq">
       <details><summary><span>Was kostet das?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Preise gibt es auf Anfrage, weil sie vom Umfang abhängen. Vor jedem Aufbau bekommen Sie einen schriftlichen Umfang mit Preis. Erst danach entscheiden Sie.</p></div></details>
       <details><summary><span>Sind die Bilder in diesem Katalog echt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Ja. Jeder Screenshot und jedes Rendering stammt aus einem System, das wir gebaut haben. Weil wir keine Kundendaten zeigen, laufen die Bilder mit Vorschau-Firmen wie „Musterbau“ oder „Muster Fliesen GmbH“. Wo Preise oder Mengen zu sehen sind, steht „Beispieldaten“ daneben.</p></div></details>
+      <details><summary><span>Woher stammen die Zahlen im Solar-Fall?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Antwortquote 5 % auf 37 % und Umsatz +180 % stammen aus der Projektauswertung NextCore zur Solar-Kampagne. Sie vergleichen den Zeitraum vor und nach dem Einsatz des visuellen Systems in einem Projekt. Mit dem Bild kam auch eine Vorprüfung der Dächer, die Auswertung trennt beides nicht. Die Zahlen sind keine Zusage für Ihren Betrieb. Details im <a class="tlink" href="/katalog/berichte/solar/">Fallbericht Solar</a>.</p></div></details>
       <details><summary><span>Wo liegen unsere Daten?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Das hängt vom Baustein ab, und wir sagen es Ihnen vor dem Start schriftlich: welcher Anbieter, welche Region, zu welchen Bedingungen. Bei Individualentwicklungen laufen die Systeme in Ihren eigenen Konten.</p><p>Beispiele: Das CRM läuft auf Servern in der EU (Irland). Die Meeting-KI transkribiert auf dem eigenen Server und speichert kein Audio. Der KI-Assistent kann Sprachnachrichten auf einem Rechner in Ihrem Büro verarbeiten.</p></div></details>
       <details><summary><span>Wem gehört das System?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Was wir individuell für Sie bauen, läuft in Ihren Konten auf Ihren Zugangsdaten. Am Ende des Aufbaus können Sie alles übernehmen, die Übergabe-Dokumentation gehört zur Lieferung. Bei fertigen Plattformen nutzen Sie ein bestehendes System. Wie Sie Ihre Daten dort mitnehmen, steht vor dem Start im Umfang.</p></div></details>
       <details><summary><span>Was, wenn die KI etwas Falsches schreibt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Deshalb gibt es Freigaben. Nachrichten an Kunden, Einträge in Projektakten und Angebote aus KI-Texten warten auf einen Menschen. In der Angebots-Plattform werden Zahlen in KI-Texten automatisch gegen die Rechnung geprüft. Wir garantieren keine Ergebnisse für Systeme, die mit Ihren Kunden sprechen. Wir vereinbaren vorher, woran wir gemessen werden.</p></div></details>
@@ -1097,6 +1170,7 @@ footer p{max-width:80ch;margin-top:6px}
           <li>Ein 30-Minuten-Gespräch, ohne Präsentation</li>
           <li>Ein schriftlicher Umfang mit Preis oder ein ehrliches Nein</li>
         </ol>
+        <p class="sub" style="margin-top:20px;font-size:var(--t-small)">Vorab lesen: <a class="tlink" style="color:var(--clay)" href="/katalog/berichte/solar/">Fallbericht Solar</a> · <a class="tlink" style="color:var(--clay)" href="/katalog/berichte/">alle Berichte</a> · <a class="tlink" style="color:var(--clay)" href="/katalog/skalierung/">Skalierungsplan mit Rechner</a></p>
         <div class="direct">
           <p class="label">Oder direkt</p>
           <a class="big-mail" href="mailto:support@nextcore-technologies.com?subject=Anfrage%20aus%20dem%20Katalog">support@nextcore-technologies.com</a>
@@ -1112,7 +1186,7 @@ footer p{max-width:80ch;margin-top:6px}
         <label class="fld"><span>Wofür interessieren Sie sich?</span>
           <select name="thema" id="thema">
             <option value="">Noch offen, bitte beraten</option>
-            <option>Angebots- und 3D-Plattform (Handwerk &amp; Bau)</option>
+            <option>Acuvend: visuelle Systeme (jede Branche)</option>
             <option>Meeting-KI</option>
             <option>CRM</option>
             <option>Website-Akquise</option>
@@ -1142,10 +1216,12 @@ footer p{max-width:80ch;margin-top:6px}
       <a href="/founder/">Gründer: Mario De Luca</a>
       <a href="/imprint/">Impressum</a>
       <a href="/privacy/">Datenschutz</a>
+      <a href="/katalog/berichte/">Berichte</a>
+      <a href="/katalog/skalierung/">Skalierung</a>
       <a class="no-print" href="/katalog/nextcore-katalog.pdf" download>Katalog als PDF</a>
     </nav>
     <p>NextCore von M. De Luca. Leistungen ausschließlich für Unternehmen.</p>
-    <p>Alle Firmen in Screenshots und Renderings sind erfunden. Stand: Dezember 2026.</p>
+    <p>Alle Firmen in Screenshots und Renderings sind erfunden. Zahlen im Fallbeispiel Solar: Projektauswertung NextCore, Solar-Kampagne. Stand: Dezember 2026.</p>
   </footer>
 </div>
 </main>
@@ -1225,6 +1301,9 @@ footer p{max-width:80ch;margin-top:6px}
 
   /* print: FAQ answers open, lazy images loaded */
   window.addEventListener('beforeprint', function(){ var im = document.querySelectorAll('img[loading="lazy"]'); for (var k = 0; k < im.length; k++) im[k].loading = 'eager'; var ds = document.querySelectorAll('.faq details'); for (var i = 0; i < ds.length; i++) ds[i].setAttribute('open', ''); });
+
+  /* ?thema=… (links from the report pages) preselects the topic */
+  (function(){ try { var t = new URLSearchParams(location.search).get('thema'); if (!t) return; var sel = document.getElementById('thema'); for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === t) sel.selectedIndex = i; } catch(e){} })();
 
   /* "anfragen" buttons preselect the topic */
   document.addEventListener('click', function(e){
