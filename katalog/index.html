@@ -87,7 +87,7 @@ figure{margin:0}
 .btn:active{transform:translateY(1px)}
 .btn-primary{background:var(--clay);color:var(--on-clay)}
 .btn-primary:hover{background:#E08766}
-.btn-quiet{border-color:var(--line-2);color:var(--ink)}
+.btn-quiet{border-color:var(--line-2);color:var(--ink);background:transparent}
 .btn-quiet:hover{border-color:var(--ink)}
 .btn svg{flex:none;transition:transform .25s var(--ease)}
 .btn:hover svg{transform:translateX(3px)}
@@ -180,7 +180,7 @@ h3{font-size:var(--t-h3);font-weight:620;font-stretch:104%;letter-spacing:-.012e
 .pa .a b{display:block;font-weight:620;font-stretch:104%;color:var(--ink)}
 .pa .a span{color:var(--ink-2)}
 .pa .go{font-size:var(--t-small);white-space:nowrap}
-@media (min-width:860px){.pa li{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;align-items:baseline}}
+@media (min-width:860px){.pa li{grid-template-columns:minmax(0,5fr) minmax(0,6fr) 9.5rem;align-items:baseline}}
 
 /* catalog overview: five groups, each a ruled column of entries */
 .cat{display:grid;gap:clamp(20px,2.4vw,28px);margin-top:clamp(32px,4vw,52px)}
@@ -289,7 +289,7 @@ h3{font-size:var(--t-h3);font-weight:620;font-stretch:104%;letter-spacing:-.012e
 /* feature grid (no screenshots): ruled two/three columns */
 .feat{display:grid;border-top:1px solid var(--ink)}
 .feat li{padding:20px 0;border-bottom:1px solid var(--line)}
-.feat li h4{font-weight:620;font-stretch:104%;font-size:1.0625rem}
+.feat li h3,.feat li h4{font-weight:620;font-stretch:104%;font-size:1.0625rem}
 .feat li p{margin-top:6px;color:var(--ink-2);font-size:var(--t-small)}
 @media (min-width:700px){.feat{grid-template-columns:1fr 1fr;column-gap:clamp(24px,3vw,48px)}}
 @media (min-width:1100px){.feat.t3{grid-template-columns:repeat(3,1fr)}}
@@ -403,6 +403,9 @@ footer p{max-width:80ch;margin-top:6px}
   .flow-step+.flow-step{border-top:1px solid var(--line)!important}
   section{padding-top:22pt}
   .print-break{break-before:page}
+  .cta-line{display:none!important}
+  .sec-head .label,.sec-head{break-after:avoid}
+  .faq details{break-inside:avoid}
   .prod-head,.flow-step,.grp,.dia,.shot,figure,.deliv li,.feat li,.pa li,.track li,.honest,.g4,.merch{break-inside:avoid}
   .sec-head,.prod-head h3,.pk{break-after:avoid}
   .prod{margin-top:18pt;padding-top:14pt}
@@ -501,8 +504,8 @@ footer p{max-width:80ch;margin-top:6px}
         </div>
         <p class="hero-note">Nur für Unternehmen. Antwort innerhalb eines Werktags.</p>
       </div>
-      <figure class="hero-shot" data-reveal>
-        <span class="tag">Gerendert aus einer Adresse</span>
+      <figure class="hero-shot">
+        <span class="tag">Beispiel-Rendering</span>
         <img src="/katalog/img/kino-efh-strasse-640.webp" srcset="/katalog/img/kino-efh-strasse-640.webp 640w, /katalog/img/kino-efh-strasse-960.webp 952w" sizes="(min-width:1040px) 560px, 92vw" width="952" height="531" alt="Gerendertes Einfamilienhaus mit Solarmodulen auf dem Dach, Blick von der Straße" fetchpriority="high">
         <figcaption>Kamerafahrt aus der Angebots-Plattform für Handwerk und Bau (Standbild). Fiktive Beispielfirma „Musterbau“, Gebäude und Umgebung als Darstellung, nicht vermessen.</figcaption>
       </figure>
@@ -531,7 +534,7 @@ footer p{max-width:80ch;margin-top:6px}
   </section>
 
   <!-- ═══ CATALOG OVERVIEW ═══ -->
-  <section id="uebersicht" aria-labelledby="h-cat">
+  <section id="uebersicht" class="print-break" aria-labelledby="h-cat">
     <div class="sec-head">
       <p class="label"><b>02</b> Katalog</p>
       <h2 id="h-cat">Fünf Bereiche, ein Ansprechpartner.</h2>
@@ -558,8 +561,8 @@ footer p{max-width:80ch;margin-top:6px}
       <div class="grp" data-reveal>
         <span class="n">C</span><h3>Marketing &amp; Content</h3><p class="k">Sichtbar werden, ohne Agentur-Schleife.</p>
         <ul>
-          <li><a href="#websites"><span><b>Websites</b><small>One-Pager bis Firmenseite</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#produktbilder"><span><b>Produktbilder aus dem Logo</b><small>Merch fotorealistisch gerendert</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#websites"><span><b>Websites</b><small>One-Pager bis Firmenseite</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#video"><span><b>Video-Produktion</b><small>Kurzvideos, Erklärfilme</small></span><i aria-hidden="true">→</i></a></li>
         </ul>
       </div>
@@ -647,7 +650,7 @@ footer p{max-width:80ch;margin-top:6px}
     <article class="prod" id="acuvend" aria-labelledby="h-acu">
       <div class="prod-head">
         <div>
-          <div class="pk"><span class="pill c">Plattform</span><span class="pill">Produkt: Acuvend</span></div>
+          <div class="pk"><span class="pill c">Plattform</span></div>
           <h3 id="h-acu">Angebots- und 3D-Plattform für Handwerk und Bau</h3>
           <p class="body">Adresse oder Firmenname eingeben, Gebäude auf dem Luftbild bestätigen, Gewerk planen. Die Plattform rechnet mit Ihren eigenen Katalogpreisen und erzeugt Angebot, Präsentation und Planblätter als PDF.</p>
         </div>
@@ -669,7 +672,7 @@ footer p{max-width:80ch;margin-top:6px}
         </div>
         <div class="flow-step" id="fs1" role="tabpanel" aria-labelledby="ft1">
           <div><p class="sn">SCHRITT 1 VON 5</p><h4>Adresse eingeben, Gebäude antippen</h4><p>Die Suche findet Adresse oder Firma, das Luftbild zeigt das Grundstück. Sie tippen die Gebäude an, die ins Angebot sollen.</p></div>
-          <figure><div class="shot"><img src="/katalog/img/acuvend-scan-640.webp" srcset="/katalog/img/acuvend-scan-640.webp 640w, /katalog/img/acuvend-scan-1200.webp 1200w" sizes="(min-width:900px) 680px, 92vw" width="1200" height="844" loading="lazy" decoding="async" alt="Scan-Ansicht mit Adresssuche und Luftbildkarte"></div><figcaption class="shot-cap">Scan-Ansicht der Plattform. Luftbild © Esri, Maxar, Earthstar Geographics.</figcaption></figure>
+          <figure><div class="shot"><img src="/katalog/img/acuvend-scan-640.webp" srcset="/katalog/img/acuvend-scan-640.webp 640w, /katalog/img/acuvend-scan-1200.webp 1200w" sizes="(min-width:900px) 680px, 92vw" width="1200" height="844" loading="lazy" decoding="async" alt="Scan-Ansicht mit Adresssuche und Luftbildkarte"></div><figcaption class="shot-cap">Scan-Ansicht der Plattform. Luftbild © Esri, Maxar, Earthstar Geographics; Gebäude © OpenStreetMap-Mitwirkende.</figcaption></figure>
         </div>
         <div class="flow-step" id="fs2" role="tabpanel" aria-labelledby="ft2" hidden>
           <div><p class="sn">SCHRITT 2 VON 5</p><h4>Einmal Ihren Katalog hinterlegen</h4><p>Module, Preise, Annahmen, Logo und Farbe. Die Plattform rechnet nur mit diesen Werten und zeigt, ob ein Katalog vollständig ist.</p></div>
@@ -716,7 +719,7 @@ footer p{max-width:80ch;margin-top:6px}
         </div>
         <div class="honest">
           <p class="label">Ehrlich gesagt</p>
-          <ul><li>Gebäude und Umgebung sind eine Darstellung, nicht vermessen. Die Plattform erfindet keine Details am Gebäude.</li><li>Gerendert wird auf eigener Hardware. Das Video schalten wir pro Kunde frei.</li></ul>
+          <ul><li>Gebäude und Umgebung sind eine Darstellung, nicht vermessen. Aus der Adresse kommen Grundfläche und Dachflächen, der Rest ist illustrativ.</li><li>Gerendert wird auf eigener Hardware. Das Video schalten wir pro Kunde frei.</li></ul>
         </div>
       </div>
       <div class="g4">
@@ -738,7 +741,7 @@ footer p{max-width:80ch;margin-top:6px}
         <ul class="does">
           <li><b>Nur lesen:</b> Firmenname, Projektname und freigegebene PDFs. Keine Notizen, keine Kontaktdaten, keine Adresse, kein Luftbild.</li>
           <li><b>Befristet:</b> 7, 14, 30 oder 90 Tage gültig, jederzeit widerrufbar, mit Zähler, wie oft er geöffnet wurde.</li>
-          <li><b>12 Erklärseiten:</b> eine pro Gewerk plus Penthouse, mit „Quellen und Belege“.</li>
+          <li><b>12 Erklärseiten:</b> elf zu den Gewerken und eine für Penthouse-Aufbauten, mit „Quellen und Belege“.</li>
         </ul>
       </div>
       <div class="g2 l">
@@ -759,13 +762,13 @@ footer p{max-width:80ch;margin-top:6px}
     <article class="prod" id="plenro" aria-labelledby="h-pl">
       <div class="prod-head">
         <div>
-          <div class="pk"><span class="pill c">Meeting-KI</span><span class="pill">Produkt: Plenro</span></div>
+          <div class="pk"><span class="pill c">Meeting-KI</span></div>
           <h3 id="h-pl">Ein Board, das mitschreibt, und ein Pult nur für Sie</h3>
           <p class="body">Während des Termins entstehen Notizen auf einem gemeinsamen Board: Wünsche, Fragen, Einwände, jeweils mit dem Satz, aus dem sie stammen. Am Pult sieht nur der Gesprächsführer Zahlen aus dem Angebot und Antworten auf Fragen.</p>
         </div>
         <ul class="does">
-          <li><b>Einwilligung zuerst:</b> ohne Zustimmung aller Beteiligten nimmt der Server kein Audio an.</li>
-          <li><b>Audio wird nicht gespeichert:</b> Transkription auf dem eigenen Server, das Audio liegt nur im Arbeitsspeicher.</li>
+          <li><b>Einwilligung zuerst:</b> das System ist so gebaut, dass Audio erst nach Zustimmung der Beteiligten angenommen wird.</li>
+          <li><b>Audio wird nach der Transkription verworfen:</b> so ist der Server aufgebaut, das Audio liegt nur im Arbeitsspeicher.</li>
           <li><b>Pitch-Zahlen mit Warnung:</b> ändert sich das Angebot, meldet das Pult „Pitch veraltet“.</li>
           <li><b>Wünsche ins Projekt:</b> nur nach Ihrer Freigabe, als neutrale Stichpunkte ohne Zitat und Namen, auf Wunsch einem Gewerk zugeordnet.</li>
         </ul>
@@ -778,7 +781,7 @@ footer p{max-width:80ch;margin-top:6px}
     <article class="prod" id="coredex" aria-labelledby="h-cd">
       <div class="prod-head">
         <div>
-          <div class="pk"><span class="pill c">CRM</span><span class="pill">Produkt: Coredex</span></div>
+          <div class="pk"><span class="pill c">CRM</span></div>
           <h3 id="h-cd">CRM für Teams, die telefonieren und abschließen</h3>
           <p class="body">Ein CRM, gebaut für Vertriebsteams mit Settern und Closern: vom Lead über den Anruf bis zum Abschluss und zur Auswertung. Datenbank und Server laufen in der EU (Irland).</p>
         </div>
@@ -922,7 +925,7 @@ footer p{max-width:80ch;margin-top:6px}
           <rect class="dn" x="476" y="28" width="192" height="88" rx="8"/><text class="dk" x="492" y="54">ASSISTENT</text><text class="dt" x="492" y="78">Meldung ans Team</text><text class="ds" x="492" y="98">sofort, in die Gruppe</text>
           <rect class="dn-f" x="712" y="28" width="192" height="88" rx="8"/><text class="dk" x="728" y="54">SIE</text><text class="dt" x="728" y="78">Freigabe „ja 3“</text><text class="ds" x="728" y="98">vor jedem Versand</text>
           <rect class="dn" x="932" y="28" width="96" height="88" rx="8"/><text class="dt" x="948" y="78">Kunde</text>
-          <text class="ds" x="12" y="152">Der Lead-Alarm arbeitet mit festen Regeln, ohne KI-Modell. So kommt jede Meldung, und es kommt keine erfundene.</text>
+          <text class="ds" x="12" y="152">Der Lead-Alarm arbeitet mit festen Regeln, ohne KI-Modell. Die Meldung enthält nur, was in der Anfrage steht.</text>
         </svg>
         <ol class="d-m track" id="lead-cap" style="border:0">
           <li><b>Neue Anfrage</b><small>Formular, Anzeige, Mail</small></li>
@@ -949,7 +952,7 @@ footer p{max-width:80ch;margin-top:6px}
         <li><h4>Anfrage an WhatsApp</h4><p>Neue Website-Anfrage, zusammengefasst und nach Dringlichkeit eingeordnet, landet auf Ihrem Handy.</p></li>
         <li><h4>Anfrage einordnen</h4><p>Jede Anfrage wird gegen Ihre Passungskriterien geprüft und ins Pipeline-Blatt geschrieben.</p></li>
         <li><h4>Nachfassen</h4><p>Erinnerungen und Antwortentwürfe für Tag 2, 5 und 10, zum Freigeben.</p></li>
-        <li><h4>Terminerinnerung</h4><p>Kunden bekommen ihre Erinnerung automatisch, Sie nichts mehr zu tun.</p></li>
+        <li><h4>Terminerinnerung</h4><p>Kunden bekommen ihre Erinnerung nach einer Vorlage, die Sie einmal freigeben.</p></li>
         <li><h4>Belegablage</h4><p>Rechnungen aus dem Postfach landen benannt im richtigen Ordner.</p></li>
         <li><h4>Kundenservice-Entwurf</h4><p>Antwortentwurf aus Ihren eigenen Unterlagen. Was nicht drinsteht, geht an einen Menschen.</p></li>
         <li><h4>Wochenbericht</h4><p>Markt und Wettbewerb, jede Aussage mit Quelle, jeden Montag im Postfach.</p></li>
@@ -1006,12 +1009,12 @@ footer p{max-width:80ch;margin-top:6px}
       <p class="sub">Alles in diesem Katalog ist so entstanden: ein konkreter Ablauf, ein schriftlicher Umfang, ein System, das läuft. Dasselbe machen wir für Ihren Prozess.</p>
     </div>
     <ul class="feat t3 mt">
-      <li><h4>Portale und interne Tools</h4><p>Kundenportale, Freigabe-Strecken, Dashboards, Rechner für Angebote.</p></li>
-      <li><h4>KI-Agenten mit Grenzen</h4><p>Schriftlich festgelegt: was der Agent darf, was nie, und wo er einen Menschen fragt.</p></li>
-      <li><h4>Schnittstellen</h4><p>Ihre Werkzeuge verbinden: CRM, Kalender, Zahlungen, Telefonie, Tabellen.</p></li>
-      <li><h4>3D und Rendering</h4><p>Szenen in Three.js und Blender, Planblätter, Produktbilder.</p></li>
-      <li><h4>Sprache und Transkription</h4><p>Spracherkennung auch lokal, Auswertung von Gesprächen mit Einwilligung.</p></li>
-      <li><h4>Dokumente als PDF</h4><p>Angebote, Berichte, Exposés aus Ihren Daten und Vorlagen.</p></li>
+      <li><h3>Portale und interne Tools</h3><p>Kundenportale, Freigabe-Strecken, Dashboards, Rechner für Angebote.</p></li>
+      <li><h3>KI-Agenten mit Grenzen</h3><p>Schriftlich festgelegt: was der Agent darf, was nie, und wo er einen Menschen fragt.</p></li>
+      <li><h3>Schnittstellen</h3><p>Ihre Werkzeuge verbinden: CRM, Kalender, Zahlungen, Telefonie, Tabellen.</p></li>
+      <li><h3>3D und Rendering</h3><p>Szenen in Three.js und Blender, Planblätter, Produktbilder.</p></li>
+      <li><h3>Sprache und Transkription</h3><p>Spracherkennung auch lokal, Auswertung von Gesprächen mit Einwilligung.</p></li>
+      <li><h3>Dokumente als PDF</h3><p>Angebote, Berichte, Exposés aus Ihren Daten und Vorlagen.</p></li>
     </ul>
     <div class="chips mt" aria-label="Werkzeuge, mit denen wir bauen">
       <span class="chip">Node.js</span><span class="chip">Next.js</span><span class="chip">Python</span><span class="chip">Postgres / Supabase</span><span class="chip">Three.js</span><span class="chip">Blender</span><span class="chip">n8n</span><span class="chip">Claude API</span><span class="chip">whisper</span><span class="chip">Playwright</span><span class="chip">Stripe</span>
@@ -1074,7 +1077,7 @@ footer p{max-width:80ch;margin-top:6px}
       <details><summary><span>Sind die Bilder in diesem Katalog echt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Ja. Jeder Screenshot und jedes Rendering stammt aus einem System, das wir gebaut haben. Weil wir keine Kundendaten zeigen, laufen die Bilder mit Vorschau-Firmen wie „Musterbau“ oder „Muster Fliesen GmbH“. Wo Preise oder Mengen zu sehen sind, steht „Beispieldaten“ daneben.</p></div></details>
       <details><summary><span>Wo liegen unsere Daten?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Das hängt vom Baustein ab, und wir sagen es Ihnen vor dem Start schriftlich: welcher Anbieter, welche Region, zu welchen Bedingungen. Bei Individualentwicklungen laufen die Systeme in Ihren eigenen Konten.</p><p>Beispiele: Das CRM läuft auf Servern in der EU (Irland). Die Meeting-KI transkribiert auf dem eigenen Server und speichert kein Audio. Der KI-Assistent kann Sprachnachrichten auf einem Rechner in Ihrem Büro verarbeiten.</p></div></details>
       <details><summary><span>Wem gehört das System?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Was wir individuell für Sie bauen, läuft in Ihren Konten auf Ihren Zugangsdaten. Am Ende des Aufbaus können Sie alles übernehmen, die Übergabe-Dokumentation gehört zur Lieferung. Bei fertigen Plattformen nutzen Sie ein bestehendes System. Wie Sie Ihre Daten dort mitnehmen, steht vor dem Start im Umfang.</p></div></details>
-      <details><summary><span>Was, wenn die KI etwas Falsches schreibt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Deshalb gibt es Freigaben. Nachrichten an Kunden, Einträge in Projektakten und Angebote aus KI-Texten warten auf einen Menschen. In der Angebots-Plattform wird jede Zahl in einem KI-Text einzeln gegen die Rechnung geprüft. Wir garantieren keine Ergebnisse für Systeme, die mit Ihren Kunden sprechen. Wir vereinbaren vorher, woran wir gemessen werden.</p></div></details>
+      <details><summary><span>Was, wenn die KI etwas Falsches schreibt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Deshalb gibt es Freigaben. Nachrichten an Kunden, Einträge in Projektakten und Angebote aus KI-Texten warten auf einen Menschen. In der Angebots-Plattform werden Zahlen in KI-Texten automatisch gegen die Rechnung geprüft. Wir garantieren keine Ergebnisse für Systeme, die mit Ihren Kunden sprechen. Wir vereinbaren vorher, woran wir gemessen werden.</p></div></details>
       <details><summary><span>Wie schnell läuft etwas?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Die Analyse dauert in der Regel etwa eine Woche. Ein erstes funktionierendes System folgt typischerweise zwei bis vier Wochen danach. Wir schneiden den ersten Abschnitt bewusst klein.</p></div></details>
       <details><summary><span>Arbeiten Sie mit Privatpersonen?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Nein. Wir arbeiten ausschließlich für Unternehmen.</p></div></details>
     </div>
@@ -1103,7 +1106,7 @@ footer p{max-width:80ch;margin-top:6px}
       <form class="cform" id="cform" novalidate>
         <div class="frow">
           <label class="fld"><span>Name</span><input name="name" autocomplete="name" required></label>
-          <label class="fld"><span>Unternehmen</span><input name="company" autocomplete="organization"></label>
+          <label class="fld"><span>Unternehmen</span><input name="company" autocomplete="organization" required></label>
         </div>
         <label class="fld"><span>Geschäftliche E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
         <label class="fld"><span>Wofür interessieren Sie sich?</span>
@@ -1142,7 +1145,7 @@ footer p{max-width:80ch;margin-top:6px}
       <a class="no-print" href="/katalog/nextcore-katalog.pdf" download>Katalog als PDF</a>
     </nav>
     <p>NextCore von M. De Luca. Leistungen ausschließlich für Unternehmen.</p>
-    <p>Produktnamen in diesem Katalog bezeichnen Systeme, die NextCore entwickelt hat. Alle Firmen in Screenshots und Renderings sind erfunden. Stand: Dezember 2026.</p>
+    <p>Alle Firmen in Screenshots und Renderings sind erfunden. Stand: Dezember 2026.</p>
   </footer>
 </div>
 </main>
@@ -1201,22 +1204,22 @@ footer p{max-width:80ch;margin-top:6px}
     var flows = document.querySelectorAll('[data-flow]');
     Array.prototype.forEach.call(flows, function(f){
       var tabs = f.querySelectorAll('[role="tab"]'), panels = f.querySelectorAll('[role="tabpanel"]'), bar = f.querySelector('.prog i'), cur = 0;
-      function show(n, focus){
+      function show(n, focus, quiet){
         cur = (n + tabs.length) % tabs.length;
         for (var i = 0; i < tabs.length; i++){ var on = i === cur; tabs[i].setAttribute('aria-selected', on ? 'true' : 'false'); tabs[i].tabIndex = on ? 0 : -1; panels[i].hidden = !on; }
         if (bar) bar.style.width = ((cur + 1) / tabs.length * 100) + '%';
         if (focus) tabs[cur].focus();
-        tabs[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (!quiet) tabs[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' });
       }
       Array.prototype.forEach.call(tabs, function(t, i){
         t.addEventListener('click', function(){ show(i); });
-        t.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight'){ e.preventDefault(); show(cur + 1, true); } if (e.key === 'ArrowLeft'){ e.preventDefault(); show(cur - 1, true); } });
+        t.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight'){ e.preventDefault(); show(cur + 1, true); } if (e.key === 'ArrowLeft'){ e.preventDefault(); show(cur - 1, true); } if (e.key === 'Home'){ e.preventDefault(); show(0, true); } if (e.key === 'End'){ e.preventDefault(); show(tabs.length - 1, true); } });
       });
       var p = f.querySelector('[data-prev]'), n = f.querySelector('[data-next]');
       if (p) p.addEventListener('click', function(){ show(cur - 1); });
       if (n) n.addEventListener('click', function(){ show(cur + 1); });
       window.addEventListener('beforeprint', function(){ for (var i = 0; i < panels.length; i++) panels[i].hidden = false; });
-      window.addEventListener('afterprint', function(){ show(cur); });
+      window.addEventListener('afterprint', function(){ show(cur, false, true); });
     });
   })();
 
@@ -1249,6 +1252,7 @@ footer p{max-width:80ch;margin-top:6px}
       });
       return bad;
     }
+    form.addEventListener('change', function(e){ if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
     form.addEventListener('input', function(e){ if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
     function payload(){
       var d = new FormData(form), o = {};
