@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leistungskatalog | NextCore von M. De Luca</title>
+<meta name="description" content="Was NextCore von M. De Luca baut: Angebots- und 3D-Systeme für Handwerk und Bau, Meeting-KI für den Vertrieb, CRM, KI-Assistenten, Automationen, Websites und Produktbilder. Mit Bildern aus den echten Systemen.">
+<link rel="canonical" href="https://nextcore-technologies.com/katalog/">
+<meta name="theme-color" content="#F7F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NextCore">
+<meta property="og:title" content="Leistungskatalog | NextCore von M. De Luca">
+<meta property="og:description" content="Software, die in Ihrem Betrieb läuft: Angebote mit 3D, Meeting-KI, CRM, KI-Assistenten, Automationen, Websites, Produktbilder.">
+<meta property="og:url" content="https://nextcore-technologies.com/katalog/">
+<meta property="og:image" content="https://nextcore-technologies.com/og.png">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/katalog/img/kino-efh-strasse-640.webp" imagesrcset="/katalog/img/kino-efh-strasse-640.webp 640w, /katalog/img/kino-efh-strasse-960.webp 952w" imagesizes="(min-width:1040px) 560px, 92vw" fetchpriority="high">
+<script>
+/* theme before first paint: same key as the home page ('nc-theme') */
+(function(){var d=document.documentElement,t;try{t=localStorage.getItem('nc-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);d.className+=" js";})();
+</script>
+<style>
+/* ═══ FONT: Archivo, self-hosted, variable weight + width (same files as the home page) ═══ */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ═══ TOKENS: identical to /index.html. Paper, ink, one clay accent. ═══ */
+:root{
+  --paper:#F7F4EF; --paper-2:#EFEAE2; --paper-3:#E6DFD5;
+  --line:#DDD5CA; --line-2:#C9BFB2;
+  --ink:#1D1A17; --ink-2:#4F4842; --ink-3:#6B635B;
+  --clay:#D97757; --clay-ink:#A44A2B; --clay-tint:#F5E4DA;
+  --night:#1B1815; --night-2:#25211D; --night-line:#3A342E; --night-ink:#F3EEE8; --night-ink-2:#B9AFA4;
+  --ok:#2F6B45; --err:#B3261E; --warn-bg:#FBF1DC; --warn-ink:#6E4B12;
+  --on-clay:#1D1A17; --field:#FFFDFA; --mark:#1D1A17; --shot:#FFFFFF;
+  --font:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --t-label:clamp(.74rem,.72rem + .1vw,.8rem);
+  --t-small:.9375rem;
+  --t-body:clamp(1rem,.97rem + .15vw,1.0625rem);
+  --t-lede:clamp(1.0625rem,1rem + .3vw,1.1875rem);
+  --t-h3:clamp(1.125rem,1.06rem + .3vw,1.3125rem);
+  --t-h2:clamp(1.95rem,1.35rem + 2.6vw,3.5rem);
+  --t-h1:clamp(2.35rem,1.5rem + 3.9vw,4.4rem);
+  --gutter:clamp(16px,4.5vw,48px);
+  --maxw:1240px;
+  --sec:clamp(72px,10vw,140px);
+  --r-sm:6px; --r:12px; --r-lg:20px;
+  --ease:cubic-bezier(.25,1,.5,1); --ease-x:cubic-bezier(.16,1,.3,1);
+  --z-header:20; --z-drawer:30; --z-skip:40;
+}
+:root[data-theme="dark"]{--paper:#151311; --paper-2:#1D1A17; --paper-3:#26221E; --line:#2E2925; --line-2:#433B35;
+  --ink:#F3EEE8; --ink-2:#CFC5BA; --ink-3:#A3988D; --clay-ink:#E9946F; --clay-tint:#3A251B;
+  --night:#0D0C0B; --night-2:#1A1714; --night-line:#352F2A; --ok:#7CC596; --err:#F2867C; --warn-bg:#33281A; --warn-ink:#F0CF94;
+  --field:#1B1816; --mark:#2B2622; --shot:#1D1A17; color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#151311; --paper-2:#1D1A17; --paper-3:#26221E; --line:#2E2925; --line-2:#433B35;
+  --ink:#F3EEE8; --ink-2:#CFC5BA; --ink-3:#A3988D; --clay-ink:#E9946F; --clay-tint:#3A251B;
+  --night:#0D0C0B; --night-2:#1A1714; --night-line:#352F2A; --ok:#7CC596; --err:#F2867C; --warn-bg:#33281A; --warn-ink:#F0CF94;
+  --field:#1B1816; --mark:#2B2622; --shot:#1D1A17; color-scheme:dark}}
+
+/* ═══ BASE ═══ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.62 var(--font);font-stretch:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+::selection{background:var(--clay);color:var(--on-clay)}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px solid var(--clay-ink);outline-offset:3px;border-radius:3px}
+h1,h2,h3,h4{margin:0;font-weight:inherit}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+figure{margin:0}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:-9999px;top:0;z-index:var(--z-skip);background:var(--ink);color:var(--paper);padding:12px 18px;font:600 14px/1 var(--font);border-radius:var(--r-sm);text-decoration:none}
+.skip:focus{left:12px;top:12px}
+.label{font-size:var(--t-label);font-weight:650;font-stretch:78%;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--ink-3)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 1rem/1 var(--font);font-stretch:104%;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--clay);color:var(--on-clay)}
+.btn-primary:hover{background:#E08766}
+.btn-quiet{border-color:var(--line-2);color:var(--ink)}
+.btn-quiet:hover{border-color:var(--ink)}
+.btn svg{flex:none;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.tlink{color:var(--clay-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--clay-ink) 45%,transparent)}
+.tlink:hover{text-decoration-color:currentColor}
+
+/* ═══ HEADER (same build as the home page) ═══ */
+header{position:sticky;top:0;z-index:var(--z-header);background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none;min-height:44px}
+.mark{width:26px;height:26px;flex:none}
+.mark-bg{fill:var(--mark)}
+.brand b{font-weight:700;font-stretch:112%;font-size:1.125rem;letter-spacing:-.02em}
+.brand b span{color:var(--clay-ink)}
+.brand small{display:none;font-size:.8125rem;font-weight:500;color:var(--ink-3);margin-left:2px}
+@media (min-width:560px){.brand small{display:inline}}
+.navlinks{display:none;gap:2px}
+.navlinks a{position:relative;font-size:.9375rem;font-weight:500;color:var(--ink-2);text-decoration:none;padding:10px 11px;border-radius:999px;transition:color .2s var(--ease),background-color .2s var(--ease)}
+.navlinks a:hover{color:var(--ink);background:var(--paper-2)}
+.navlinks a[aria-current="true"]{color:var(--ink)}
+.navlinks a[aria-current="true"]::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:var(--clay)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav .btn{min-height:42px;padding:0 18px;font-size:.9375rem}
+.nav .btn-pdf{display:none}
+.theme{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.theme:hover{border-color:var(--ink-3);background:var(--paper-2)}
+.theme svg{width:20px;height:20px;overflow:visible}
+.theme .orb{fill:currentColor;transition:r .5s var(--ease-x)}
+.theme .cut{transition:cx .55s var(--ease-x),cy .55s var(--ease-x)}
+.theme .rays{stroke:currentColor;stroke-width:1.6;stroke-linecap:round;transform-origin:12px 12px;transition:transform .55s var(--ease-x),opacity .35s var(--ease)}
+.theme[aria-pressed="true"] .orb{r:8px}
+.theme[aria-pressed="true"] .cut{cx:17px;cy:7px}
+.theme[aria-pressed="true"] .rays{transform:rotate(-90deg) scale(.4);opacity:0}
+.theme[aria-pressed="true"]{color:var(--clay)}
+.burger{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;cursor:pointer;color:var(--ink)}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor;transition:transform .25s var(--ease)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+@media (max-width:420px){.nav-right .btn-primary{display:none}}
+@media (min-width:1180px){.navlinks{display:flex}.burger{display:none}.nav .btn-pdf{display:inline-flex}}
+.drawer{position:fixed;inset:68px 0 0 0;z-index:var(--z-drawer);background:var(--paper);overflow:auto;padding:12px var(--gutter) 40px;border-top:1px solid var(--line)}
+.drawer[hidden]{display:none}
+.drawer nav a{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.3125rem;font-weight:600;font-stretch:108%;letter-spacing:-.015em}
+.drawer .btn{margin-top:16px;width:100%}
+
+/* ═══ HERO ═══ */
+.hero{position:relative;isolation:isolate;padding:clamp(36px,6vw,88px) 0 0}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:100%;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.5;-webkit-mask-image:radial-gradient(110% 80% at 90% 0%,#000 0%,transparent 60%);mask-image:radial-gradient(110% 80% at 90% 0%,#000 0%,transparent 60%)}
+.hero-grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+@media (min-width:1040px){.hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--clay);flex:none}
+h1{font-size:var(--t-h1);font-weight:650;font-stretch:112%;line-height:1;letter-spacing:-.035em;text-wrap:balance;max-width:16ch}
+h1 em{font-style:normal;color:var(--clay-ink)}
+@media (max-width:420px){h1{font-stretch:102%;letter-spacing:-.03em}}
+h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
+.lede{margin-top:clamp(18px,3vw,28px);font-size:var(--t-lede);line-height:1.6;color:var(--ink-2);max-width:58ch;text-wrap:pretty}
+.lede strong{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3.4vw,32px)}
+.hero-note{margin-top:14px;font-size:var(--t-small);color:var(--ink-3)}
+.hero-shot{position:relative}
+.hero-shot img{width:100%;aspect-ratio:952/531;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--line-2);background:var(--paper-2)}
+.hero-shot figcaption{margin-top:12px;font-size:.8125rem;color:var(--ink-3);line-height:1.5}
+.hero-shot .tag{position:absolute;left:14px;top:14px;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:.75rem;font-weight:650;font-stretch:80%;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.keyfacts{display:grid;grid-template-columns:1fr;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
+.keyfacts>div{padding:16px 0 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:12px;align-items:baseline}
+.keyfacts dt{margin:0}
+.keyfacts dd{margin:0;font-weight:550;font-stretch:104%;font-size:1.0625rem}
+@media (min-width:760px){.keyfacts{grid-template-columns:repeat(4,1fr)}.keyfacts>div{display:block;padding:18px 20px 0 0;border-bottom:0}.keyfacts>div+div{padding-left:20px;border-left:1px solid var(--line)}.keyfacts dd{margin-top:8px}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:var(--sec) 0 0}
+.sec-head{max-width:760px}
+.sec-head .label{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.sec-head .label b{color:var(--clay-ink);font-weight:700}
+h2{font-size:var(--t-h2);font-weight:640;font-stretch:110%;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.sub{margin-top:18px;max-width:60ch;color:var(--ink-2);font-size:var(--t-lede);line-height:1.6;text-wrap:pretty}
+h3{font-size:var(--t-h3);font-weight:620;font-stretch:104%;letter-spacing:-.012em;line-height:1.25}
+.body{color:var(--ink-2);max-width:62ch}
+.mt{margin-top:clamp(28px,4vw,48px)}
+
+/* problem → answer: a ruled table, not cards */
+.pa{border-top:1px solid var(--ink)}
+.pa li{display:grid;gap:6px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pa .q{color:var(--ink-3)}
+.pa .q b{display:block;color:var(--ink-2);font-weight:550}
+.pa .a b{display:block;font-weight:620;font-stretch:104%;color:var(--ink)}
+.pa .a span{color:var(--ink-2)}
+.pa .go{font-size:var(--t-small);white-space:nowrap}
+@media (min-width:860px){.pa li{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;align-items:baseline}}
+
+/* catalog overview: five groups, each a ruled column of entries */
+.cat{display:grid;gap:clamp(20px,2.4vw,28px);margin-top:clamp(32px,4vw,52px)}
+@media (min-width:760px){.cat{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.cat{grid-template-columns:repeat(6,1fr)}.cat>.grp{grid-column:span 2}.cat>.grp.wide{grid-column:span 3}}
+.grp{border:1px solid var(--line-2);border-radius:var(--r-lg);padding:clamp(20px,2.4vw,26px);background:var(--paper);display:flex;flex-direction:column}
+.grp .n{font-size:var(--t-label);font-weight:700;font-stretch:85%;color:var(--clay-ink);letter-spacing:.06em}
+.grp h3{margin-top:6px}
+.grp p.k{margin-top:6px;color:var(--ink-3);font-size:var(--t-small)}
+.grp ul{margin-top:16px;border-top:1px solid var(--line)}
+.grp li a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.grp li a b{font-weight:580;display:block;line-height:1.3}
+.grp li a small{display:block;color:var(--ink-3);font-size:.875rem;line-height:1.4;margin-top:2px}
+.grp li a i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-style:normal;color:var(--ink-3);transition:all .2s var(--ease)}
+.grp li a:hover i{background:var(--clay);border-color:var(--clay);color:var(--on-clay)}
+.grp li a:hover b{color:var(--clay-ink)}
+
+/* diagrams: inline SVG coloured by the same tokens */
+.dia{margin-top:clamp(28px,4vw,44px);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(16px,2.4vw,28px);background:var(--paper)}
+.dia svg{display:block;width:100%;height:auto}
+.dia .d-m{display:block}.dia .d-d{display:none}
+@media (min-width:860px){.dia .d-m{display:none}.dia .d-d{display:block}}
+.dia figcaption{margin-top:14px;font-size:.8125rem;color:var(--ink-3);line-height:1.5;max-width:90ch}
+.dia text{font-family:var(--font)}
+.dn{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.dn-f{fill:var(--clay-tint);stroke:var(--clay);stroke-width:1.2}
+.dn-s{fill:var(--paper-2);stroke:var(--line-2);stroke-width:1}
+.dn-b{fill:none;stroke:var(--line-2);stroke-width:1;stroke-dasharray:4 4}
+.dt{fill:var(--ink);font-size:14px;font-weight:620;font-stretch:104%}
+.ds{fill:var(--ink-3);font-size:12px}
+.dk{fill:var(--clay-ink);font-size:11px;font-weight:700;letter-spacing:.08em}
+.dl{stroke:var(--ink-3);stroke-width:1.2;fill:none}
+.dl-a{stroke:var(--clay);stroke-width:1.6;fill:none}
+.dl-d{stroke:var(--ink-3);stroke-width:1;fill:none;stroke-dasharray:4 3}
+.dlab{fill:var(--clay-ink);font-size:11px;font-weight:650;letter-spacing:.06em}
+.dmask{fill:var(--paper)}
+.ah{fill:var(--ink-3)}.ah-a{fill:var(--clay)}
+
+/* product detail */
+.prod{display:grid;gap:clamp(28px,4vw,48px);margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--ink)}
+.prod:first-of-type{border-top:0;padding-top:0}
+.prod-head{display:grid;gap:14px}
+@media (min-width:1040px){.prod-head{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,5vw,72px);align-items:start}}
+.prod-head .pk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:650;font-stretch:82%;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-2);border-radius:999px;padding:5px 10px;color:var(--ink-2)}
+.pill.c{border-color:var(--clay);color:var(--clay-ink)}
+.prod-head h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.25rem);font-weight:640;font-stretch:108%;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.prod-head .body{margin-top:14px}
+.does{border-top:1px solid var(--line)}
+.does li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.does li::before{content:"";position:absolute;left:2px;top:21px;width:10px;height:10px;border-radius:3px;background:var(--clay)}
+.does li b{color:var(--ink);font-weight:600}
+.cta-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+.cta-line .note{font-size:.875rem;color:var(--ink-3)}
+
+/* screenshots: framed like a window, caption says what is example data */
+.shot{border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:var(--shot)}
+.shot img{width:100%}
+.shot-cap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-top:10px;font-size:.8125rem;color:var(--ink-3);line-height:1.5}
+.ex{display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);color:var(--warn-ink);border-radius:var(--r-sm);padding:2px 8px;font-size:.75rem;font-weight:650}
+.g2{display:grid;gap:clamp(18px,2.4vw,28px)}
+@media (min-width:860px){.g2{grid-template-columns:1fr 1fr}.g2.l{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.g4{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (min-width:860px){.g4{grid-template-columns:repeat(4,1fr)}}
+.g4 img{aspect-ratio:952/531;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--line)}
+.merch{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (min-width:860px){.merch{grid-template-columns:repeat(4,1fr)}}
+.merch img{border-radius:var(--r);border:1px solid var(--line);aspect-ratio:4/5;object-fit:cover;background:#E9E9E7}
+
+/* step explainer (visualize pattern): tabs + one stage. Without JS: every step stacked. */
+.flow{border:1px solid var(--line-2);border-radius:var(--r-lg);overflow:hidden;background:var(--paper)}
+.flow-tabs{display:none}
+.js .flow-tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--paper-2);scrollbar-width:none}
+.flow-tabs::-webkit-scrollbar{display:none}
+.flow-tabs button{flex:1 0 auto;display:flex;align-items:center;gap:10px;padding:14px 18px;min-height:52px;background:transparent;border:0;border-right:1px solid var(--line);cursor:pointer;font:600 .9375rem/1.2 var(--font);color:var(--ink-3);text-align:left;white-space:nowrap}
+.flow-tabs button:last-child{border-right:0}
+.flow-tabs button span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);font-size:.75rem;font-weight:700;flex:none}
+.flow-tabs button[aria-selected="true"]{color:var(--ink);background:var(--paper);box-shadow:inset 0 -2px 0 var(--clay)}
+.flow-tabs button[aria-selected="true"] span{background:var(--clay);border-color:var(--clay);color:var(--on-clay)}
+.flow-step{display:grid;gap:20px;padding:clamp(18px,2.6vw,28px)}
+.flow-step+.flow-step{border-top:1px solid var(--line)}
+.js .flow-step+.flow-step{border-top:0}
+.js .flow-step[hidden]{display:none}
+@media (min-width:900px){.flow-step{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center;gap:clamp(24px,3vw,44px)}}
+.flow-step .sn{font-size:var(--t-label);font-weight:700;font-stretch:85%;color:var(--clay-ink);letter-spacing:.06em}
+.flow-step h4{margin-top:6px;font-size:var(--t-h3);font-weight:620;font-stretch:104%;letter-spacing:-.012em}
+.flow-step p{margin-top:8px;color:var(--ink-2)}
+.flow-step .shot-cap{margin-top:8px}
+.flow-nav{display:none}
+.js .flow-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 clamp(18px,2.6vw,28px) clamp(16px,2.4vw,24px)}
+.flow-nav button{min-height:40px;padding:0 16px;font-size:.875rem}
+.flow-nav .prog{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.flow-nav .prog i{display:block;height:100%;width:20%;background:var(--clay);transition:width .45s var(--ease-x)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.875rem;font-weight:550;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;line-height:1.3}
+.chip em{font-style:normal;color:var(--clay-ink);font-weight:650}
+
+/* honesty box */
+.honest{border-left:3px solid var(--clay);background:var(--paper-2);border-radius:0 var(--r) var(--r) 0;padding:16px 20px}
+.honest .label{margin-bottom:6px}
+.honest p,.honest li{color:var(--ink-2);font-size:var(--t-small)}
+.honest li{padding:3px 0 3px 16px;position:relative}
+.honest li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:1.5px;background:var(--ink-3)}
+
+/* feature grid (no screenshots): ruled two/three columns */
+.feat{display:grid;border-top:1px solid var(--ink)}
+.feat li{padding:20px 0;border-bottom:1px solid var(--line)}
+.feat li h4{font-weight:620;font-stretch:104%;font-size:1.0625rem}
+.feat li p{margin-top:6px;color:var(--ink-2);font-size:var(--t-small)}
+@media (min-width:700px){.feat{grid-template-columns:1fr 1fr;column-gap:clamp(24px,3vw,48px)}}
+@media (min-width:1100px){.feat.t3{grid-template-columns:repeat(3,1fr)}}
+
+/* track: a horizontal pipeline drawn with HTML so it reflows on phones */
+.track{display:grid;gap:0;counter-reset:t;border:1px solid var(--line-2);border-radius:var(--r-lg);overflow:hidden}
+.track li{counter-increment:t;position:relative;padding:16px 18px 16px 56px;border-bottom:1px solid var(--line);background:var(--paper)}
+.track li:last-child{border-bottom:0}
+.track li::before{content:counter(t);position:absolute;left:18px;top:16px;width:24px;height:24px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.track li.you{background:var(--clay-tint)}
+.track li.you::before{background:var(--clay);border-color:var(--clay);color:var(--on-clay)}
+.track b{display:block;font-weight:620;line-height:1.3}
+.track small{display:block;color:var(--ink-3);font-size:.875rem;margin-top:2px;line-height:1.4}
+@media (min-width:1000px){.track{grid-template-columns:repeat(4,1fr)}.track li{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.track li:nth-child(4n){border-right:0}.track li:nth-last-child(-n+4){border-bottom:0}}
+
+.track.t2{grid-template-columns:1fr 1fr}
+.track.t2 li{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.track.t2 li:nth-child(2n){border-right:0}
+.track.t2 li:nth-last-child(-n+2){border-bottom:0}
+.cpanel h2{font-size:clamp(1.85rem,1.3rem + 2vw,2.9rem)}
+
+/* packages */
+.pk9{display:grid;gap:0;border-top:1px solid var(--ink);counter-reset:p}
+.pk9 li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pk9 li::before{content:counter(p,decimal-leading-zero);grid-row:span 2;font-size:.875rem;font-weight:700;font-stretch:85%;color:var(--clay-ink);padding-top:2px}
+.pk9 b{font-weight:600}
+.pk9 span{color:var(--ink-2);font-size:var(--t-small)}
+@media (min-width:860px){.pk9{grid-template-columns:1fr 1fr 1fr;column-gap:clamp(20px,3vw,40px)}}
+
+/* delivery */
+.deliv{display:grid;gap:12px}
+@media (min-width:760px){.deliv{grid-template-columns:repeat(3,1fr)}}
+.deliv li{border:1px solid var(--line-2);border-radius:var(--r);padding:18px 20px;background:var(--paper)}
+.deliv li .label{color:var(--clay-ink)}
+.deliv li b{display:block;margin-top:8px;font-weight:620;font-stretch:104%}
+.deliv li p{margin-top:6px;color:var(--ink-2);font-size:var(--t-small)}
+
+/* faq */
+.faq{border-top:1px solid var(--ink);margin-top:clamp(28px,4vw,44px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;cursor:pointer;font-size:var(--t-h3);font-weight:600;font-stretch:104%;letter-spacing:-.01em;line-height:1.3;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:var(--ink);transition:transform .3s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i{background:var(--clay);border-color:var(--clay)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.fa{padding:0 0 24px;color:var(--ink-2);max-width:68ch}
+.fa p+p{margin-top:10px}
+
+/* contact (dark panel, same as home) */
+#anfrage{padding-bottom:0}
+.cpanel{background:var(--night);color:var(--night-ink);border-radius:clamp(16px,2.4vw,28px);padding:clamp(28px,5vw,64px) clamp(18px,4.5vw,64px);display:grid;gap:clamp(32px,4vw,56px)}
+:root[data-theme="dark"] .cpanel{border:1px solid var(--night-line)}
+.cpanel .label{color:var(--night-ink-2)}
+.cpanel .sec-head .label b{color:var(--clay)}
+.cpanel .sub{color:var(--night-ink-2)}
+@media (min-width:1040px){.cpanel{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,5vw,72px)}}
+.next{margin-top:clamp(24px,3vw,32px);counter-reset:n}
+.next li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--night-line);color:var(--night-ink)}
+.next li::before{content:counter(n);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--clay);color:var(--clay);font-size:.75rem;font-weight:700}
+.direct{margin-top:clamp(24px,3vw,32px);padding-top:20px;border-top:1px solid var(--night-line)}
+.direct .label{margin-bottom:10px}
+.big-mail{display:inline-block;color:var(--night-ink);font-size:clamp(1.0625rem,1rem + .5vw,1.3125rem);font-weight:600;text-decoration:none;border-bottom:1px solid var(--clay);padding-bottom:2px;word-break:break-word}
+.big-mail:hover{color:var(--clay)}
+.cform{background:var(--paper);color:var(--ink);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);display:grid;gap:18px;align-content:start}
+.frow{display:grid;gap:18px}
+@media (min-width:620px){.frow{grid-template-columns:1fr 1fr}}
+.fld{display:grid;gap:7px}
+.fld>span{font-size:.875rem;font-weight:600;color:var(--ink)}
+.fld input,.fld textarea,.fld select{width:100%;font:400 1rem/1.45 var(--font);color:var(--ink);background:var(--field);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:12px 14px;min-height:48px}
+.fld select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.fld textarea{resize:vertical;min-height:120px}
+.fld textarea::placeholder{color:var(--ink-3)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--clay) 35%,transparent)}
+.fld [aria-invalid="true"]{border-color:var(--err);box-shadow:0 0 0 3px color-mix(in srgb,var(--err) 18%,transparent)}
+.chk{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:.875rem;color:var(--ink-2);line-height:1.5;cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}
+.chk input[aria-invalid="true"]{outline:2px solid var(--err);outline-offset:2px}
+.chk a{color:var(--clay-ink);text-underline-offset:3px}
+.fsend{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.fsend .btn{min-width:200px}
+.fsend .btn[disabled]{opacity:.6;cursor:progress}
+.fnote{font-size:.9375rem;line-height:1.45;color:var(--ink-2);flex:1 1 220px}
+.fnote:empty{display:none}
+.fnote.ok{color:var(--ok);font-weight:550}
+.fnote.err{color:var(--err);font-weight:550}
+.fnote a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+footer{padding:clamp(48px,6vw,72px) 0 clamp(48px,6vw,72px);color:var(--ink-3);font-size:.875rem}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.footnav{display:flex;flex-wrap:wrap;gap:4px 6px;margin:18px 0 14px}
+.footnav a{color:var(--ink-2);text-decoration:none;padding:10px 10px 10px 0;margin-right:8px}
+.footnav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+footer p{max-width:80ch;margin-top:6px}
+
+/* motion: blur-in reveal, off for reduced motion and without JS */
+.js [data-reveal]{opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .8s var(--ease-x),transform .8s var(--ease-x),filter .8s var(--ease-x)}
+.js [data-reveal].in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-reveal]{opacity:1;transform:none;filter:none;transition:none}*{transition-duration:.01ms!important;animation:none!important}}
+
+/* ═══ PRINT / PDF: white A4 document, every step and answer open ═══ */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  :root,:root[data-theme="dark"]{--paper:#fff;--paper-2:#F6F3EE;--paper-3:#EFEAE2;--ink:#1D1A17;--ink-2:#3F3934;--ink-3:#5E574F;--line:#DDD5CA;--line-2:#C9BFB2;--clay-ink:#A44A2B;--clay-tint:#F7E9E1;--night:#fff;--night-ink:#1D1A17;--night-ink-2:#3F3934;--night-line:#DDD5CA;--shot:#fff;--warn-bg:#FBF1DC;--warn-ink:#6E4B12}
+  body{font-size:10.5pt;line-height:1.5}
+  header,.drawer,.theme,.burger,.flow-tabs,.flow-nav,.cform,.actions,.cta-line .btn,.skip,.hero::before,.no-print{display:none!important}
+  .js [data-reveal]{opacity:1!important;transform:none!important;filter:none!important}
+  .flow-step[hidden]{display:grid!important}
+  .flow-step+.flow-step{border-top:1px solid var(--line)!important}
+  section{padding-top:22pt}
+  .print-break{break-before:page}
+  .prod-head,.flow-step,.grp,.dia,.shot,figure,.deliv li,.feat li,.pa li,.track li,.honest,.g4,.merch{break-inside:avoid}
+  .sec-head,.prod-head h3,.pk{break-after:avoid}
+  .prod{margin-top:18pt;padding-top:14pt}
+  h2{font-size:24pt}
+  h1{font-size:30pt}
+  .faq details>*:not(summary){display:block!important}
+  .faq summary i{display:none}
+  .faq details::details-content{block-size:auto!important;content-visibility:visible!important}
+  .cpanel{padding:0;color:#111;display:block}
+  .print-only{display:block!important}
+  a{text-decoration:none}
+  .dia .d-m{display:none}.dia .d-d{display:block}
+  .cat{grid-template-columns:1fr 1fr!important}.cat>.grp{grid-column:auto!important}
+  .g2{grid-template-columns:1fr 1fr!important}
+  .g4,.merch{grid-template-columns:repeat(4,1fr)!important}
+  .keyfacts{grid-template-columns:repeat(4,1fr)!important}.keyfacts>div{display:block!important;border-bottom:0!important}
+  .hero-grid{grid-template-columns:3fr 2fr!important}
+  h1{max-width:none!important}
+  .hero{padding-top:30pt!important}
+  footer{padding:14pt 0 0!important}
+  .faq summary{padding:9pt 0!important;min-height:0!important}
+  .fa{padding-bottom:10pt!important}
+  .prod-head{grid-template-columns:1fr 1fr!important}
+  .flow-step{grid-template-columns:2fr 3fr!important}
+  .feat{grid-template-columns:1fr 1fr!important}
+  .pk9{grid-template-columns:1fr 1fr 1fr!important}
+  .deliv{grid-template-columns:repeat(3,1fr)!important}
+  .track{grid-template-columns:repeat(4,1fr)!important}
+  .track.t2{grid-template-columns:1fr 1fr!important}
+  .pa li{grid-template-columns:5fr 6fr!important}.pa .go{display:none}
+}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav class="nav" aria-label="Katalog">
+      <a class="brand" href="/" aria-label="NextCore, Startseite">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1D1A17" class="mark-bg"/><circle cx="12" cy="12" r="6.6" stroke="#D97757" stroke-opacity=".55" stroke-width="1.2"/><circle cx="12" cy="12" r="2.7" fill="#D97757"/></svg>
+        <b>Next<span>Core</span></b><small>Katalog</small>
+      </a>
+      <div class="navlinks">
+        <a href="#uebersicht" data-spy="uebersicht">Übersicht</a>
+        <a href="#handwerk" data-spy="handwerk">Handwerk &amp; Bau</a>
+        <a href="#vertrieb" data-spy="vertrieb">Vertrieb</a>
+        <a href="#marketing" data-spy="marketing">Marketing</a>
+        <a href="#betrieb" data-spy="betrieb">Betrieb</a>
+        <a href="#individual" data-spy="individual">Individuell</a>
+        <a href="#ablauf" data-spy="ablauf">Ablauf</a>
+        <a href="#faq" data-spy="faq">FAQ</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme" id="themeBtn" type="button" aria-pressed="false" aria-label="Dunkelmodus" title="Dunkelmodus">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="moonCut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="24" cy="4" r="7" fill="#000"/></mask></defs><circle class="orb" cx="12" cy="12" r="5" mask="url(#moonCut)"/><g class="rays"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+        </button>
+        <a class="btn btn-quiet btn-pdf" href="/katalog/nextcore-katalog.pdf" download>PDF</a>
+        <a class="btn btn-primary" href="#anfrage">Anfrage</a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menü"><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Abschnitte">
+    <a href="#uebersicht">Übersicht</a>
+    <a href="#handwerk">Handwerk &amp; Bau</a>
+    <a href="#vertrieb">Vertrieb &amp; Meetings</a>
+    <a href="#marketing">Marketing &amp; Content</a>
+    <a href="#betrieb">Betrieb &amp; Automation</a>
+    <a href="#individual">Individualentwicklung</a>
+    <a href="#ablauf">So arbeiten wir</a>
+    <a href="#faq">FAQ</a>
+    <a href="/">Zur Startseite</a>
+  </nav>
+  <a class="btn btn-quiet" href="/katalog/nextcore-katalog.pdf" download>Katalog als PDF</a>
+  <a class="btn btn-primary" href="#anfrage">Projekt anfragen</a>
+</div>
+
+<main id="main">
+<div class="wrap">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow label">Leistungskatalog · NextCore von M. De Luca</p>
+        <h1 id="h-hero">Software, die in Ihrem Betrieb <em>wirklich arbeitet</em>.</h1>
+        <p class="lede">Wir bauen Systeme für Unternehmen: <strong>Angebote mit 3D-Planung für Handwerk und Bau, Meeting-KI für den Vertrieb, CRM, KI-Assistenten, Automationen, Websites und Produktbilder.</strong> Jedes Bild in diesem Katalog stammt aus einem System, das es gibt. Wo Beispieldaten zu sehen sind, steht es daneben.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#anfrage">Projekt anfragen <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="btn btn-quiet" href="#uebersicht">Katalog ansehen</a>
+        </div>
+        <p class="hero-note">Nur für Unternehmen. Antwort innerhalb eines Werktags.</p>
+      </div>
+      <figure class="hero-shot" data-reveal>
+        <span class="tag">Gerendert aus einer Adresse</span>
+        <img src="/katalog/img/kino-efh-strasse-640.webp" srcset="/katalog/img/kino-efh-strasse-640.webp 640w, /katalog/img/kino-efh-strasse-960.webp 952w" sizes="(min-width:1040px) 560px, 92vw" width="952" height="531" alt="Gerendertes Einfamilienhaus mit Solarmodulen auf dem Dach, Blick von der Straße" fetchpriority="high">
+        <figcaption>Kamerafahrt aus der Angebots-Plattform für Handwerk und Bau (Standbild). Fiktive Beispielfirma „Musterbau“, Gebäude und Umgebung als Darstellung, nicht vermessen.</figcaption>
+      </figure>
+    </div>
+    <dl class="keyfacts">
+      <div data-reveal><dt class="label">Für wen</dt><dd>Betriebe, Vertriebsteams, Agenturen</dd></div>
+      <div data-reveal><dt class="label">Preis</dt><dd>Auf Anfrage, nach festem Umfang</dd></div>
+      <div data-reveal><dt class="label">Freigabe</dt><dd>Nichts geht ohne Ihr Okay raus</dd></div>
+      <div data-reveal><dt class="label">Ansprechpartner</dt><dd>Mario De Luca, direkt</dd></div>
+    </dl>
+  </section>
+
+  <!-- ═══ PROBLEM → ANSWER ═══ -->
+  <section id="problem" class="print-break" aria-labelledby="h-problem">
+    <div class="sec-head">
+      <p class="label"><b>01</b> Ausgangslage</p>
+      <h2 id="h-problem">Wo es in Betrieben hakt und was wir dagegen bauen.</h2>
+      <p class="sub">Die meisten Anfragen beginnen mit einem dieser Sätze. Rechts steht, welches System wir dafür bauen.</p>
+    </div>
+    <ul class="pa mt">
+      <li data-reveal><p class="q"><b>„Ein Angebot dauert bei uns Tage.“</b>Aufmaß, Mengen, Plan und PDF entstehen von Hand.</p><p class="a"><b>Angebot mit 3D aus der Adresse</b><span>Gebäude scannen, Gewerk planen, Angebot und Präsentation als PDF.</span></p><a class="tlink go" href="#handwerk">Handwerk &amp; Bau</a></li>
+      <li data-reveal><p class="q"><b>„Was im Termin gesagt wurde, ist danach weg.“</b>Wünsche und Einwände stehen in niemandes Notizen.</p><p class="a"><b>Meeting-Board mit Originalzitat</b><span>Jede Notiz mit dem Satz, aus dem sie stammt. Wünsche gehen nach Freigabe ins Projekt.</span></p><a class="tlink go" href="#plenro">Meeting-KI</a></li>
+      <li data-reveal><p class="q"><b>„Neue Anfragen liegen zu lange.“</b>Niemand merkt, dass ein Lead reinkam.</p><p class="a"><b>CRM mit Lead-Alarm</b><span>Neue Anfrage geht sofort mit Quelle an Ihr Team, Anrufe mit Wiedervorlage.</span></p><a class="tlink go" href="#coredex">CRM</a></li>
+      <li data-reveal><p class="q"><b>„Wir machen jeden Tag dieselben Handgriffe.“</b>Abtippen, Erinnern, Ablegen, Nachfassen.</p><p class="a"><b>Automationen und KI-Assistent</b><span>Abläufe, die in Ihren Konten laufen, mit Freigabe vor jedem Versand nach außen.</span></p><a class="tlink go" href="#betrieb">Betrieb</a></li>
+    </ul>
+  </section>
+
+  <!-- ═══ CATALOG OVERVIEW ═══ -->
+  <section id="uebersicht" aria-labelledby="h-cat">
+    <div class="sec-head">
+      <p class="label"><b>02</b> Katalog</p>
+      <h2 id="h-cat">Fünf Bereiche, ein Ansprechpartner.</h2>
+      <p class="sub">Jeder Eintrag führt zu einer eigenen Beschreibung mit Bildern aus dem System. Sie können einzelne Bausteine nehmen oder mehrere verbinden.</p>
+    </div>
+    <div class="cat">
+      <div class="grp wide" data-reveal>
+        <span class="n">A</span><h3>Handwerk &amp; Bau</h3><p class="k">Vom Gebäude zum fertigen Angebot.</p>
+        <ul>
+          <li><a href="#acuvend"><span><b>Angebots- und 3D-Plattform</b><small>Adresse, Dach, Gewerk, Angebot, PDF</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#gewerke"><span><b>11 Gewerke mit eigenem Katalog</b><small>Solar bis Elektro, Treppen nach DIN 18065</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#kino"><span><b>Kamerafahrten</b><small>Anflug, Straße, Dach als Bild und Video</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#kundenlink"><span><b>Erklärseiten und Kunden-Link</b><small>Ihr Kunde sieht nur, was Sie freigeben</small></span><i aria-hidden="true">→</i></a></li>
+        </ul>
+      </div>
+      <div class="grp wide" data-reveal>
+        <span class="n">B</span><h3>Vertrieb &amp; Meetings</h3><p class="k">Gespräche festhalten, Leads nicht verlieren.</p>
+        <ul>
+          <li><a href="#plenro"><span><b>Meeting-KI</b><small>Board, Moderatorpult, Pitch-Zahlen</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#coredex"><span><b>CRM für Vertriebsteams</b><small>Pipeline, Powerdialer, Auswertung</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#autoagency"><span><b>Website-Akquise</b><small>Demo-Website für jeden Interessenten</small></span><i aria-hidden="true">→</i></a></li>
+        </ul>
+      </div>
+      <div class="grp" data-reveal>
+        <span class="n">C</span><h3>Marketing &amp; Content</h3><p class="k">Sichtbar werden, ohne Agentur-Schleife.</p>
+        <ul>
+          <li><a href="#websites"><span><b>Websites</b><small>One-Pager bis Firmenseite</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#produktbilder"><span><b>Produktbilder aus dem Logo</b><small>Merch fotorealistisch gerendert</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#video"><span><b>Video-Produktion</b><small>Kurzvideos, Erklärfilme</small></span><i aria-hidden="true">→</i></a></li>
+        </ul>
+      </div>
+      <div class="grp" data-reveal>
+        <span class="n">D</span><h3>Betrieb &amp; Automation</h3><p class="k">Wiederkehrende Arbeit abgeben.</p>
+        <ul>
+          <li><a href="#assistent"><span><b>KI-Assistent über WhatsApp</b><small>Briefing, Lead-Alarm, Freigaben</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#automationen"><span><b>Automationen</b><small>Anfragen, Termine, Belege, Berichte</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#rechnungen"><span><b>Rechnungsportal</b><small>Einreichen, prüfen, freigeben</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#pakete"><span><b>Startpakete</b><small>Neun fertige Vorlagen-Pakete</small></span><i aria-hidden="true">→</i></a></li>
+        </ul>
+      </div>
+      <div class="grp" data-reveal>
+        <span class="n">E</span><h3>Individualentwicklung</h3><p class="k">Wenn es das System noch nicht gibt.</p>
+        <ul>
+          <li><a href="#individual"><span><b>Software und KI nach Maß</b><small>Portale, Tools, Schnittstellen, Agenten</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#ablauf"><span><b>So arbeiten wir</b><small>Analyse, Aufbau, Betrieb, Übergabe</small></span><i aria-hidden="true">→</i></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- system map: where each building block sits in the customer's path -->
+    <figure class="dia" data-reveal aria-labelledby="sysmap-cap">
+      <svg class="d-d" viewBox="0 0 1040 312" role="img" aria-labelledby="sysmap-title sysmap-desc">
+        <title id="sysmap-title">Wo die Bausteine im Ablauf sitzen</title>
+        <desc id="sysmap-desc">Weg eines Auftrags von der Anfrage über CRM, Meeting und Angebot bis zum Kunden-Link; Wünsche aus dem Meeting gehen nach Freigabe ins Angebot; Assistent und Automationen arbeiten an jeder Stelle mit.</desc>
+        <defs>
+          <marker id="sm-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="ah" points="0 0, 8 3, 0 6"/></marker>
+          <marker id="sm-c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="ah-a" points="0 0, 8 3, 0 6"/></marker>
+        </defs>
+        <path class="dl" d="M188 108 H220" marker-end="url(#sm-a)"/>
+        <path class="dl" d="M396 108 H428" marker-end="url(#sm-a)"/>
+        <path class="dl-a" d="M604 108 H636" marker-end="url(#sm-c)"/>
+        <path class="dl" d="M812 108 H844" marker-end="url(#sm-a)"/>
+        <path class="dl-a" d="M620 40 V96" stroke-dasharray="3 3" stroke-width="1"/>
+        <text class="dlab" x="620" y="28" text-anchor="middle">NACH FREIGABE</text>
+        <path class="dl-d" d="M100 156 V220"/><path class="dl-d" d="M308 156 V220"/><path class="dl-d" d="M516 156 V220"/><path class="dl-d" d="M724 156 V220"/><path class="dl-d" d="M936 156 V220"/>
+        <rect class="dn-s" x="12" y="60" width="176" height="96" rx="8"/>
+        <text class="dk" x="28" y="88">01 · ANFRAGE</text><text class="dt" x="28" y="114">Website &amp; Formular</text><text class="ds" x="28" y="134">Akquise, Demo-Seiten</text>
+        <rect class="dn" x="220" y="60" width="176" height="96" rx="8"/>
+        <text class="dk" x="236" y="88">02 · CRM</text><text class="dt" x="236" y="114">Lead &amp; Anruf</text><text class="ds" x="236" y="134">Pipeline, Dialer</text>
+        <rect class="dn" x="428" y="60" width="176" height="96" rx="8"/>
+        <text class="dk" x="444" y="88">03 · TERMIN</text><text class="dt" x="444" y="114">Meeting-KI</text><text class="ds" x="444" y="134">Zitat je Notiz</text>
+        <rect class="dn-f" x="636" y="60" width="176" height="96" rx="8"/>
+        <text class="dk" x="652" y="88">04 · ANGEBOT</text><text class="dt" x="652" y="114">Plan, 3D &amp; PDF</text><text class="ds" x="652" y="134">11 Gewerke</text>
+        <rect class="dn" x="844" y="60" width="184" height="96" rx="8"/>
+        <text class="dk" x="860" y="88">05 · KUNDE</text><text class="dt" x="860" y="114">Kunden-Link</text><text class="ds" x="860" y="134">nur Freigegebenes</text>
+        <rect class="dn-b" x="12" y="220" width="1016" height="64" rx="8"/>
+        <text class="dt" x="36" y="248">KI-Assistent &amp; Automationen</text>
+        <text class="ds" x="36" y="268">arbeiten an jeder Stelle mit: Erinnern, Ablegen, Nachfassen, Briefing. Versand nach außen nur mit Freigabe.</text>
+      </svg>
+      <svg class="d-m" viewBox="0 0 360 600" role="img" aria-labelledby="sysmap-m-title sysmap-m-desc">
+        <title id="sysmap-m-title">Wo die Bausteine im Ablauf sitzen</title>
+        <desc id="sysmap-m-desc">Weg eines Auftrags von der Anfrage über CRM, Meeting und Angebot bis zum Kunden-Link; Assistent und Automationen arbeiten an jeder Stelle mit.</desc>
+        <defs>
+          <marker id="smm-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="ah" points="0 0, 8 3, 0 6"/></marker>
+          <marker id="smm-c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="ah-a" points="0 0, 8 3, 0 6"/></marker>
+        </defs>
+        <path class="dl" d="M132 84 V104" marker-end="url(#smm-a)"/>
+        <path class="dl" d="M132 184 V204" marker-end="url(#smm-a)"/>
+        <path class="dl-a" d="M132 284 V304" marker-end="url(#smm-c)"/>
+        <path class="dl" d="M132 384 V404" marker-end="url(#smm-a)"/>
+        <text class="dlab" x="144" y="298">NACH FREIGABE</text>
+        <rect class="dn-s" x="8" y="8" width="248" height="76" rx="8"/><text class="dk" x="24" y="32">01 · ANFRAGE</text><text class="dt" x="24" y="56">Website &amp; Formular</text><text class="ds" x="24" y="74">Akquise, Demo-Seiten</text>
+        <rect class="dn" x="8" y="108" width="248" height="76" rx="8"/><text class="dk" x="24" y="132">02 · CRM</text><text class="dt" x="24" y="156">Lead &amp; Anruf</text><text class="ds" x="24" y="174">Pipeline, Dialer</text>
+        <rect class="dn" x="8" y="208" width="248" height="76" rx="8"/><text class="dk" x="24" y="232">03 · TERMIN</text><text class="dt" x="24" y="256">Meeting-KI</text><text class="ds" x="24" y="274">Zitat je Notiz</text>
+        <rect class="dn-f" x="8" y="308" width="248" height="76" rx="8"/><text class="dk" x="24" y="332">04 · ANGEBOT</text><text class="dt" x="24" y="356">Plan, 3D &amp; PDF</text><text class="ds" x="24" y="374">11 Gewerke</text>
+        <rect class="dn" x="8" y="408" width="248" height="76" rx="8"/><text class="dk" x="24" y="432">05 · KUNDE</text><text class="dt" x="24" y="456">Kunden-Link</text><text class="ds" x="24" y="474">nur Freigegebenes</text>
+        <rect class="dn-b" x="8" y="508" width="344" height="84" rx="8"/>
+        <text class="dt" x="24" y="536">KI-Assistent &amp; Automationen</text>
+        <text class="ds" x="24" y="556">arbeiten an jeder Stelle mit.</text>
+        <text class="ds" x="24" y="576">Versand nach außen nur mit Freigabe.</text>
+      </svg>
+      <figcaption id="sysmap-cap">Jeder Baustein läuft auch allein. Die orange Verbindung gibt es heute schon fertig: Wünsche aus dem Meeting gehen nach Ihrer Freigabe als kurze Stichpunkte ins Projekt. Andere Verbindungen bauen wir passend zu Ihren Werkzeugen.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ═══ A · HANDWERK & BAU ═══ -->
+  <section id="handwerk" class="print-break" aria-labelledby="h-hw">
+    <div class="sec-head">
+      <p class="label"><b>A</b> Handwerk &amp; Bau</p>
+      <h2 id="h-hw">Vom Gebäude zum Angebot, das der Kunde versteht.</h2>
+    </div>
+
+    <article class="prod" id="acuvend" aria-labelledby="h-acu">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Plattform</span><span class="pill">Produkt: Acuvend</span></div>
+          <h3 id="h-acu">Angebots- und 3D-Plattform für Handwerk und Bau</h3>
+          <p class="body">Adresse oder Firmenname eingeben, Gebäude auf dem Luftbild bestätigen, Gewerk planen. Die Plattform rechnet mit Ihren eigenen Katalogpreisen und erzeugt Angebot, Präsentation und Planblätter als PDF.</p>
+        </div>
+        <ul class="does">
+          <li><b>Gebäude aus der Adresse:</b> Luftbild, Dachflächen und Ausrichtung; ohne Kartenschlüssel mit freien Quellen, dann als Schätzung markiert.</li>
+          <li><b>Ihr Katalog, Ihre Preise:</b> jedes Gewerk hat einen eigenen Katalog, den Ihr Betrieb pflegt.</li>
+          <li><b>Pläne einlesen:</b> IFC und DXF direkt, Foto oder PDF als Entwurf, bis Sie ihn bestätigen.</li>
+          <li><b>PDF fertig zum Senden:</b> Angebot, Präsentation, A3-Planblätter mit Hinweis, dass es eine Schätzung ist.</li>
+        </ul>
+      </div>
+
+      <div class="flow" data-flow>
+        <div class="flow-tabs" role="tablist" aria-label="So entsteht ein Angebot">
+          <button role="tab" aria-selected="true" aria-controls="fs1" id="ft1"><span>1</span>Adresse</button>
+          <button role="tab" aria-selected="false" aria-controls="fs2" id="ft2" tabindex="-1"><span>2</span>Katalog</button>
+          <button role="tab" aria-selected="false" aria-controls="fs3" id="ft3" tabindex="-1"><span>3</span>Planen</button>
+          <button role="tab" aria-selected="false" aria-controls="fs4" id="ft4" tabindex="-1"><span>4</span>Angebot</button>
+          <button role="tab" aria-selected="false" aria-controls="fs5" id="ft5" tabindex="-1"><span>5</span>Präsentieren</button>
+        </div>
+        <div class="flow-step" id="fs1" role="tabpanel" aria-labelledby="ft1">
+          <div><p class="sn">SCHRITT 1 VON 5</p><h4>Adresse eingeben, Gebäude antippen</h4><p>Die Suche findet Adresse oder Firma, das Luftbild zeigt das Grundstück. Sie tippen die Gebäude an, die ins Angebot sollen.</p></div>
+          <figure><div class="shot"><img src="/katalog/img/acuvend-scan-640.webp" srcset="/katalog/img/acuvend-scan-640.webp 640w, /katalog/img/acuvend-scan-1200.webp 1200w" sizes="(min-width:900px) 680px, 92vw" width="1200" height="844" loading="lazy" decoding="async" alt="Scan-Ansicht mit Adresssuche und Luftbildkarte"></div><figcaption class="shot-cap">Scan-Ansicht der Plattform. Luftbild © Esri, Maxar, Earthstar Geographics.</figcaption></figure>
+        </div>
+        <div class="flow-step" id="fs2" role="tabpanel" aria-labelledby="ft2" hidden>
+          <div><p class="sn">SCHRITT 2 VON 5</p><h4>Einmal Ihren Katalog hinterlegen</h4><p>Module, Preise, Annahmen, Logo und Farbe. Die Plattform rechnet nur mit diesen Werten und zeigt, ob ein Katalog vollständig ist.</p></div>
+          <figure><div class="shot"><img src="/katalog/img/acuvend-katalog-640.webp" srcset="/katalog/img/acuvend-katalog-640.webp 640w, /katalog/img/acuvend-katalog-1200.webp 1200w" sizes="(min-width:900px) 680px, 92vw" width="1200" height="710" loading="lazy" decoding="async" alt="Katalog-Einrichtung mit Reitern für elf Gewerke und Schritten von Modul bis Prüfen"></div><figcaption class="shot-cap"><span class="ex">Beispieldaten</span> Vorschau-Firma mit erfundenen Werten, keine Marktpreise.</figcaption></figure>
+        </div>
+        <div class="flow-step" id="fs3" role="tabpanel" aria-labelledby="ft3" hidden>
+          <div><p class="sn">SCHRITT 3 VON 5</p><h4>Gewerk planen und prüfen lassen</h4><p>Beispiel Innenausbau: Treppe, Galerie und Einbauschrank in den Grundriss setzen. Die Treppe wird gegen DIN 18065 geprüft, Zusammenstöße im Plan werden gemeldet.</p></div>
+          <figure><div class="shot"><img src="/katalog/img/acuvend-treppe-640.webp" srcset="/katalog/img/acuvend-treppe-640.webp 640w, /katalog/img/acuvend-treppe-1200.webp 1200w" sizes="(min-width:900px) 680px, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Innenausbau-Planer mit Grundriss, Treppe und Prüfwerten nach DIN 18065"></div><figcaption class="shot-cap"><span class="ex">Beispieldaten</span> Planer für Innenausbau mit Prüfung nach DIN 18065.</figcaption></figure>
+        </div>
+        <div class="flow-step" id="fs4" role="tabpanel" aria-labelledby="ft4" hidden>
+          <div><p class="sn">SCHRITT 4 VON 5</p><h4>Angebot und Planliste als PDF</h4><p>Positionen mit Mengen aus dem Plan, Planblätter im Maßstab, Ihr Logo. Für Vorschau-Firmen steht auf jedem Angebot, dass es Beispielwerte sind.</p></div>
+          <figure><div class="shot"><img src="/katalog/img/acuvend-angebot-640.webp" srcset="/katalog/img/acuvend-angebot-640.webp 640w, /katalog/img/acuvend-angebot-1200.webp 1200w" sizes="(min-width:900px) 680px, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Angebot Architektur mit Positionen, Beispielwerte-Hinweis und Planliste"></div><figcaption class="shot-cap"><span class="ex">Beispieldaten</span> Angebot Architektur, Flächen nach DIN 277 und WoFlV. Preise erfunden.</figcaption></figure>
+        </div>
+        <div class="flow-step" id="fs5" role="tabpanel" aria-labelledby="ft5" hidden>
+          <div><p class="sn">SCHRITT 5 VON 5</p><h4>Zeigen statt erklären</h4><p>Kamerafahrt über das Gebäude, eine Erklärseite pro Gewerk und ein Kunden-Link, der nur zeigt, was Sie freigegeben haben.</p></div>
+          <figure><div class="shot"><img src="/katalog/img/kino-dach-640.webp" srcset="/katalog/img/kino-dach-640.webp 640w, /katalog/img/kino-dach-1200.webp 1200w" sizes="(min-width:900px) 680px, 92vw" width="1200" height="675" loading="lazy" decoding="async" alt="Gerenderte Nahaufnahme von Solarmodulreihen auf einem Hallendach"></div><figcaption class="shot-cap">Dach-Nahaufnahme aus einer Kamerafahrt. Fiktive Testfirma.</figcaption></figure>
+        </div>
+        <div class="flow-nav"><button class="btn btn-quiet" type="button" data-prev>Zurück</button><span class="prog" aria-hidden="true"><i></i></span><button class="btn btn-quiet" type="button" data-next>Weiter</button></div>
+      </div>
+    </article>
+
+    <article class="prod" id="gewerke" aria-labelledby="h-gw">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">11 Gewerke</span></div>
+          <h3 id="h-gw">Jedes Gewerk rechnet nach seinen eigenen Regeln</h3>
+          <p class="body">Jedes Gewerk ist ein eigenes Modul mit eigenem Katalog, eigener Mengenlogik und eigener Erklärseite. Ein Projekt kann mehrere Gewerke tragen.</p>
+        </div>
+        <div>
+          <div class="chips" aria-label="Gewerke">
+            <span class="chip">Solar</span><span class="chip">Wohnbau</span><span class="chip">Tiny Houses</span><span class="chip">Fliesen</span><span class="chip">Innenausbau <em>DIN 18065</em></span><span class="chip">Garten- und Landschaftsbau</span><span class="chip">Pool</span><span class="chip">Architektur <em>DIN 277 · WoFlV</em></span><span class="chip">Dach</span><span class="chip">Fenster</span><span class="chip">Elektro</span>
+          </div>
+          <p class="body" style="margin-top:16px;font-size:var(--t-small)">Ihr Gewerk fehlt? Ein neues Modul folgt demselben Aufbau: Katalog, Mengen, Prüfregeln, Erklärseite.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod" id="kino" aria-labelledby="h-kino">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Kamerafahrten</span></div>
+          <h3 id="h-kino">Der Kunde sieht sein Projekt, bevor gebaut wird</h3>
+          <p class="body">Vier Einstellungen pro Projekt: Anflug, Rundflug, Dach und Straße. Als Bild im Quer- und Hochformat und als kurzes Video mit Ihrem Logo.</p>
+        </div>
+        <div class="honest">
+          <p class="label">Ehrlich gesagt</p>
+          <ul><li>Gebäude und Umgebung sind eine Darstellung, nicht vermessen. Die Plattform erfindet keine Details am Gebäude.</li><li>Gerendert wird auf eigener Hardware. Das Video schalten wir pro Kunde frei.</li></ul>
+        </div>
+      </div>
+      <div class="g4">
+        <img src="/katalog/img/kino-efh-anflug-640.webp" srcset="/katalog/img/kino-efh-anflug-640.webp 640w, /katalog/img/kino-efh-anflug-960.webp 952w" sizes="(min-width:860px) 290px, 46vw" width="952" height="531" loading="lazy" decoding="async" alt="Anflug auf ein Einfamilienhaus mit Solardach">
+        <img src="/katalog/img/kino-wohnbau-anflug-640.webp" srcset="/katalog/img/kino-wohnbau-anflug-640.webp 640w, /katalog/img/kino-wohnbau-anflug-960.webp 952w" sizes="(min-width:860px) 290px, 46vw" width="952" height="531" loading="lazy" decoding="async" alt="Anflug auf ein Mehrfamilienhaus mit Solarmodulen auf dem Flachdach">
+        <img src="/katalog/img/kino-tiny-strasse-640.webp" srcset="/katalog/img/kino-tiny-strasse-640.webp 640w, /katalog/img/kino-tiny-strasse-960.webp 952w" sizes="(min-width:860px) 290px, 46vw" width="952" height="531" loading="lazy" decoding="async" alt="Drei Tiny Houses mit Holzfassade, Blick von der Straße">
+        <img src="/katalog/img/kino-halle-anflug-640.webp" srcset="/katalog/img/kino-halle-anflug-640.webp 640w, /katalog/img/kino-halle-anflug-960.webp 952w" sizes="(min-width:860px) 290px, 46vw" width="952" height="531" loading="lazy" decoding="async" alt="Sporthalle mit großer Solaranlage im Ortsrand, Luftperspektive">
+      </div>
+      <p class="shot-cap" style="margin-top:-12px">Standbilder aus Kamerafahrten. Einfamilienhaus, Wohnbau, Tiny Houses, Halle. Fiktive Beispielfirma „Musterbau“.</p>
+    </article>
+
+    <article class="prod" id="kundenlink" aria-labelledby="h-kl">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Für Ihre Kunden</span></div>
+          <h3 id="h-kl">Erklärseiten und Kunden-Link mit Freigabe</h3>
+          <p class="body">Zu jedem Gewerk gibt es eine Seite, die Schritt für Schritt zeigt, wie ein Wert im Angebot zustande kommt, mit Quellen. Der Kunden-Link zeigt Ihrem Kunden nur die Unterlagen, die Sie freigeben.</p>
+        </div>
+        <ul class="does">
+          <li><b>Nur lesen:</b> Firmenname, Projektname und freigegebene PDFs. Keine Notizen, keine Kontaktdaten, keine Adresse, kein Luftbild.</li>
+          <li><b>Befristet:</b> 7, 14, 30 oder 90 Tage gültig, jederzeit widerrufbar, mit Zähler, wie oft er geöffnet wurde.</li>
+          <li><b>12 Erklärseiten:</b> eine pro Gewerk plus Penthouse, mit „Quellen und Belege“.</li>
+        </ul>
+      </div>
+      <div class="g2 l">
+        <figure><div class="shot"><img src="/katalog/img/acuvend-erklaer-640.webp" srcset="/katalog/img/acuvend-erklaer-640.webp 640w, /katalog/img/acuvend-erklaer-1200.webp 1200w" sizes="(min-width:860px) 680px, 92vw" width="1200" height="750" loading="lazy" decoding="async" alt="Erklärseite Pool: Umriss und Tiefenprofil ergeben Wasserfläche, mittlere Tiefe und Wasserinhalt"></div><figcaption class="shot-cap">Erklärseite Pool: woher der Wasserinhalt im Angebot kommt.</figcaption></figure>
+        <figure><div class="shot"><img src="/katalog/img/acuvend-kunde-560.webp" srcset="/katalog/img/acuvend-kunde-560.webp 560w, /katalog/img/acuvend-kunde-960.webp 928w" sizes="(min-width:860px) 480px, 92vw" width="928" height="844" loading="lazy" decoding="async" alt="Kundenansicht Fliesen mit Mengen und Hinweisen, fiktive Firma Muster Fliesen GmbH"></div><figcaption class="shot-cap"><span class="ex">Beispieldaten</span> Kundenansicht, fiktive „Muster Fliesen GmbH“.</figcaption></figure>
+      </div>
+      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Angebots- und 3D-Plattform (Handwerk &amp; Bau)">Für meinen Betrieb anfragen</a><span class="note">Demo mit Ihrem Gewerk im Gespräch.</span></div>
+    </article>
+  </section>
+
+  <!-- ═══ B · VERTRIEB & MEETINGS ═══ -->
+  <section id="vertrieb" class="print-break" aria-labelledby="h-vt">
+    <div class="sec-head">
+      <p class="label"><b>B</b> Vertrieb &amp; Meetings</p>
+      <h2 id="h-vt">Kein Gespräch und kein Lead geht verloren.</h2>
+    </div>
+
+    <article class="prod" id="plenro" aria-labelledby="h-pl">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Meeting-KI</span><span class="pill">Produkt: Plenro</span></div>
+          <h3 id="h-pl">Ein Board, das mitschreibt, und ein Pult nur für Sie</h3>
+          <p class="body">Während des Termins entstehen Notizen auf einem gemeinsamen Board: Wünsche, Fragen, Einwände, jeweils mit dem Satz, aus dem sie stammen. Am Pult sieht nur der Gesprächsführer Zahlen aus dem Angebot und Antworten auf Fragen.</p>
+        </div>
+        <ul class="does">
+          <li><b>Einwilligung zuerst:</b> ohne Zustimmung aller Beteiligten nimmt der Server kein Audio an.</li>
+          <li><b>Audio wird nicht gespeichert:</b> Transkription auf dem eigenen Server, das Audio liegt nur im Arbeitsspeicher.</li>
+          <li><b>Pitch-Zahlen mit Warnung:</b> ändert sich das Angebot, meldet das Pult „Pitch veraltet“.</li>
+          <li><b>Wünsche ins Projekt:</b> nur nach Ihrer Freigabe, als neutrale Stichpunkte ohne Zitat und Namen, auf Wunsch einem Gewerk zugeordnet.</li>
+        </ul>
+      </div>
+      <figure><div class="shot"><img src="/katalog/img/plenro-board-720.webp" srcset="/katalog/img/plenro-board-720.webp 720w, /katalog/img/plenro-board-1400.webp 1400w" sizes="(min-width:1240px) 1144px, 92vw" width="1400" height="967" loading="lazy" decoding="async" alt="Meeting-Board mit Einwilligung, zwei Kundenwünschen und einer offenen Frage, rechts Pitch-Zahlen je Gewerk"></div><figcaption class="shot-cap"><span class="ex">Beispieldaten</span> Board links, Pitch-Zahlen am Pult rechts. Alle Werte aus einer Vorschau-Firma.</figcaption></figure>
+      <figure><div class="shot"><img src="/katalog/img/plenro-transfer-640.webp" srcset="/katalog/img/plenro-transfer-640.webp 640w, /katalog/img/plenro-transfer-1200.webp 1200w" sizes="(min-width:1240px) 1144px, 92vw" width="1200" height="475" loading="lazy" decoding="async" alt="Liste der bestätigten Wünsche und Fragen mit Knopf Freigeben und Übertragen in die Projektakte"></div><figcaption class="shot-cap">Übergabe in die Projektakte: ohne Freigabe geht ein Eintrag nur als Anzahl raus.</figcaption></figure>
+      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Meeting-KI">Meeting-KI anfragen</a></div>
+    </article>
+
+    <article class="prod" id="coredex" aria-labelledby="h-cd">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">CRM</span><span class="pill">Produkt: Coredex</span></div>
+          <h3 id="h-cd">CRM für Teams, die telefonieren und abschließen</h3>
+          <p class="body">Ein CRM, gebaut für Vertriebsteams mit Settern und Closern: vom Lead über den Anruf bis zum Abschluss und zur Auswertung. Datenbank und Server laufen in der EU (Irland).</p>
+        </div>
+        <div class="honest">
+          <p class="label">Zu den Bildern</p>
+          <p>Hier zeigen wir bewusst keine Screenshots: Das System läuft mit echten Kundendaten. Eine Vorführung mit Testdaten gibt es im Gespräch.</p>
+        </div>
+      </div>
+      <ul class="feat t3">
+        <li><h4>Pipeline, Deals, Leads</h4><p>Statusse, Aufgaben, Wiedervorlagen, Kundenportal mit getrennten Daten pro Kunde.</p></li>
+        <li><h4>Powerdialer</h4><p>Anruflisten mit Pflicht-Ergebnis, Wiedervorlage und Sperrliste. Mit oder ohne Telefonanlage.</p></li>
+        <li><h4>Aufnahme und Analyse</h4><p>Aufnahme nur mit erfasster Einwilligung. Transkript und KI-Auswertung am Lead.</p></li>
+        <li><h4>Werbung und Funnel</h4><p>Werbekosten, Tracking und Zahlungen an einer Stelle, täglich abgeglichen.</p></li>
+        <li><h4>Team-Steuerung</h4><p>Tagesberichte, Ziele, Rangliste, Einwand-Bibliothek, Gesprächsleitfäden, Training.</p></li>
+        <li><h4>Rollen und Rechte</h4><p>Inhaber, Manager, Closer, Setter, Kunde. Jede Rolle sieht nur ihren Teil.</p></li>
+      </ul>
+      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="CRM">CRM-Vorführung anfragen</a></div>
+    </article>
+
+    <article class="prod" id="autoagency" aria-labelledby="h-aa">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Akquise</span></div>
+          <h3 id="h-aa">Website-Akquise: jedem Interessenten seine Demo-Seite</h3>
+          <p class="body">Für Agenturen und Webdesigner: Das System findet lokale Betriebe ohne oder mit veralteter Website, baut für jeden eine Demo-Seite aus Vorlagen und führt bis zur Zahlung. Die Bewertung der Betriebe ist regelbasiert, jede Entscheidung wird protokolliert.</p>
+        </div>
+        <ul class="does">
+          <li><b>Fünf Vorlagen:</b> Beauty, Firma, Hotel, Praxis, Restaurant.</li>
+          <li><b>Drei Wege:</b> E-Mail mit Nachfass, Brief mit QR-Code zur Demo, Anrufliste.</li>
+          <li><b>Mit Bremse:</b> Notaus, Tageslimit, Versandfenster, Pause bei Rückläufern. Der E-Mail-Versand ist gesperrt, bis Sie ihn freigeben.</li>
+        </ul>
+      </div>
+      <ol class="track">
+        <li><b>Betriebe finden</b><small>über Google Maps</small></li>
+        <li><b>Bewerten</b><small>fünf feste Regeln, mit Protokoll</small></li>
+        <li><b>Demo-Seite bauen</b><small>pro Betrieb aus Vorlage</small></li>
+        <li><b>Anschreiben</b><small>E-Mail, Brief mit QR, Anruf</small></li>
+        <li><b>Interesse</b><small>Formular auf der Demo</small></li>
+        <li class="you"><b>Ihre Freigabe</b><small>kein Abschluss ohne Sie</small></li>
+        <li><b>Zahlung</b><small>über Stripe</small></li>
+        <li><b>Live</b><small>Seite geht online</small></li>
+      </ol>
+      <p class="shot-cap">Ablauf als Schema. Echte Demo-Seiten zeigen wir hier nicht, weil sie für reale Betriebe gebaut wurden. Domainkauf und Vertragsunterschrift sind noch Handarbeit.</p>
+      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Website-Akquise">Akquise-System anfragen</a></div>
+    </article>
+  </section>
+
+  <!-- ═══ C · MARKETING & CONTENT ═══ -->
+  <section id="marketing" class="print-break" aria-labelledby="h-mk">
+    <div class="sec-head">
+      <p class="label"><b>C</b> Marketing &amp; Content</p>
+      <h2 id="h-mk">Gut aussehen, ohne wochenlange Agentur-Schleifen.</h2>
+    </div>
+
+    <article class="prod" id="produktbilder" aria-labelledby="h-pb">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Produktbilder</span></div>
+          <h3 id="h-pb">Merch-Bilder aus Ihrem Logo, gerendert statt fotografiert</h3>
+          <p class="body">Sie schicken das Logo, wir liefern fotorealistische Produktbilder: Hoodie vorn und hinten, Shirt, Cap, Tasse. Ohne Fotostudio, ohne Muster.</p>
+        </div>
+        <ul class="does">
+          <li><b>Echte 3D-Szenen:</b> Blender mit Stoffsimulation für Textilien, feste Modelle für Cap und Tasse.</li>
+          <li><b>Logo-Treue geprüft:</b> jedes Bild wird automatisch darauf geprüft, ob das Logo unverzerrt sitzt.</li>
+          <li><b>Saubere Rechte:</b> Texturen und Licht aus CC0-Quellen.</li>
+        </ul>
+      </div>
+      <div class="merch">
+        <img src="/katalog/img/merch-shirt-400.webp" srcset="/katalog/img/merch-shirt-400.webp 400w, /katalog/img/merch-shirt-640.webp 640w" sizes="(min-width:860px) 290px, 46vw" width="640" height="800" loading="lazy" decoding="async" alt="Helles T-Shirt mit Schriftzug Tischlerei Brandt">
+        <img src="/katalog/img/merch-cap-400.webp" srcset="/katalog/img/merch-cap-400.webp 400w, /katalog/img/merch-cap-640.webp 640w" sizes="(min-width:860px) 290px, 46vw" width="640" height="800" loading="lazy" decoding="async" alt="Dunkelgrüne Cap mit aufgenähtem Patch">
+        <img src="/katalog/img/merch-tasse-400.webp" srcset="/katalog/img/merch-tasse-400.webp 400w, /katalog/img/merch-tasse-640.webp 640w" sizes="(min-width:860px) 290px, 46vw" width="640" height="800" loading="lazy" decoding="async" alt="Grüne Tasse mit Schriftzug Tischlerei Brandt">
+        <img src="/katalog/img/merch-hoodie-400.webp" srcset="/katalog/img/merch-hoodie-400.webp 400w, /katalog/img/merch-hoodie-640.webp 640w" sizes="(min-width:860px) 290px, 46vw" width="640" height="800" loading="lazy" decoding="async" alt="Schwarzer Hoodie, Rückseite mit grünem Logo">
+      </div>
+      <p class="shot-cap">Renderings mit dem Logo des erfundenen Beispielbetriebs „Tischlerei Brandt“.</p>
+    </article>
+
+    <article class="prod" id="websites" aria-labelledby="h-ws">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Websites</span></div>
+          <h3 id="h-ws">Websites, die Anfragen bringen sollen</h3>
+          <p class="body">Vom One-Pager bis zur Firmenseite mit Formular. Sie sehen eine Vorschau, bevor etwas live geht. Texte können Sie auf Wunsch direkt auf der Seite ändern. Ein Beispiel lesen Sie gerade: Diese Seite haben wir gebaut.</p>
+        </div>
+        <ul class="does">
+          <li><b>Schnell und schlank:</b> eigene Schriften, Bilder im WebP-Format, keine Fremd-Skripte, wenn Sie keine wollen.</li>
+          <li><b>Vorschau vor live:</b> erst Vorschau-Link, dann Freischaltung nach Ihrem Okay.</li>
+          <li><b>Formular, das ankommt:</b> Anfragen gehen per Mail an Sie, mit Quelle.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="prod" id="video" aria-labelledby="h-vd">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Video</span></div>
+          <h3 id="h-vd">Video-Produktion mit eigenen Schnitt-Pipelines</h3>
+          <p class="body">Aus einem langen Video werden kurze Hochformat-Clips mit Untertiteln, Einblendungen und Übergängen. Dazu Erklärvideos und kurze Filme aus Ihrem eigenen Material.</p>
+        </div>
+        <ul class="does">
+          <li><b>Kurzvideos aus Langform:</b> automatischer Schnitt, Wort-für-Wort-Untertitel, Titelbild, Vorschau.</li>
+          <li><b>Zum Nachbearbeiten:</b> auf Wunsch als offener Schnitt-Entwurf für CapCut.</li>
+          <li><b>Beispiele im Gespräch:</b> unsere bisherigen Videos zeigen Personen und Marken Dritter, deshalb nicht hier.</li>
+        </ul>
+      </div>
+      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Marketing &amp; Content">Marketing-Baustein anfragen</a></div>
+    </article>
+  </section>
+
+  <!-- ═══ D · BETRIEB & AUTOMATION ═══ -->
+  <section id="betrieb" class="print-break" aria-labelledby="h-bt">
+    <div class="sec-head">
+      <p class="label"><b>D</b> Betrieb &amp; Automation</p>
+      <h2 id="h-bt">Die wiederkehrende Arbeit macht ein System.</h2>
+    </div>
+
+    <article class="prod" id="assistent" aria-labelledby="h-as">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">KI-Assistent</span></div>
+          <h3 id="h-as">Ein KI-Mitarbeiter, den Ihr Team über WhatsApp erreicht</h3>
+          <p class="body">Ein Assistent, der Nachrichten liest, Sprachnachrichten versteht, Ihnen morgens zusammenfasst, was ansteht, und neue Leads sofort meldet. Alles, was nach außen geht, braucht Ihre Freigabe.</p>
+        </div>
+        <ul class="does">
+          <li><b>Lead-Alarm:</b> neue Anfrage aus dem CRM geht sofort mit Quelle in die Team-Gruppe.</li>
+          <li><b>Sprachnachrichten:</b> Sprach- und Videonachrichten werden transkribiert, auf Wunsch auf einem Rechner in Ihrem Büro.</li>
+          <li><b>Tagesbriefing:</b> morgens eine kurze Übersicht, was heute ansteht.</li>
+          <li><b>Freigabe-Pflicht:</b> jede Nachricht nach außen wartet auf „ja“ mit Nummer.</li>
+        </ul>
+      </div>
+      <figure class="dia" style="margin-top:0" aria-labelledby="lead-cap">
+        <svg viewBox="0 0 1040 168" role="img" aria-labelledby="lead-title lead-desc" class="d-d">
+          <title id="lead-title">Lead-Alarm und Freigabe</title>
+          <desc id="lead-desc">Eine neue Anfrage landet im CRM, der Assistent meldet sie sofort in der Team-Gruppe; ein Antwortentwurf geht erst nach Freigabe an den Kunden.</desc>
+          <defs><marker id="la-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="ah" points="0 0, 8 3, 0 6"/></marker><marker id="la-c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="ah-a" points="0 0, 8 3, 0 6"/></marker></defs>
+          <path class="dl" d="M196 72 H240" marker-end="url(#la-a)"/>
+          <path class="dl" d="M432 72 H476" marker-end="url(#la-a)"/>
+          <path class="dl" d="M668 72 H712" marker-end="url(#la-a)"/>
+          <path class="dl-a" d="M904 72 H932" marker-end="url(#la-c)"/>
+                    <rect class="dn-s" x="12" y="28" width="184" height="88" rx="8"/><text class="dk" x="28" y="54">EINGANG</text><text class="dt" x="28" y="78">Neue Anfrage</text><text class="ds" x="28" y="98">Formular, Anzeige, Mail</text>
+          <rect class="dn" x="240" y="28" width="192" height="88" rx="8"/><text class="dk" x="256" y="54">CRM</text><text class="dt" x="256" y="78">Lead mit Quelle</text><text class="ds" x="256" y="98">Kampagne, Kanal</text>
+          <rect class="dn" x="476" y="28" width="192" height="88" rx="8"/><text class="dk" x="492" y="54">ASSISTENT</text><text class="dt" x="492" y="78">Meldung ans Team</text><text class="ds" x="492" y="98">sofort, in die Gruppe</text>
+          <rect class="dn-f" x="712" y="28" width="192" height="88" rx="8"/><text class="dk" x="728" y="54">SIE</text><text class="dt" x="728" y="78">Freigabe „ja 3“</text><text class="ds" x="728" y="98">vor jedem Versand</text>
+          <rect class="dn" x="932" y="28" width="96" height="88" rx="8"/><text class="dt" x="948" y="78">Kunde</text>
+          <text class="ds" x="12" y="152">Der Lead-Alarm arbeitet mit festen Regeln, ohne KI-Modell. So kommt jede Meldung, und es kommt keine erfundene.</text>
+        </svg>
+        <ol class="d-m track" id="lead-cap" style="border:0">
+          <li><b>Neue Anfrage</b><small>Formular, Anzeige, Mail</small></li>
+          <li><b>Lead mit Quelle</b><small>im CRM, mit Kampagne und Kanal</small></li>
+          <li><b>Meldung ans Team</b><small>sofort, in die Gruppe</small></li>
+          <li class="you"><b>Ihre Freigabe „ja 3“</b><small>vor jedem Versand an den Kunden</small></li>
+        </ol>
+      </figure>
+    </article>
+
+    <article class="prod" id="automationen" aria-labelledby="h-au">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Automationen</span></div>
+          <h3 id="h-au">Abläufe, die in Ihren eigenen Konten laufen</h3>
+          <p class="body">Wir bauen Abläufe mit n8n und Ihren vorhandenen Werkzeugen: Postfach, Tabellen, Kalender, Messenger, CRM. Ein KI-Schritt ordnet ein oder entwirft, ein Mensch entscheidet.</p>
+        </div>
+        <div class="honest">
+          <p class="label">So liefern wir</p>
+          <ul><li>Abläufe kommen ausgeschaltet und werden erst nach dem Testlauf mit Ihren Konten aktiviert.</li><li>Zeitzone Europe/Berlin, Wiederholung bei Fehlern, jeder Schritt nachvollziehbar.</li></ul>
+        </div>
+      </div>
+      <ul class="feat t3">
+        <li><h4>Anfrage an WhatsApp</h4><p>Neue Website-Anfrage, zusammengefasst und nach Dringlichkeit eingeordnet, landet auf Ihrem Handy.</p></li>
+        <li><h4>Anfrage einordnen</h4><p>Jede Anfrage wird gegen Ihre Passungskriterien geprüft und ins Pipeline-Blatt geschrieben.</p></li>
+        <li><h4>Nachfassen</h4><p>Erinnerungen und Antwortentwürfe für Tag 2, 5 und 10, zum Freigeben.</p></li>
+        <li><h4>Terminerinnerung</h4><p>Kunden bekommen ihre Erinnerung automatisch, Sie nichts mehr zu tun.</p></li>
+        <li><h4>Belegablage</h4><p>Rechnungen aus dem Postfach landen benannt im richtigen Ordner.</p></li>
+        <li><h4>Kundenservice-Entwurf</h4><p>Antwortentwurf aus Ihren eigenen Unterlagen. Was nicht drinsteht, geht an einen Menschen.</p></li>
+        <li><h4>Wochenbericht</h4><p>Markt und Wettbewerb, jede Aussage mit Quelle, jeden Montag im Postfach.</p></li>
+        <li><h4>Social-Planung</h4><p>Beiträge aus einer Tabelle zur geplanten Zeit vorbereitet.</p></li>
+        <li><h4>Ihr Ablauf</h4><p>Steht Ihr Prozess nicht hier, ist das der Normalfall. Die Analyse klärt, was passt.</p></li>
+      </ul>
+    </article>
+
+    <article class="prod" id="rechnungen" aria-labelledby="h-rp">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Finanzen</span></div>
+          <h3 id="h-rp">Rechnungsportal für Teams und freie Mitarbeiter</h3>
+          <p class="body">Rechnungen mit Beleg einreichen, prüfen, freigeben, als bezahlt markieren. Mit Übersicht über offene Forderungen und einer Wache für Fixkosten.</p>
+        </div>
+        <ol class="track t2">
+          <li><b>Einreichen</b><small>mit Beleg</small></li>
+          <li><b>Prüfen</b><small>Betrag, Beleg</small></li>
+          <li class="you"><b>Freigeben</b><small>durch Sie</small></li>
+          <li><b>Bezahlt</b><small>mit Datum</small></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="prod" id="pakete" aria-labelledby="h-pk">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Startpakete</span></div>
+          <h3 id="h-pk">Neun fertige Pakete für den Einstieg</h3>
+          <p class="body">Für Teams, die selbst loslegen wollen: Vorlagen, Anleitungen und importierbare Abläufe als Paket. Jedes beginnt mit einer Start-Anleitung und einem Haupt-Prompt.</p>
+        </div>
+        <p class="body" style="font-size:var(--t-small)">Format: Markdown, Tabellen (CSV) und n8n-Abläufe als Datei. Kein Abo, keine Plattform, die Dateien gehören Ihnen.</p>
+      </div>
+      <ol class="pk9">
+        <li><b>Prompt-Bibliothek</b><span>Prompts mit Beispiel-Ausgaben und Vorlage für eigene.</span></li>
+        <li><b>Erster KI-Agent</b><span>Assistent in Claude, der Ihren Stil und Ihre Regeln kennt.</span></li>
+        <li><b>Claude Code Starter-Kit</b><span>Einrichtung, Projektregeln, Prompts, Fehlerhilfe.</span></li>
+        <li><b>Content-Maschine</b><span>Hook-Vorlagen, Skript-Prompts, Redaktionsplan.</span></li>
+        <li><b>Website an einem Tag</b><span>Prompt-Kette und drei Design-Vorlagen in HTML.</span></li>
+        <li><b>Automationen</b><span>Vier n8n-Abläufe plus Prompt-Bausteine.</span></li>
+        <li><b>Vertriebssystem</b><span>Pipeline, Passungskriterien, Nachfass- und Angebotsvorlagen.</span></li>
+        <li><b>Kundenservice-Assistent</b><span>Wissensbasis, Antwort-Prompts, Übergabe-Regeln.</span></li>
+        <li><b>Recherche &amp; Wochenbericht</b><span>Fragen-Vorlage, Quellen-Regeln, Berichtsvorlage.</span></li>
+      </ol>
+      <div class="cta-line"><a class="btn btn-primary" href="#anfrage" data-thema="Betrieb &amp; Automation">Automation anfragen</a></div>
+    </article>
+  </section>
+
+  <!-- ═══ E · INDIVIDUAL ═══ -->
+  <section id="individual" class="print-break" aria-labelledby="h-in">
+    <div class="sec-head">
+      <p class="label"><b>E</b> Individualentwicklung</p>
+      <h2 id="h-in">Wenn es das passende System noch nicht gibt, bauen wir es.</h2>
+      <p class="sub">Alles in diesem Katalog ist so entstanden: ein konkreter Ablauf, ein schriftlicher Umfang, ein System, das läuft. Dasselbe machen wir für Ihren Prozess.</p>
+    </div>
+    <ul class="feat t3 mt">
+      <li><h4>Portale und interne Tools</h4><p>Kundenportale, Freigabe-Strecken, Dashboards, Rechner für Angebote.</p></li>
+      <li><h4>KI-Agenten mit Grenzen</h4><p>Schriftlich festgelegt: was der Agent darf, was nie, und wo er einen Menschen fragt.</p></li>
+      <li><h4>Schnittstellen</h4><p>Ihre Werkzeuge verbinden: CRM, Kalender, Zahlungen, Telefonie, Tabellen.</p></li>
+      <li><h4>3D und Rendering</h4><p>Szenen in Three.js und Blender, Planblätter, Produktbilder.</p></li>
+      <li><h4>Sprache und Transkription</h4><p>Spracherkennung auch lokal, Auswertung von Gesprächen mit Einwilligung.</p></li>
+      <li><h4>Dokumente als PDF</h4><p>Angebote, Berichte, Exposés aus Ihren Daten und Vorlagen.</p></li>
+    </ul>
+    <div class="chips mt" aria-label="Werkzeuge, mit denen wir bauen">
+      <span class="chip">Node.js</span><span class="chip">Next.js</span><span class="chip">Python</span><span class="chip">Postgres / Supabase</span><span class="chip">Three.js</span><span class="chip">Blender</span><span class="chip">n8n</span><span class="chip">Claude API</span><span class="chip">whisper</span><span class="chip">Playwright</span><span class="chip">Stripe</span>
+    </div>
+  </section>
+
+  <!-- ═══ PROCESS ═══ -->
+  <section id="ablauf" class="print-break" aria-labelledby="h-ab">
+    <div class="sec-head">
+      <p class="label"><b>03</b> So arbeiten wir</p>
+      <h2 id="h-ab">Vier Schritte, für jedes Projekt gleich.</h2>
+      <p class="sub">Vor dem Aufbau steht der Umfang schriftlich fest, mit Preis. Danach entscheiden Sie, ob Sie das System selbst übernehmen oder wir es weiter betreiben.</p>
+    </div>
+    <figure class="dia" data-reveal aria-labelledby="proc-cap">
+      <svg class="d-d" viewBox="0 0 1040 216" role="img" aria-labelledby="proc-title proc-desc">
+        <title id="proc-title">So arbeiten wir</title>
+        <desc id="proc-desc">Vier Schritte: Analyse mit festem Umfang, Aufbau in Ihren Werkzeugen, Betrieb mit wöchentlichem Bericht, dann Übergabe oder Fortführung nach Ihrer Entscheidung.</desc>
+        <defs><marker id="pr-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="ah" points="0 0, 8 3, 0 6"/></marker></defs>
+        <path class="dl" d="M240 76 H268" marker-end="url(#pr-a)"/>
+        <path class="dl" d="M496 76 H524" marker-end="url(#pr-a)"/>
+        <path class="dl" d="M752 76 H780" marker-end="url(#pr-a)"/>
+        <rect class="dn-f" x="12" y="20" width="228" height="112" rx="8"/><text class="dk" x="32" y="48">01</text><text class="dt" x="32" y="76">Analyse</text><text class="ds" x="32" y="96">Welche Arbeit wiederholt sich,</text><text class="ds" x="32" y="114">was lässt sich übergeben?</text>
+        <rect class="dn" x="268" y="20" width="228" height="112" rx="8"/><text class="dk" x="288" y="48">02</text><text class="dt" x="288" y="76">Aufbau</text><text class="ds" x="288" y="96">System bauen und mit Ihren</text><text class="ds" x="288" y="114">Werkzeugen verbinden.</text>
+        <rect class="dn" x="524" y="20" width="228" height="112" rx="8"/><text class="dk" x="544" y="48">03</text><text class="dt" x="544" y="76">Betrieb</text><text class="ds" x="544" y="96">Betreiben, justieren, berichten</text><text class="ds" x="544" y="114">gegen vereinbarte Zahlen.</text>
+        <rect class="dn" x="780" y="20" width="248" height="112" rx="8"/><text class="dk" x="800" y="48">04</text><text class="dt" x="800" y="76">Übergabe oder Fortführung</text><text class="ds" x="800" y="96">Sie übernehmen, oder wir</text><text class="ds" x="800" y="114">betreiben weiter. Ihre Wahl.</text>
+        <text class="dk" x="32" y="172">ERGEBNIS</text><text class="ds" x="32" y="192">Umfang mit Preis, schriftlich</text>
+        <text class="dk" x="288" y="172">ERGEBNIS</text><text class="ds" x="288" y="192">Erstes System läuft</text>
+        <text class="dk" x="544" y="172">ERGEBNIS</text><text class="ds" x="544" y="192">Wöchentlicher Bericht</text>
+        <text class="dk" x="800" y="172">ERGEBNIS</text><text class="ds" x="800" y="192">Übergabe-Dokumentation</text>
+        <path class="dl-d" d="M12 152 H1028"/>
+      </svg>
+      <ol class="d-m track" style="border:0">
+        <li class="you"><b>Analyse</b><small>Welche Arbeit wiederholt sich? Ergebnis: Umfang mit Preis, schriftlich.</small></li>
+        <li><b>Aufbau</b><small>System bauen und verbinden. Ergebnis: erstes System läuft.</small></li>
+        <li><b>Betrieb</b><small>Justieren und berichten. Ergebnis: wöchentlicher Bericht.</small></li>
+        <li><b>Übergabe oder Fortführung</b><small>Ihre Wahl. Ergebnis: Übergabe-Dokumentation.</small></li>
+      </ol>
+      <figcaption id="proc-cap">Die Analyse dauert in der Regel etwa eine Woche, ein erstes System folgt typischerweise zwei bis vier Wochen danach. Bei fertigen Plattformen geht der Start schneller.</figcaption>
+    </figure>
+
+    <h3 class="mt">Was Sie bekommen</h3>
+    <ul class="deliv" style="margin-top:18px">
+      <li><span class="label">Vor dem Start</span><b>Schriftlicher Umfang mit Preis</b><p>Was gebaut wird, was nicht, woran es gemessen wird. Oder ein ehrliches Nein.</p></li>
+      <li><span class="label">Beim Aufbau</span><b>Ein laufendes System</b><p>In Ihren Konten und mit Ihren Werkzeugen, getestet mit echten Abläufen.</p></li>
+      <li><span class="label">Grenzen</span><b>Festgelegte Freigaben</b><p>Schriftlich: was das System allein darf und wo es Sie fragt.</p></li>
+      <li><span class="label">Übergabe</span><b>Dokumentation</b><p>So betreiben Sie es selbst weiter, ohne an uns gebunden zu sein.</p></li>
+      <li><span class="label">Betrieb</span><b>Wöchentlicher Bericht</b><p>Wenn wir weiter betreiben: Zahlen gegen das, was vereinbart war.</p></li>
+      <li><span class="label">Ansprechpartner</span><b>Mario De Luca</b><p>Kein Ticket-System, keine wechselnden Projektleiter.</p></li>
+    </ul>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="sec-head">
+      <p class="label"><b>04</b> Fragen</p>
+      <h2 id="h-faq">Bevor Sie fragen.</h2>
+    </div>
+    <div class="faq">
+      <details><summary><span>Was kostet das?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Preise gibt es auf Anfrage, weil sie vom Umfang abhängen. Vor jedem Aufbau bekommen Sie einen schriftlichen Umfang mit Preis. Erst danach entscheiden Sie.</p></div></details>
+      <details><summary><span>Sind die Bilder in diesem Katalog echt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Ja. Jeder Screenshot und jedes Rendering stammt aus einem System, das wir gebaut haben. Weil wir keine Kundendaten zeigen, laufen die Bilder mit Vorschau-Firmen wie „Musterbau“ oder „Muster Fliesen GmbH“. Wo Preise oder Mengen zu sehen sind, steht „Beispieldaten“ daneben.</p></div></details>
+      <details><summary><span>Wo liegen unsere Daten?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Das hängt vom Baustein ab, und wir sagen es Ihnen vor dem Start schriftlich: welcher Anbieter, welche Region, zu welchen Bedingungen. Bei Individualentwicklungen laufen die Systeme in Ihren eigenen Konten.</p><p>Beispiele: Das CRM läuft auf Servern in der EU (Irland). Die Meeting-KI transkribiert auf dem eigenen Server und speichert kein Audio. Der KI-Assistent kann Sprachnachrichten auf einem Rechner in Ihrem Büro verarbeiten.</p></div></details>
+      <details><summary><span>Wem gehört das System?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Was wir individuell für Sie bauen, läuft in Ihren Konten auf Ihren Zugangsdaten. Am Ende des Aufbaus können Sie alles übernehmen, die Übergabe-Dokumentation gehört zur Lieferung. Bei fertigen Plattformen nutzen Sie ein bestehendes System. Wie Sie Ihre Daten dort mitnehmen, steht vor dem Start im Umfang.</p></div></details>
+      <details><summary><span>Was, wenn die KI etwas Falsches schreibt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Deshalb gibt es Freigaben. Nachrichten an Kunden, Einträge in Projektakten und Angebote aus KI-Texten warten auf einen Menschen. In der Angebots-Plattform wird jede Zahl in einem KI-Text einzeln gegen die Rechnung geprüft. Wir garantieren keine Ergebnisse für Systeme, die mit Ihren Kunden sprechen. Wir vereinbaren vorher, woran wir gemessen werden.</p></div></details>
+      <details><summary><span>Wie schnell läuft etwas?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Die Analyse dauert in der Regel etwa eine Woche. Ein erstes funktionierendes System folgt typischerweise zwei bis vier Wochen danach. Wir schneiden den ersten Abschnitt bewusst klein.</p></div></details>
+      <details><summary><span>Arbeiten Sie mit Privatpersonen?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Nein. Wir arbeiten ausschließlich für Unternehmen.</p></div></details>
+    </div>
+  </section>
+
+  <!-- ═══ ANFRAGE ═══ -->
+  <section id="anfrage" aria-labelledby="h-an">
+    <div class="cpanel">
+      <div>
+        <div class="sec-head">
+          <p class="label"><b>05</b> Anfrage</p>
+          <h2 id="h-an">Sagen Sie uns, welcher Ablauf Sie am meisten Zeit kostet.</h2>
+          <p class="sub">Eine grobe Beschreibung reicht. Wir sagen Ihnen, welcher Baustein passt oder ob keiner passt.</p>
+        </div>
+        <ol class="next">
+          <li>Antwort innerhalb eines Werktags</li>
+          <li>Ein 30-Minuten-Gespräch, ohne Präsentation</li>
+          <li>Ein schriftlicher Umfang mit Preis oder ein ehrliches Nein</li>
+        </ol>
+        <div class="direct">
+          <p class="label">Oder direkt</p>
+          <a class="big-mail" href="mailto:support@nextcore-technologies.com?subject=Anfrage%20aus%20dem%20Katalog">support@nextcore-technologies.com</a>
+          <p class="print-only" style="margin-top:14px;color:var(--ink-2)">Online-Katalog mit Anfrageformular: nextcore-technologies.com/katalog/</p>
+        </div>
+      </div>
+      <form class="cform" id="cform" novalidate>
+        <div class="frow">
+          <label class="fld"><span>Name</span><input name="name" autocomplete="name" required></label>
+          <label class="fld"><span>Unternehmen</span><input name="company" autocomplete="organization"></label>
+        </div>
+        <label class="fld"><span>Geschäftliche E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="fld"><span>Wofür interessieren Sie sich?</span>
+          <select name="thema" id="thema">
+            <option value="">Noch offen, bitte beraten</option>
+            <option>Angebots- und 3D-Plattform (Handwerk &amp; Bau)</option>
+            <option>Meeting-KI</option>
+            <option>CRM</option>
+            <option>Website-Akquise</option>
+            <option>Marketing &amp; Content</option>
+            <option>Betrieb &amp; Automation</option>
+            <option>Individualentwicklung</option>
+          </select>
+        </label>
+        <label class="fld"><span>Welcher Ablauf soll leichter werden?</span><textarea name="process" required placeholder="z. B. Für jedes Angebot messen wir vor Ort auf und tippen die Mengen danach von Hand ab."></textarea></label>
+        <label class="hp" aria-hidden="true">Fax<input name="_fax" tabindex="-1" autocomplete="off"></label>
+        <label class="chk"><input type="checkbox" name="consent" required><span>Ich bin damit einverstanden, dass NextCore die obigen Angaben zur Beantwortung meiner Anfrage verwendet. Siehe <a href="/privacy/">Datenschutzerklärung</a>.</span></label>
+        <div class="fsend"><button class="btn btn-primary" type="submit" id="fsubmit">Anfrage senden</button><p class="fnote" id="fnote" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-top">
+      <a class="brand" href="/" aria-label="NextCore, Startseite">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1D1A17" class="mark-bg"/><circle cx="12" cy="12" r="6.6" stroke="#D97757" stroke-opacity=".55" stroke-width="1.2"/><circle cx="12" cy="12" r="2.7" fill="#D97757"/></svg>
+        <b>Next<span>Core</span></b>
+      </a>
+      <a class="tlink" href="mailto:support@nextcore-technologies.com">support@nextcore-technologies.com</a>
+    </div>
+    <nav class="footnav" aria-label="Rechtliches">
+      <a href="/">Startseite</a>
+      <a href="/founder/">Gründer: Mario De Luca</a>
+      <a href="/imprint/">Impressum</a>
+      <a href="/privacy/">Datenschutz</a>
+      <a class="no-print" href="/katalog/nextcore-katalog.pdf" download>Katalog als PDF</a>
+    </nav>
+    <p>NextCore von M. De Luca. Leistungen ausschließlich für Unternehmen.</p>
+    <p>Produktnamen in diesem Katalog bezeichnen Systeme, die NextCore entwickelt hat. Alle Firmen in Screenshots und Renderings sind erfunden. Stand: Dezember 2026.</p>
+  </footer>
+</div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* theme toggle, shared key 'nc-theme' */
+  (function(){
+    var btn = document.getElementById('themeBtn'); if (!btn) return;
+    var now = function(){ return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; };
+    var sync = function(){ btn.setAttribute('aria-pressed', now() === 'dark' ? 'true' : 'false'); };
+    sync();
+    btn.addEventListener('click', function(){
+      var next = now() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next); sync();
+      try { localStorage.setItem('nc-theme', next); } catch(e){}
+    });
+  })();
+
+  /* mobile drawer */
+  (function(){
+    var burger = document.getElementById('burger'), drawer = document.getElementById('drawer');
+    if (!burger || !drawer) return;
+    function close(){ drawer.hidden = true; burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+    function open(){ drawer.hidden = false; burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; }
+    burger.addEventListener('click', function(){ burger.getAttribute('aria-expanded') === 'true' ? close() : open(); });
+    drawer.addEventListener('click', function(e){ if (e.target.closest('a')) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+    var mq = matchMedia('(min-width: 1180px)');
+    (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(close);
+  })();
+
+  /* reveal on scroll */
+  (function(){
+    var els = document.querySelectorAll('[data-reveal]');
+    if (reduce || !('IntersectionObserver' in window)){ for (var i = 0; i < els.length; i++) els[i].classList.add('in'); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    for (var j = 0; j < els.length; j++) io.observe(els[j]);
+  })();
+
+  /* nav: mark the section in view */
+  (function(){
+    var links = document.querySelectorAll('.navlinks a[data-spy]');
+    if (!('IntersectionObserver' in window) || !links.length) return;
+    var map = {}; for (var i = 0; i < links.length; i++) map[links[i].getAttribute('data-spy')] = links[i];
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ for (var k in map) map[k].removeAttribute('aria-current'); if (map[e.target.id]) map[e.target.id].setAttribute('aria-current', 'true'); } }); }, { rootMargin: '-45% 0px -50% 0px' });
+    for (var id in map){ var s = document.getElementById(id); if (s) io.observe(s); }
+  })();
+
+  /* step explainer: tabs with arrow keys, prev/next, progress bar */
+  (function(){
+    var flows = document.querySelectorAll('[data-flow]');
+    Array.prototype.forEach.call(flows, function(f){
+      var tabs = f.querySelectorAll('[role="tab"]'), panels = f.querySelectorAll('[role="tabpanel"]'), bar = f.querySelector('.prog i'), cur = 0;
+      function show(n, focus){
+        cur = (n + tabs.length) % tabs.length;
+        for (var i = 0; i < tabs.length; i++){ var on = i === cur; tabs[i].setAttribute('aria-selected', on ? 'true' : 'false'); tabs[i].tabIndex = on ? 0 : -1; panels[i].hidden = !on; }
+        if (bar) bar.style.width = ((cur + 1) / tabs.length * 100) + '%';
+        if (focus) tabs[cur].focus();
+        tabs[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      Array.prototype.forEach.call(tabs, function(t, i){
+        t.addEventListener('click', function(){ show(i); });
+        t.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight'){ e.preventDefault(); show(cur + 1, true); } if (e.key === 'ArrowLeft'){ e.preventDefault(); show(cur - 1, true); } });
+      });
+      var p = f.querySelector('[data-prev]'), n = f.querySelector('[data-next]');
+      if (p) p.addEventListener('click', function(){ show(cur - 1); });
+      if (n) n.addEventListener('click', function(){ show(cur + 1); });
+      window.addEventListener('beforeprint', function(){ for (var i = 0; i < panels.length; i++) panels[i].hidden = false; });
+      window.addEventListener('afterprint', function(){ show(cur); });
+    });
+  })();
+
+  /* print: FAQ answers open, lazy images loaded */
+  window.addEventListener('beforeprint', function(){ var im = document.querySelectorAll('img[loading="lazy"]'); for (var k = 0; k < im.length; k++) im[k].loading = 'eager'; var ds = document.querySelectorAll('.faq details'); for (var i = 0; i < ds.length; i++) ds[i].setAttribute('open', ''); });
+
+  /* "anfragen" buttons preselect the topic */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-thema]'); if (!a) return;
+    var sel = document.getElementById('thema'), v = a.getAttribute('data-thema');
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === v) sel.selectedIndex = i;
+  });
+
+  /* enquiry form: same endpoint as the home page (nextcore-anfrage -> mail to Mario).
+     Source is marked as 'katalog' so enquiries from this page are counted separately.
+     If the post fails, the visitor gets a pre-filled email draft instead. */
+  (function(){
+    var ENDPOINT = 'https://nextcore-anfrage.vercel.app/api/anfrage';
+    var MAIL = 'support@nextcore-technologies.com';
+    var form = document.getElementById('cform'); if (!form) return;
+    var note = document.getElementById('fnote'), submit = document.getElementById('fsubmit');
+    function say(msg, cls){ note.textContent = msg; note.className = 'fnote' + (cls ? ' ' + cls : ''); }
+    function validate(){
+      var bad = null;
+      Array.prototype.forEach.call(form.querySelectorAll('[required]'), function(el){
+        var ok = el.type === 'checkbox' ? el.checked : String(el.value).trim() !== '';
+        if (ok && el.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim());
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok && !bad) bad = el;
+      });
+      return bad;
+    }
+    form.addEventListener('input', function(e){ if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
+    function payload(){
+      var d = new FormData(form), o = {};
+      d.forEach(function(v, k){ o[k] = v; });
+      if (o.thema) o.process = '[Interesse: ' + o.thema + ']\n' + o.process;
+      delete o.thema;
+      o.language = 'de'; o.page = location.href; o.ref = 'katalog';
+      return o;
+    }
+    function mailHref(o){
+      var body = ['Name: ' + (o.name || ''), 'Unternehmen: ' + (o.company || ''), 'E-Mail: ' + (o.email || ''), '', (o.process || '')].join('\n');
+      return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Anfrage aus dem Katalog: ' + (o.company || o.name || '')) + '&body=' + encodeURIComponent(body);
+    }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (form.querySelector('[name="_fax"]').value){ say('Danke. Ihre Anfrage ist angekommen.', 'ok'); form.reset(); return; }
+      var bad = validate();
+      if (bad){ say('Bitte füllen Sie die markierten Felder aus.', 'err'); bad.focus(); return; }
+      var o = payload();
+      submit.disabled = true; say('Wird gesendet…', '');
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) })
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); form.reset(); say('Danke. Ihre Anfrage ist angekommen; Sie hören innerhalb eines Werktags von uns.', 'ok'); })
+        .catch(function(){ say('Das ließ sich nicht senden. ', 'err'); var a = document.createElement('a'); a.href = mailHref(o); a.textContent = 'Stattdessen per E-Mail senden'; note.appendChild(a); })
+        .then(function(){ submit.disabled = false; });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -119,6 +119,8 @@ header.scrolled{border-bottom-color:var(--line)}
 .navlinks{display:none;gap:4px}
 .navlinks a{position:relative;font-size:.9375rem;font-weight:500;color:var(--ink-2);text-decoration:none;padding:10px 12px;border-radius:999px;transition:color .2s var(--ease),background-color .2s var(--ease)}
 .navlinks a:hover{color:var(--ink);background:var(--paper-2)}
+.navlinks a{white-space:nowrap}
+@media (min-width:1040px) and (max-width:1279px){.navlinks{gap:0}.navlinks a{padding:10px 8px;font-size:.875rem}}
 .navlinks a[aria-current="true"]{color:var(--ink)}
 .navlinks a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--clay)}
 .nav-right{display:flex;align-items:center;gap:8px}
@@ -634,6 +636,7 @@ html.theme-fade body,html.theme-fade header,html.theme-fade .panel,html.theme-fa
         <a href="#company" data-spy="company" data-i18n="nav.company">{{nav.company}}</a>
         <a href="#faq" data-spy="faq" data-i18n="nav.faq">{{nav.faq}}</a>
         <a href="/founder/" data-i18n="nav.founder">{{nav.founder}}</a>
+        <a href="/katalog/" data-i18n="nav.catalog">{{nav.catalog}}</a>
       </div>
       <div class="nav-right">
         <button class="theme" id="themeBtn" type="button" aria-pressed="false" data-i18n-aria="theme.label" aria-label="{{theme.label}}" title="{{theme.label}}">
@@ -658,6 +661,7 @@ html.theme-fade body,html.theme-fade header,html.theme-fade .panel,html.theme-fa
     <a href="#company"><span class="label num">04</span><span data-i18n="nav.company">{{nav.company}}</span></a>
     <a href="#faq"><span class="label num">05</span><span data-i18n="nav.faq">{{nav.faq}}</span></a>
     <a href="/founder/"><span class="label num">06</span><span data-i18n="nav.founder">{{nav.founder}}</span></a>
+    <a href="/katalog/"><span class="label num">07</span><span data-i18n="nav.catalog">{{nav.catalog}}</span></a>
   </nav>
   <a class="btn btn-primary" href="#contact" data-i18n="hero.cta">{{hero.cta}}</a>
   <div class="drawer-langs">
@@ -977,6 +981,7 @@ html.theme-fade body,html.theme-fade header,html.theme-fade .panel,html.theme-fa
     <nav class="footnav" aria-label="Legal">
       <a href="/founder/" data-i18n="foot.founder">{{foot.founder}}</a>
       <a href="https://delucalegacy.com/" rel="noopener">delucalegacy.com</a>
+      <a href="/katalog/nextcore-katalog.pdf" data-i18n="foot.catalog">{{foot.catalog}}</a>
       <a href="/imprint/" data-i18n="foot.imprint">{{foot.imprint}}</a>
       <a href="/privacy/" data-i18n="foot.privacy">{{foot.privacy}}</a>
       <a href="#contact" data-i18n="nav.contact">{{nav.contact}}</a>
