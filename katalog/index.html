@@ -131,6 +131,7 @@ header{position:sticky;top:0;z-index:var(--z-header);background:color-mix(in srg
 .burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
 @media (max-width:420px){.nav-right .btn-primary{display:none}}
 @media (min-width:1180px){.navlinks{display:flex}.burger{display:none}.nav .btn-pdf{display:inline-flex}}
+@media (min-width:1180px) and (max-width:1339px){.navlinks a{padding:10px 8px}.navlinks a[aria-current="true"]::after{left:8px;right:8px}}
 .drawer{position:fixed;inset:68px 0 0 0;z-index:var(--z-drawer);background:var(--paper);overflow:auto;padding:12px var(--gutter) 40px;border-top:1px solid var(--line)}
 .drawer[hidden]{display:none}
 .drawer nav a{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.3125rem;font-weight:600;font-stretch:108%;letter-spacing:-.015em}
@@ -158,6 +159,15 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
 .keyfacts{display:grid;grid-template-columns:1fr;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
 .keyfacts>div{padding:16px 0 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:12px;align-items:baseline}
 .keyfacts dt{margin:0}
+.proofs{display:grid;gap:4px 28px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.proofs .label{margin:0}
+.proofs a{display:grid;gap:2px;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.proofs a b{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);font-weight:650;font-stretch:108%;letter-spacing:-.03em;line-height:1.1;color:var(--clay-ink)}
+.proofs a b small{font-size:.55em;color:var(--ink-3);font-weight:600}
+.proofs a span{color:var(--ink-2);font-size:var(--t-small)}
+.proofs a:hover span{color:var(--ink)}
+.proofs .src{margin:4px 0 0}
+@media (min-width:760px){.proofs{grid-template-columns:minmax(150px,auto) 1fr 1fr;align-items:center}.proofs a{border-bottom:0;border-left:1px solid var(--line);padding:4px 0 4px 20px}.proofs .src{grid-column:2/-1}}
 .keyfacts dd{margin:0;font-weight:550;font-stretch:104%;font-size:1.0625rem}
 @media (min-width:760px){.keyfacts{grid-template-columns:repeat(4,1fr)}.keyfacts>div{display:block;padding:18px 20px 0 0;border-bottom:0}.keyfacts>div+div{padding-left:20px;border-left:1px solid var(--line)}.keyfacts dd{margin-top:8px}}
 
@@ -446,6 +456,7 @@ footer p{max-width:80ch;margin-top:6px}
 .stat .v{display:block;margin-top:10px;font-size:clamp(2.2rem,1.6rem + 2.4vw,3.6rem);font-weight:650;font-stretch:108%;letter-spacing:-.035em;line-height:1;color:var(--ink)}
 .stat .v em{font-style:normal;color:var(--clay-ink)}
 .prod-head .stat .v{font-size:clamp(2rem,1.5rem + 1.4vw,2.6rem)}
+.stats.s1{grid-template-columns:1fr!important}.stat .v.nw{white-space:nowrap}
 .stat .v small{font-size:.45em;font-weight:600;letter-spacing:-.01em;color:var(--ink-3)}
 .stat p{margin-top:10px;color:var(--ink-2);font-size:var(--t-small)}
 .src{margin-top:10px;font-size:.8125rem;color:var(--ink-3);line-height:1.5}
@@ -476,13 +487,13 @@ footer p{max-width:80ch;margin-top:6px}
         <b>Next<span>Core</span></b><small>Katalog</small>
       </a>
       <div class="navlinks">
+        <a href="#ergebnisse" data-spy="ergebnisse">Ergebnisse</a>
         <a href="#uebersicht" data-spy="uebersicht">Übersicht</a>
         <a href="#acuvend-bereich" data-spy="acuvend-bereich">Acuvend</a>
         <a href="#vertrieb" data-spy="vertrieb">Vertrieb</a>
         <a href="#marketing" data-spy="marketing">Marketing</a>
         <a href="#betrieb" data-spy="betrieb">Betrieb</a>
         <a href="#individual" data-spy="individual">Individuell</a>
-        <a href="#ablauf" data-spy="ablauf">Ablauf</a>
         <a href="#faq" data-spy="faq">FAQ</a>
       </div>
       <div class="nav-right">
@@ -499,9 +510,10 @@ footer p{max-width:80ch;margin-top:6px}
 
 <div class="drawer" id="drawer" hidden>
   <nav aria-label="Abschnitte">
+    <a href="#ergebnisse">Ergebnisse aus Projekten</a>
     <a href="#uebersicht">Übersicht</a>
     <a href="#acuvend-bereich">Acuvend · visuelle Systeme</a>
-    <a href="/katalog/berichte/">Datenberichte</a>
+    <a href="/katalog/berichte/">Berichte aus Projekten</a>
     <a href="/katalog/skalierung/">Skalierungspläne</a>
     <a href="#vertrieb">Vertrieb &amp; Meetings</a>
     <a href="#marketing">Marketing &amp; Content</a>
@@ -543,6 +555,12 @@ footer p{max-width:80ch;margin-top:6px}
       <div data-reveal><dt class="label">Freigabe</dt><dd>Nichts geht ohne Ihr Okay raus</dd></div>
       <div data-reveal><dt class="label">Ansprechpartner</dt><dd>Mario De Luca, direkt</dd></div>
     </dl>
+    <div class="proofs" data-reveal>
+      <p class="label">Ergebnisse aus Projekten</p>
+      <a href="#fall-solar"><b>5&nbsp;% <small>&rarr;</small> 37&nbsp;%</b><span>Antwortquote mit visuellem System (Acuvend)</span></a>
+      <a href="#fall-vertrieb"><b>0 <small>&rarr;</small> 3,4&nbsp;Mio.&nbsp;€</b><span>Cash Collect in 4 Monaten, Vertriebsaufbau</span></a>
+      <p class="src">Projektauswertungen NextCore. Belege, keine Zusage für Ihren Betrieb.</p>
+    </div>
   </section>
 
   <!-- ═══ PROBLEM → ANSWER ═══ -->
@@ -560,10 +578,55 @@ footer p{max-width:80ch;margin-top:6px}
     </ul>
   </section>
 
+  <!-- ═══ ERGEBNISSE AUS PROJEKTEN ═══ -->
+  <section id="ergebnisse" class="print-break" aria-labelledby="h-erg">
+    <div class="sec-head">
+      <p class="label"><b>02</b> Ergebnisse aus Projekten</p>
+      <h2 id="h-erg">Was unsere Systeme in Projekten bewirkt haben.</h2>
+      <p class="sub">Zwei Fälle aus verschiedenen Bereichen. Sie belegen, was ein passendes System leisten kann. Sie beschreiben nicht, worauf wir uns beschränken: Wir lösen Aufgaben in Unternehmen mit KI und visuellen Systemen, in jeder Branche.</p>
+    </div>
+
+    <article class="prod" id="fall-solar" aria-labelledby="h-fall">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Fall 1</span><span class="pill">Acuvend · visuelle Systeme</span><span class="pill">Projekt: Solar</span></div>
+          <h3 id="h-fall">Visuelle Systeme in der Akquise: Antwortquote von 5 % auf 37 %</h3>
+          <p class="body">Statt eines Textes zeigte Acuvend den angesprochenen Betrieben ihr eigenes Gebäude: Dachfläche aus der Adresse, Belegung in 3D, Rechnung und Präsentation als PDF. Vorher wurden die Dächer geprüft, bestehende Anlagen fielen raus. Das Projekt war Solar, das System funktioniert überall, wo ein Kunde ein Objekt verstehen muss.</p>
+          <p class="body" style="margin-top:12px;font-size:var(--t-small)"><a class="tlink" href="/katalog/berichte/solar/">Fallbericht lesen: Ablauf, Kampagnendaten, Methode und Grenzen</a><span class="print-only">nextcore-technologies.com/katalog/berichte/solar/</span></p>
+        </div>
+        <div>
+          <div class="stats" style="margin-top:0">
+            <div class="stat"><span class="label">Antwortquote</span><span class="v">5&nbsp;% <small>&rarr;</small> <em>37&nbsp;%</em></span><p class="src"><b>Quelle:</b> Projektauswertung NextCore, Solar-Kampagne</p></div>
+            <div class="stat"><span class="label">Umsatz im Projekt</span><span class="v"><em>+180&nbsp;%</em></span><p class="src"><b>Quelle:</b> Projektauswertung NextCore, Solar-Kampagne</p></div>
+          </div>
+          <p class="shot-cap">Vergleich vor und nach dem Einsatz des visuellen Systems in einem Projekt. Mit dem Bild kam auch die Vorprüfung der Dächer; die Auswertung trennt beides nicht. Keine Zusage für andere Betriebe.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod" id="fall-vertrieb" aria-labelledby="h-fall2">
+      <div class="prod-head">
+        <div>
+          <div class="pk"><span class="pill c">Fall 2</span><span class="pill">Vertriebsorganisation (Direktvertrieb)</span></div>
+          <h3 id="h-fall2">Vertriebsaufbau: von 0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect in 4 Monaten</h3>
+          <p class="body">Für eine Vertriebsorganisation im Direktvertrieb haben wir die Systeme gebaut, mit denen das Team täglich arbeitet: einen KI-Assistenten in den Team-Gruppen, automatische Tagesberichte aus den Meldungen von Termin- und Abschluss-Team, eine Wochenauswertung nach Herkunft der Anfragen und ein passwortgeschütztes Kennzahlen-Cockpit mit dem Weg jedes Interessenten vom ersten Termin bis zum Abschluss.</p>
+          <p class="body" style="margin-top:12px;font-size:var(--t-small)"><a class="tlink" href="/katalog/berichte/vertrieb/">Fallbericht lesen: was gebaut wurde, Methode und Grenzen</a><span class="print-only">nextcore-technologies.com/katalog/berichte/vertrieb/</span></p>
+        </div>
+        <div>
+          <div class="stats s1" style="margin-top:0">
+            <div class="stat"><span class="label">Cash Collect in 4 Monaten</span><span class="v nw">0 <small>&rarr;</small> <em>3,4&nbsp;Mio.&nbsp;€</em></span><p class="src"><b>Quelle:</b> Projektauswertung NextCore, Vertriebsaufbau</p></div>
+          </div>
+          <p class="shot-cap">Zahlungseingänge der Vertriebsorganisation laut Projektauswertung, innerhalb von vier Monaten. Team, Angebot und Führung des Kunden haben das Ergebnis mitgetragen; die Auswertung trennt den Anteil der Systeme nicht. Keine Zusage für andere Betriebe.</p>
+        </div>
+      </div>
+    </article>
+    <p class="sub mt" style="font-size:var(--t-small)">Alle Berichte mit Quelle, Methode und Grenzen: <a class="tlink" href="/katalog/berichte/">Berichte aus Projekten</a><span class="print-only"> (nextcore-technologies.com/katalog/berichte/)</span></p>
+  </section>
+
   <!-- ═══ CATALOG OVERVIEW ═══ -->
   <section id="uebersicht" class="print-break" aria-labelledby="h-cat">
     <div class="sec-head">
-      <p class="label"><b>02</b> Katalog</p>
+      <p class="label"><b>03</b> Katalog</p>
       <h2 id="h-cat">Fünf Bereiche, ein Ansprechpartner.</h2>
       <p class="sub">Jeder Eintrag führt zu einer eigenen Beschreibung mit Bildern aus dem System. Sie können einzelne Bausteine nehmen oder mehrere verbinden.</p>
     </div>
@@ -571,7 +634,7 @@ footer p{max-width:80ch;margin-top:6px}
       <div class="grp wide" data-reveal>
         <span class="n">A</span><h3>Acuvend · visuelle Systeme</h3><p class="k">Für jede Branche: aus Adresse, Plan oder Foto ein Bild, das der Kunde versteht.</p>
         <ul>
-          <li><a href="#fall-solar"><span><b>Fallbeispiel Solar</b><small>Antwortquote 5 % auf 37 %, mit Quelle</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#fall-solar"><span><b>Fallbeispiel visuelle Systeme</b><small>Antwortquote 5 % auf 37 %, mit Quelle</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#acuvend"><span><b>Angebots- und 3D-Plattform</b><small>Adresse, Dach, Gewerk, Angebot, PDF</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#gewerke"><span><b>11 Gewerke mit eigenem Katalog</b><small>Solar bis Elektro, Treppen nach DIN 18065</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#kino"><span><b>Kamerafahrten</b><small>Anflug, Straße, Dach als Bild und Video</small></span><i aria-hidden="true">→</i></a></li>
@@ -585,6 +648,7 @@ footer p{max-width:80ch;margin-top:6px}
           <li><a href="#plenro"><span><b>Meeting-KI</b><small>Board, Moderatorpult, Pitch-Zahlen</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#coredex"><span><b>CRM für Vertriebsteams</b><small>Pipeline, Powerdialer, Auswertung</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#autoagency"><span><b>Website-Akquise</b><small>Demo-Website für jeden Interessenten</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#fall-vertrieb"><span><b>Fallbeispiel Vertriebsaufbau</b><small>0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect, mit Quelle</small></span><i aria-hidden="true">→</i></a></li>
         </ul>
       </div>
       <div class="grp" data-reveal>
@@ -675,26 +739,8 @@ footer p{max-width:80ch;margin-top:6px}
       <p class="label"><b>A</b> Acuvend · visuelle Systeme</p>
       <span class="acu-logo"><img src="/katalog/img/acuvend-logo.svg" width="110" height="26" alt="Acuvend"></span>
       <h2 id="h-hw" style="margin-top:18px">KI-Lösungen durch visuelle Systeme. Für jede Branche.</h2>
-      <p class="sub">Acuvend ist unsere Plattform, die aus Adresse, Plan oder Foto ein Bild macht, das Ihr Kunde versteht: Gebäude in 3D, Plan, Angebot und Kamerafahrt. Solar ist ein Fall davon. Wohnbau, Ausbau, Garten, Pool und Architektur laufen auf derselben Maschine, weitere Branchen sind möglich.</p>
+      <p class="sub">Acuvend ist unsere Plattform, die aus Adresse, Plan oder Foto ein Bild macht, das Ihr Kunde versteht: Gebäude in 3D, Plan, Angebot und Kamerafahrt. Solar ist ein Fall davon. Wohnbau, Ausbau, Garten, Pool und Architektur laufen auf derselben Maschine, weitere Branchen sind möglich. Ergebnis aus einem Projekt: <a class="tlink" href="#fall-solar">Antwortquote von 5 % auf 37 %</a>.</p>
     </div>
-
-    <article class="prod" id="fall-solar" aria-labelledby="h-fall">
-      <div class="prod-head">
-        <div>
-          <div class="pk"><span class="pill c">Fallbeispiel</span><span class="pill">Solar</span></div>
-          <h3 id="h-fall">Im Solarprojekt: Antwortquote von 5 % auf 37 %</h3>
-          <p class="body">Statt eines Textes über Photovoltaik zeigte Acuvend den angesprochenen Betrieben ihr eigenes Gebäude: Dachfläche aus der Adresse, Belegung in 3D, Rechnung und Präsentation als PDF. Vorher wurden die Dächer geprüft, bestehende Anlagen fielen raus.</p>
-          <p class="body" style="margin-top:12px;font-size:var(--t-small)"><a class="tlink" href="/katalog/berichte/solar/">Fallbericht lesen: Ablauf, Kampagnendaten, Methode und Grenzen</a><span class="print-only">nextcore-technologies.com/katalog/berichte/solar/</span></p>
-        </div>
-        <div>
-          <div class="stats" style="margin-top:0">
-            <div class="stat"><span class="label">Antwortquote</span><span class="v">5&nbsp;% <small>&rarr;</small> <em>37&nbsp;%</em></span><p class="src"><b>Quelle:</b> Projektauswertung NextCore, Solar-Kampagne</p></div>
-            <div class="stat"><span class="label">Umsatz im Projekt</span><span class="v"><em>+180&nbsp;%</em></span><p class="src"><b>Quelle:</b> Projektauswertung NextCore, Solar-Kampagne</p></div>
-          </div>
-          <p class="shot-cap">Vergleich vor und nach dem Einsatz des visuellen Systems in einem Projekt. Mit dem Bild kam auch die Vorprüfung der Dächer; die Auswertung trennt beides nicht. Keine Zusage für andere Betriebe.</p>
-        </div>
-      </div>
-    </article>
 
     <article class="prod" id="acuvend" aria-labelledby="h-acu">
       <div class="prod-head">
@@ -815,7 +861,7 @@ footer p{max-width:80ch;margin-top:6px}
         </ul>
       </div>
       <div class="rcards c4">
-        <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht</span><b>Solar: 5 % auf 37 %</b><span class="d">Zahlen, Ablauf, Kampagnendaten mit Quelle, Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
+        <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht · Projekt Solar</span><b>Visuelle Systeme: 5 % auf 37 %</b><span class="d">Zahlen, Ablauf, Kampagnendaten mit Quelle, Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
         <a class="rcard" href="/katalog/berichte/wirkung/"><span class="label">Wirkungsbericht</span><b>Warum visuelle Systeme verkaufen</b><span class="d">Reaktionen der Kunden, Forschung mit Quellen, Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/wirkung/</small></a>
         <a class="rcard" href="/katalog/berichte/branchen/"><span class="label">Branchen-Übertrag</span><b>Je Branche: Bild, Daten, Aufwand</b><span class="d">Elf Gewerke vorhanden, sechs weitere als Möglichkeit.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/branchen/</small></a>
         <a class="rcard" href="/katalog/skalierung/"><span class="label">Skalierungspläne</span><b>Pilot 30 Tage, Team, Standorte</b><span class="d">Mit Szenario-Rechner und unserem Plan für Acuvend.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/skalierung/</small></a>
@@ -1096,7 +1142,7 @@ footer p{max-width:80ch;margin-top:6px}
   <!-- ═══ PROCESS ═══ -->
   <section id="ablauf" class="print-break" aria-labelledby="h-ab">
     <div class="sec-head">
-      <p class="label"><b>03</b> So arbeiten wir</p>
+      <p class="label"><b>04</b> So arbeiten wir</p>
       <h2 id="h-ab">Vier Schritte, für jedes Projekt gleich.</h2>
       <p class="sub">Vor dem Aufbau steht der Umfang schriftlich fest, mit Preis. Danach entscheiden Sie, ob Sie das System selbst übernehmen oder wir es weiter betreiben.</p>
     </div>
@@ -1141,13 +1187,13 @@ footer p{max-width:80ch;margin-top:6px}
   <!-- ═══ FAQ ═══ -->
   <section id="faq" aria-labelledby="h-faq">
     <div class="sec-head">
-      <p class="label"><b>04</b> Fragen</p>
+      <p class="label"><b>05</b> Fragen</p>
       <h2 id="h-faq">Bevor Sie fragen.</h2>
     </div>
     <div class="faq">
       <details><summary><span>Was kostet das?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Preise gibt es auf Anfrage, weil sie vom Umfang abhängen. Vor jedem Aufbau bekommen Sie einen schriftlichen Umfang mit Preis. Erst danach entscheiden Sie.</p></div></details>
       <details><summary><span>Sind die Bilder in diesem Katalog echt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Ja. Jeder Screenshot und jedes Rendering stammt aus einem System, das wir gebaut haben. Weil wir keine Kundendaten zeigen, laufen die Bilder mit Vorschau-Firmen wie „Musterbau“ oder „Muster Fliesen GmbH“. Wo Preise oder Mengen zu sehen sind, steht „Beispieldaten“ daneben.</p></div></details>
-      <details><summary><span>Woher stammen die Zahlen im Solar-Fall?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Antwortquote 5 % auf 37 % und Umsatz +180 % stammen aus der Projektauswertung NextCore zur Solar-Kampagne. Sie vergleichen den Zeitraum vor und nach dem Einsatz des visuellen Systems in einem Projekt. Mit dem Bild kam auch eine Vorprüfung der Dächer, die Auswertung trennt beides nicht. Die Zahlen sind keine Zusage für Ihren Betrieb. Details im <a class="tlink" href="/katalog/berichte/solar/">Fallbericht Solar</a>.</p></div></details>
+      <details><summary><span>Woher stammen die Zahlen in den Fallbeispielen?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Aus unseren eigenen Projektauswertungen. Antwortquote 5 % auf 37 % und Umsatz +180 % stammen aus der Projektauswertung NextCore zur Solar-Kampagne; mit dem Bild kam dort auch eine Vorprüfung der Dächer, die Auswertung trennt beides nicht. 0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect in 4 Monaten stammt aus der Projektauswertung NextCore zum Vertriebsaufbau; das Ergebnis haben Team und Angebot des Kunden mitgetragen. Beide Zahlen sind nicht extern geprüft und keine Zusage für Ihren Betrieb. Details im <a class="tlink" href="/katalog/berichte/solar/">Fallbericht Solar</a> und im <a class="tlink" href="/katalog/berichte/vertrieb/">Fallbericht Vertriebsaufbau</a>.</p></div></details>
       <details><summary><span>Wo liegen unsere Daten?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Das hängt vom Baustein ab, und wir sagen es Ihnen vor dem Start schriftlich: welcher Anbieter, welche Region, zu welchen Bedingungen. Bei Individualentwicklungen laufen die Systeme in Ihren eigenen Konten.</p><p>Beispiele: Das CRM läuft auf Servern in der EU (Irland). Die Meeting-KI transkribiert auf dem eigenen Server und speichert kein Audio. Der KI-Assistent kann Sprachnachrichten auf einem Rechner in Ihrem Büro verarbeiten.</p></div></details>
       <details><summary><span>Wem gehört das System?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Was wir individuell für Sie bauen, läuft in Ihren Konten auf Ihren Zugangsdaten. Am Ende des Aufbaus können Sie alles übernehmen, die Übergabe-Dokumentation gehört zur Lieferung. Bei fertigen Plattformen nutzen Sie ein bestehendes System. Wie Sie Ihre Daten dort mitnehmen, steht vor dem Start im Umfang.</p></div></details>
       <details><summary><span>Was, wenn die KI etwas Falsches schreibt?</span><i aria-hidden="true"></i></summary><div class="fa"><p>Deshalb gibt es Freigaben. Nachrichten an Kunden, Einträge in Projektakten und Angebote aus KI-Texten warten auf einen Menschen. In der Angebots-Plattform werden Zahlen in KI-Texten automatisch gegen die Rechnung geprüft. Wir garantieren keine Ergebnisse für Systeme, die mit Ihren Kunden sprechen. Wir vereinbaren vorher, woran wir gemessen werden.</p></div></details>
@@ -1161,7 +1207,7 @@ footer p{max-width:80ch;margin-top:6px}
     <div class="cpanel">
       <div>
         <div class="sec-head">
-          <p class="label"><b>05</b> Anfrage</p>
+          <p class="label"><b>06</b> Anfrage</p>
           <h2 id="h-an">Sagen Sie uns, welcher Ablauf Sie am meisten Zeit kostet.</h2>
           <p class="sub">Eine grobe Beschreibung reicht. Wir sagen Ihnen, welcher Baustein passt oder ob keiner passt.</p>
         </div>
@@ -1170,7 +1216,7 @@ footer p{max-width:80ch;margin-top:6px}
           <li>Ein 30-Minuten-Gespräch, ohne Präsentation</li>
           <li>Ein schriftlicher Umfang mit Preis oder ein ehrliches Nein</li>
         </ol>
-        <p class="sub" style="margin-top:20px;font-size:var(--t-small)">Vorab lesen: <a class="tlink" style="color:var(--clay)" href="/katalog/berichte/solar/">Fallbericht Solar</a> · <a class="tlink" style="color:var(--clay)" href="/katalog/berichte/">alle Berichte</a> · <a class="tlink" style="color:var(--clay)" href="/katalog/skalierung/">Skalierungsplan mit Rechner</a></p>
+        <p class="sub" style="margin-top:20px;font-size:var(--t-small)">Vorab lesen: <a class="tlink" style="color:var(--clay)" href="/katalog/berichte/solar/">Fallbericht Solar</a> · <a class="tlink" style="color:var(--clay)" href="/katalog/berichte/vertrieb/">Fallbericht Vertriebsaufbau</a> · <a class="tlink" style="color:var(--clay)" href="/katalog/berichte/">alle Berichte</a> · <a class="tlink" style="color:var(--clay)" href="/katalog/skalierung/">Skalierungsplan mit Rechner</a></p>
         <div class="direct">
           <p class="label">Oder direkt</p>
           <a class="big-mail" href="mailto:support@nextcore-technologies.com?subject=Anfrage%20aus%20dem%20Katalog">support@nextcore-technologies.com</a>
@@ -1221,7 +1267,7 @@ footer p{max-width:80ch;margin-top:6px}
       <a class="no-print" href="/katalog/nextcore-katalog.pdf" download>Katalog als PDF</a>
     </nav>
     <p>NextCore von M. De Luca. Leistungen ausschließlich für Unternehmen.</p>
-    <p>Alle Firmen in Screenshots und Renderings sind erfunden. Zahlen im Fallbeispiel Solar: Projektauswertung NextCore, Solar-Kampagne. Stand: Dezember 2026.</p>
+    <p>Alle Firmen in Screenshots und Renderings sind erfunden. Zahlen in den Fallbeispielen: Projektauswertung NextCore, Solar-Kampagne, und Projektauswertung NextCore, Vertriebsaufbau. Keine Zusage. Stand: Dezember 2026.</p>
   </footer>
 </div>
 </main>

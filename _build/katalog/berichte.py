@@ -2,6 +2,7 @@
 """Builds the static subpages of the B2B catalog:
    /katalog/berichte/            (overview)
    /katalog/berichte/solar/      Fallbericht Solar
+   /katalog/berichte/vertrieb/   Fallbericht Vertriebsaufbau
    /katalog/berichte/wirkung/    Wirkungsbericht
    /katalog/berichte/branchen/   Branchen-Übertrag
    /katalog/skalierung/          Skalierungspläne + Szenario-Rechner
@@ -10,6 +11,7 @@ Run:  python3 _build/katalog/berichte.py   (from the repo root)
 PDFs: ~/Claude/playwright/run.sh _kat-pdf.mjs <out.pdf> <path> "<title>"
 """
 import os, html
+from urllib.parse import quote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SITE = 'https://nextcore-technologies.com'
@@ -120,7 +122,7 @@ def endcta(title, text, thema='Acuvend: visuelle Systeme (jede Branche)'):
     <h2 id="h-end">{title}</h2>
     <p>{text}</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/katalog/?thema={html.escape(thema)}#anfrage">Projekt anfragen {ARROW}</a>
+      <a class="btn btn-primary" href="/katalog/{"?thema=" + html.escape(quote(thema)) if thema else ""}#anfrage">Projekt anfragen {ARROW}</a>
       <a class="btn btn-quiet" href="/katalog/berichte/">Alle Berichte</a>
     </div>
     <p class="print-only">Anfrage: nextcore-technologies.com/katalog/#anfrage · support@nextcore-technologies.com</p>
@@ -532,33 +534,111 @@ CALC_JS = '''<script>
 })();
 </script>'''
 
+# ───────────────────────── Fallbericht Vertriebsaufbau ─────────────────────────
+SOURCE_V = 'Projektauswertung NextCore, Vertriebsaufbau'
+
+vertrieb = f'''
+  <section class="rep-hero" aria-labelledby="h1">
+    {{{{CRUMBS}}}}
+    <div class="doc">
+      <p class="eyebrow label">Fallbericht · Vertriebsorganisation (Direktvertrieb)</p>
+      <h1 id="h1">Vertriebsaufbau: von 0 auf <em>3,4&nbsp;Mio.&nbsp;€</em> Cash Collect in 4 Monaten.</h1>
+      <p class="lede">Für eine Vertriebsorganisation im Direktvertrieb haben wir die Systeme gebaut, mit denen Termin- und Abschluss-Team täglich arbeiten: einen <strong>KI-Assistenten in den Team-Gruppen</strong>, automatische Tagesberichte, eine Wochenauswertung nach Herkunft der Anfragen und ein passwortgeschütztes Kennzahlen-Cockpit. Dieser Bericht zeigt die Zahl, was gebaut wurde und was die Zahl nicht sagt.</p>
+      <div class="meta"><span class="pill c">Fallbeispiel</span><span class="pill">Bereich: Vertrieb</span><span class="pill">Kunde: anonym</span></div>
+    </div>
+    <div class="stats" data-reveal>
+      <div class="stat"><span class="label">Cash Collect</span><span class="v">0 <small>&rarr;</small> <em>3,4&nbsp;Mio.&nbsp;€</em></span><p>Zahlungseingänge der Vertriebsorganisation laut Projektauswertung, von 0 auf 3,4&nbsp;Mio.&nbsp;€.</p><p class="src"><b>Quelle:</b> {SOURCE_V}</p></div>
+      <div class="stat"><span class="label">Zeitraum</span><span class="v"><em>4&nbsp;Monate</em></span><p>Zeitraum, in dem der Wert von 0 auf 3,4&nbsp;Mio.&nbsp;€ stieg.</p><p class="src"><b>Quelle:</b> {SOURCE_V}</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-a">
+    <div class="sec-head"><p class="label"><b>01</b> Ausgangslage</p><h2 id="h-a">Ein Vertrieb im Aufbau.</h2></div>
+    <div class="ba">
+      <div><h3>Typisch ohne Systeme</h3><ol>
+        <li>Termin- und Abschluss-Team melden ihren Tag als Nachricht in eine Gruppe</li>
+        <li>Die Zahlen stehen verstreut im Chat, niemand sieht die Summe</li>
+        <li>Welcher Kanal Termine bringt, bleibt ein Gefühl</li>
+        <li>Fehlende oder doppelte Meldungen fallen nicht auf</li>
+      </ol></div>
+      <div class="after"><h3>Mit den Systemen von NextCore</h3><ol>
+        <li>Die Tagesmeldungen werden automatisch gelesen und gezählt</li>
+        <li>Abends steht die Kennzahlen-Tabelle in der Gruppe, für heute und die letzten 7 Tage</li>
+        <li>Termine werden nach Herkunft der Anfrage getrennt ausgewertet</li>
+        <li>Das Cockpit zeigt Lücken und doppelte Meldungen offen an</li>
+      </ol></div>
+    </div>
+    <p class="src">„Typisch ohne Systeme“ beschreibt den üblichen Ablauf in jungen Vertriebsteams, nicht einen gemessenen Zustand beim Kunden.</p>
+  </section>
+
+  <section aria-labelledby="h-b">
+    <div class="sec-head"><p class="label"><b>02</b> Was wir gebaut haben</p><h2 id="h-b">Fünf Bausteine, die im Alltag des Teams laufen.</h2>
+      <p class="sub">Ähnliche Bausteine finden Sie im Katalog unter <a class="tlink" href="/katalog/#betrieb">Betrieb</a> und <a class="tlink" href="/katalog/#individual">Individualentwicklung</a>. Namen von Personen, Kunden und Werkzeugen nennen wir nicht.</p></div>
+    <ul class="feat mt">
+      <li><h3>KI-Assistent in den Team-Gruppen</h3><p>Antwortet, wenn ihn jemand im Team anspricht. Er kennt nur das Wissen dieses Projekts, einen eigenen, abgegrenzten Bereich, und schreibt nur in Gruppen, die freigegeben sind.</p></li>
+      <li><h3>Tagesberichte ohne Abtippen</h3><p>Liest die Tagesmeldungen von Termin- und Abschluss-Team: Termine, stattgefunden, nicht erschienen, Abschlüsse, Zahlungen. Abends kommt eine Kennzahlen-Tabelle in die Gruppe.</p></li>
+      <li><h3>Wochenauswertung nach Herkunft</h3><p>Verbindet Buchungskalender und Tagesmeldungen und trennt die Termine nach dem Kanal, über den die Anfrage kam. Handeinträge überschreibt sie nicht, sie füllt nur leere Felder.</p></li>
+      <li><h3>Kennzahlen-Cockpit im Web</h3><p>Passwortgeschützt; jede Organisation sieht nur ihre eigenen Zahlen, gefiltert wird auf dem Server, nicht im Browser. Dazu der Weg eines Interessenten vom ersten Termin bis zum Abschluss.</p></li>
+      <li><h3>Terminlage am Morgen</h3><p>Um 8 Uhr steht in der Gruppe, welche Termine heute im Buchungskalender anstehen.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-d">
+    <div class="sec-head"><p class="label"><b>03</b> Methode und Grenzen</p><h2 id="h-d">Was diese Zahl sagt und was nicht.</h2></div>
+    <div class="prose mt doc">
+      <ul class="dash">
+        <li><strong>Herkunft:</strong> Die Zahl stammt aus der {SOURCE_V}. Das ist unsere eigene Auswertung, nicht extern geprüft.</li>
+        <li><strong>Cash Collect</strong> heißt hier: Zahlungseingänge, wie das Team sie gemeldet hat. Nicht Vertragswert, nicht Gewinn. Ein Abgleich mit Kontoauszügen gehört nicht zur Auswertung.</li>
+        <li><strong>Viele Faktoren:</strong> Angebot, Team, Führung und Reichweite des Kunden haben das Ergebnis getragen. Wir haben die Systeme gebaut, mit denen das Team gearbeitet hat. Welcher Anteil auf die Systeme entfällt, lässt sich nicht trennen. Eine Kontrollgruppe gab es nicht.</li>
+        <li><strong>Datengrundlage der Systeme:</strong> Die Tagesmeldungen sind Angaben des Teams. Wo sie fehlen oder doppelt sind, weist das Cockpit es aus; abgeleitete Werte sind als solche markiert.</li>
+        <li><strong>Ein Projekt, ein Zeitraum:</strong> Die Zahl beschreibt diesen Vertrieb in diesen vier Monaten. Sie lässt sich nicht auf andere Betriebe hochrechnen.</li>
+        <li><strong>Anonym:</strong> Name und Branche des Kunden nennen wir nicht. Wie gerechnet wurde, erklären wir Ihnen im Gespräch.</li>
+      </ul>
+    </div>
+    <div class="warnbox mt" role="note"><span><b>Keine Zusage.</b> Die Zahl beschreibt ein Projekt. Sie ist kein Versprechen für Ihr Ergebnis.</span></div>
+  </section>
+  {endcta('Wo gehen in Ihrem Vertrieb heute Zahlen verloren?', 'Schreiben Sie uns, wie Ihr Team heute meldet und auswertet. Wir sagen Ihnen, welcher Baustein zuerst hilft, oder dass es nicht passt.', thema='Betrieb & Automation')}
+'''
+
 # ───────────────────────── overview ─────────────────────────
 hub = f'''
   <section class="rep-hero" aria-labelledby="h1">
     {{{{CRUMBS}}}}
     <div class="doc">
-      <p class="eyebrow label">Berichte · Acuvend</p>
-      <h1 id="h1">Datenberichte zu <em>Acuvend</em>.</h1>
-      <p class="lede">Acuvend ist unsere Plattform für KI-Lösungen durch visuelle Systeme: Aus Adresse, Plan oder Foto wird ein Bild, das der Kunde versteht. Hier steht, was wir belegen können, wie es wirkt und wohin es passt. Jede Zahl mit Quelle.</p>
+      <p class="eyebrow label">Berichte · NextCore</p>
+      <h1 id="h1">Berichte aus <em>Projekten</em>.</h1>
+      <p class="lede">Wir lösen Aufgaben in Unternehmen mit KI und visuellen Systemen, in jeder Branche. Die Fallberichte zeigen, was das in zwei Projekten bewirkt hat. Sie belegen, sie grenzen nicht ein. Jede Zahl mit Quelle, Methode und Grenzen.</p>
     </div>
-    <div class="rcards c4">
-      <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht</span><b>Solar: Antwortquote von 5 % auf 37 %</b><span class="d">Die Zahlen, der Ablauf, Kampagnendaten mit Quelle, Methode und Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
+  </section>
+  <section aria-labelledby="h-erg">
+    <div class="sec-head"><p class="label"><b>01</b> Ergebnisse aus Projekten</p><h2 id="h-erg">Zwei Fälle, zwei Bereiche.</h2></div>
+    <div class="rcards">
+      <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht · Acuvend · Projekt Solar</span><b>Visuelle Systeme: Antwortquote von 5 % auf 37 %</b><span class="d">Die Zahlen, der Ablauf, Kampagnendaten mit Quelle, Methode und Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
+      <a class="rcard" href="/katalog/berichte/vertrieb/"><span class="label">Fallbericht · Vertriebsorganisation</span><b>Vertriebsaufbau: von 0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect in 4 Monaten</b><span class="d">Die Zahl, die fünf gebauten Bausteine, Methode und Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/vertrieb/</small></a>
+    </div>
+  </section>
+  <section aria-labelledby="h-acu">
+    <div class="sec-head"><p class="label"><b>02</b> Acuvend · visuelle Systeme</p><h2 id="h-acu">Wie Bilder wirken, wohin sie passen, wie es wächst.</h2></div>
+    <div class="rcards c3">
       <a class="rcard" href="/katalog/berichte/wirkung/"><span class="label">Wirkungsbericht</span><b>Warum visuelle Systeme verkaufen</b><span class="d">Wie Kunden reagieren, was öffentliche Forschung sagt, wo Bilder nichts bringen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/wirkung/</small></a>
       <a class="rcard" href="/katalog/berichte/branchen/"><span class="label">Branchen-Übertrag</span><b>Dieselbe Maschine, andere Branche</b><span class="d">Elf Gewerke heute, weitere Branchen als Möglichkeit, mit Daten und Aufwand.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/branchen/</small></a>
       <a class="rcard" href="/katalog/skalierung/"><span class="label">Skalierungspläne</span><b>Pilot, Team, Standorte</b><span class="d">Rollout in Ihrem Betrieb, Szenario-Rechner und unser Plan für Acuvend.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/skalierung/</small></a>
     </div>
   </section>
-  {endcta('Fragen zu einem Bericht?', 'Schreiben Sie uns. Wir zeigen Ihnen im Gespräch, wie gerechnet wurde.')}
+  {endcta('Fragen zu einem Bericht?', 'Schreiben Sie uns. Wir zeigen Ihnen im Gespräch, wie gerechnet wurde.', thema='')}
 '''
 
 C0 = ('/katalog/', 'Katalog')
 C1 = ('/katalog/berichte/', 'Berichte')
-write('/katalog/berichte/', page('/katalog/berichte/', 'Datenberichte zu Acuvend',
-      'Fallbericht Solar, Wirkungsbericht, Branchen-Übertrag und Skalierungspläne zu Acuvend, der Plattform für visuelle Systeme von NextCore.',
+write('/katalog/berichte/', page('/katalog/berichte/', 'Berichte aus Projekten',
+      'Fallberichte von NextCore (visuelle Systeme: Antwortquote 5 % auf 37 %; Vertriebsaufbau: 0 auf 3,4 Mio. € Cash Collect in 4 Monaten) sowie Wirkungsbericht, Branchen-Übertrag und Skalierungspläne zu Acuvend.',
       'berichte', hub, crumbs=(C0, (None, 'Berichte'))))
 write('/katalog/berichte/solar/', page('/katalog/berichte/solar/', 'Fallbericht Solar: Antwortquote von 5 % auf 37 %',
       'Fallbericht Acuvend im Solarprojekt: Antwortquote 5 % auf 37 %, Umsatz +180 % (Projektauswertung NextCore), Kampagnendaten mit Quelle, Methode und Grenzen.',
       'berichte', solar, pdf='/katalog/berichte/nextcore-fallbericht-solar.pdf', crumbs=(C0, C1, (None, 'Fallbericht Solar'))))
+write('/katalog/berichte/vertrieb/', page('/katalog/berichte/vertrieb/', 'Fallbericht Vertriebsaufbau: von 0 auf 3,4 Mio. € Cash Collect in 4 Monaten',
+      'Fallbericht NextCore: Vertriebsorganisation im Direktvertrieb, von 0 auf 3,4 Mio. € Cash Collect in 4 Monaten (Projektauswertung NextCore). Was gebaut wurde, Methode und Grenzen.',
+      'berichte', vertrieb, pdf='/katalog/berichte/nextcore-fallbericht-vertrieb.pdf', crumbs=(C0, C1, (None, 'Fallbericht Vertriebsaufbau'))))
 write('/katalog/berichte/wirkung/', page('/katalog/berichte/wirkung/', 'Wirkungsbericht: Warum visuelle Systeme verkaufen',
       'Wie Kunden auf ein Bild ihres eigenen Projekts reagieren, was öffentliche Forschung dazu sagt und wo Bilder nichts bringen.',
       'berichte', wirkung, pdf='/katalog/berichte/nextcore-wirkungsbericht.pdf', crumbs=(C0, C1, (None, 'Wirkungsbericht'))))
