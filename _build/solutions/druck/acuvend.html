@@ -1,0 +1,178 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Acuvend · Visuelle KI-Systeme</title>
+<style>@page{size:A4}
+@font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;src:url(../../../fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;src:url(../../../fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+:root{--paper:#fff;--paper-2:#F6F3EE;--ink:#1D1A17;--ink-2:#3F3934;--ink-3:#5E574F;--line:#DDD5CA;--line-2:#C9BFB2;--clay:#D97757;--clay-ink:#A44A2B;--clay-tint:#F7E9E1;--warn-bg:#FBF1DC;--warn-ink:#6E4B12;--font:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;--head:var(--font)}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:400 9.6pt/1.45 var(--font);color:var(--ink);background:#fff;font-kerning:normal;hyphens:auto}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{hyphens:none;-webkit-hyphens:none;overflow-wrap:anywhere;color:var(--clay-ink);text-decoration:none;border-bottom:.6pt solid color-mix(in srgb,var(--clay-ink) 45%,transparent)}
+img{display:block;max-width:100%}
+.page{break-after:page;position:relative;min-height:0}
+.page:last-child{break-after:auto}
+.label{font-size:7.5pt;font-weight:680;font-stretch:80%;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.label b{color:var(--clay-ink);font-weight:750;margin-right:6pt}
+h1{font-family:var(--head);font-size:34pt;font-weight:660;font-stretch:110%;line-height:1.02;letter-spacing:-.03em;hyphens:manual}
+h1 em,h2 em{font-style:normal;color:var(--clay-ink)}
+h2{font-family:var(--head);font-size:21pt;font-weight:650;font-stretch:108%;line-height:1.08;letter-spacing:-.025em;margin-top:6pt;hyphens:manual}
+h3{font-family:var(--head);font-size:12pt;font-weight:640;font-stretch:104%;line-height:1.25;letter-spacing:-.01em}
+.lede{font-size:10.6pt;line-height:1.45;color:var(--ink-2);margin-top:7pt;max-width:160mm}
+.lede strong{color:var(--ink);font-weight:620}
+.mt{margin-top:10pt}.mt2{margin-top:15pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14pt}
+.cols.c73{grid-template-columns:7fr 5fr}
+.does li{position:relative;padding:3.5pt 0 3.5pt 13pt;border-bottom:.6pt solid var(--line);color:var(--ink-2)}
+.does li:first-child{border-top:.8pt solid var(--ink)}
+.does li::before{content:"";position:absolute;left:0;top:8pt;width:6pt;height:6pt;border-radius:1.5pt;background:var(--clay)}
+.box{border:.8pt solid var(--line-2);border-radius:8pt;padding:10pt 12pt;background:var(--paper-2)}
+.box .label{margin-bottom:4pt}
+.box.acc{background:var(--clay-tint);border-color:var(--clay)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:3.5pt 8pt 3.5pt 0;border-bottom:.6pt solid var(--line)}
+.tbl thead th{font-size:7.5pt;font-weight:680;font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border-bottom:.8pt solid var(--ink)}
+.tbl tbody th{font-weight:620;color:var(--ink);width:34%}
+.tbl td{color:var(--ink-2)}
+.dia{border:.6pt solid var(--line);border-radius:8pt;padding:6pt 10pt 4pt}
+.dia svg{display:block;width:100%;height:auto}
+.dia .d-m{display:none}
+.dia figcaption{font-size:8pt;color:var(--ink-3);margin-top:4pt}
+.dia text{font-family:var(--font)}
+.dn{fill:#fff;stroke:var(--ink);stroke-width:1}
+.dn-f{fill:var(--clay-tint);stroke:var(--clay);stroke-width:1.2}
+.dmask{fill:#fff}
+.dt{fill:var(--ink);font-size:15px;font-weight:620;font-stretch:100%}
+.ds{fill:var(--ink-3);font-size:13px}
+.dk{fill:var(--clay-ink);font-size:12px;font-weight:700;letter-spacing:.08em}
+.dl{stroke:var(--ink-3);stroke-width:1.2;fill:none}
+.dl-a{stroke:var(--clay);stroke-width:1.6;fill:none}
+.ah{fill:var(--ink-3)}.ah-a{fill:var(--clay)}
+.dleg{stroke:var(--line);stroke-width:.8}
+.shot{border:.6pt solid var(--line-2);border-radius:6pt;overflow:hidden;background:#fff}
+.cap{font-size:7.8pt;color:var(--ink-3);margin-top:4pt;line-height:1.4}
+.ex{display:inline-block;background:var(--warn-bg);color:var(--warn-ink);border-radius:3pt;padding:0 4pt;font-weight:650;font-size:7.5pt;margin-right:4pt}
+.honest{border-left:2.4pt solid var(--clay);background:var(--paper-2);border-radius:0 6pt 6pt 0;padding:8pt 12pt}
+.honest .label{margin-bottom:3pt}
+.honest li{position:relative;padding:2pt 0 2pt 10pt;color:var(--ink-2);font-size:9pt}
+.honest li::before{content:"";position:absolute;left:0;top:8.5pt;width:5pt;height:.9pt;background:var(--ink-3)}
+.honest p{color:var(--ink-2);font-size:9pt}
+.deliv{border-top:.8pt solid var(--ink)}
+.deliv li{display:grid;grid-template-columns:38mm 1fr;gap:8pt;padding:3pt 0;border-bottom:.6pt solid var(--line)}
+.deliv b{font-weight:620}
+.deliv span{color:var(--ink-2);font-size:9.2pt}
+.more{font-size:8.5pt;color:var(--ink-3);margin-top:10pt}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+.stat{background:#fff;border:.8pt solid var(--line-2);border-radius:6pt;padding:9pt 11pt}
+.stat .v{display:block;font-family:var(--head);font-size:26pt;font-weight:680;font-stretch:108%;letter-spacing:-.03em;line-height:1.05;margin-top:3pt}
+.stat .v em{font-style:normal;color:var(--clay-ink)}
+.stat .v small{font-size:.5em;color:var(--ink-3)}
+.stat p{font-size:8.6pt;color:var(--ink-2);margin-top:4pt}
+.src{font-size:8.5pt;color:var(--ink-2);margin-top:8pt}
+.brand{display:flex;align-items:center;gap:7pt;font-weight:720;font-stretch:112%;font-size:13pt;letter-spacing:-.02em}
+.brand .mark{width:18pt;height:18pt}
+.brand span{color:var(--clay-ink)}
+.brand small{font-size:9pt;font-weight:500;color:var(--ink-3);font-stretch:100%;letter-spacing:0;margin-left:3pt}
+.cover{display:flex;flex-direction:column;height:258mm;overflow:hidden}
+.cover .grow{flex:1}
+.kf{display:grid;grid-template-columns:repeat(4,1fr);border-top:.8pt solid var(--ink);margin-top:16pt}
+.kf div{padding:8pt 8pt 0 0}
+.kf div+div{padding-left:8pt;border-left:.6pt solid var(--line)}
+.kf dd{margin:4pt 0 0;font-weight:600;font-size:10pt}
+.kf dt{margin:0}
+.mos{display:grid;grid-template-columns:1fr 1fr;gap:6pt}
+.mos div{position:relative;border-radius:6pt;overflow:hidden;border:.6pt solid var(--line-2);aspect-ratio:16/9;background:#111}
+.mos img{width:100%;height:100%;object-fit:cover}
+.mos span{position:absolute;left:6pt;bottom:6pt;background:rgba(255,255,255,.92);border-radius:99pt;padding:2pt 7pt;font-size:7.5pt;font-weight:650;color:var(--ink)}
+.foot-c{display:flex;justify-content:space-between;align-items:flex-end;border-top:.6pt solid var(--line);padding-top:8pt;font-size:8.5pt;color:var(--ink-3)}
+.track{display:grid;grid-template-columns:repeat(4,1fr);border:.8pt solid var(--line-2);border-radius:8pt;overflow:hidden}
+.track li{padding:9pt 10pt;border-right:.6pt solid var(--line);counter-increment:t}
+.track li:last-child{border-right:0}
+.track{counter-reset:t}
+.track li::before{content:counter(t);display:grid;place-items:center;width:15pt;height:15pt;border-radius:50%;border:.8pt solid var(--ink);font-size:7.5pt;font-weight:700;margin-bottom:5pt}
+.track li.you{background:var(--clay-tint)}
+.track li.you::before{background:var(--clay);border-color:var(--clay);color:#1D1A17}
+.track b{display:block;font-weight:630}
+.track small{display:block;color:var(--ink-2);font-size:8.6pt;margin-top:3pt;line-height:1.4}
+.faq dt{font-weight:630;padding-top:7pt;border-top:.6pt solid var(--line);margin-top:7pt}
+.faq dd{margin:3pt 0 0;color:var(--ink-2);font-size:9.3pt}
+.cta{background:#1B1815;color:#F3EEE8;border-radius:10pt;padding:16pt 18pt}
+.cta .label{color:#B9AFA4}
+.cta h2{color:#F3EEE8;margin-top:4pt}
+.cta p{color:#D9D0C6;margin-top:6pt}
+.cta a{color:#F3EEE8;border-bottom-color:var(--clay)}
+.cta ol{margin-top:10pt;counter-reset:n}
+.cta ol li{counter-increment:n;display:grid;grid-template-columns:18pt 1fr;gap:6pt;padding:4pt 0;border-top:.6pt solid #3A342E;color:#F3EEE8}
+.cta ol li::before{content:counter(n);display:grid;place-items:center;width:14pt;height:14pt;border-radius:50%;border:.8pt solid var(--clay);color:var(--clay);font-size:7.5pt;font-weight:700}
+.biglink{font-size:13pt;font-weight:620}
+.toc li{display:grid;grid-template-columns:16pt 1fr auto;gap:6pt;padding:4pt 0;border-bottom:.6pt solid var(--line)}
+.toc li .n{color:var(--clay-ink);font-weight:700;font-size:8.5pt;padding-top:1pt}
+.toc li .p{color:var(--ink-3);font-size:9pt}
+.erg2{border:.6pt solid var(--line-2);border-radius:8pt;padding:8pt 10pt;break-inside:avoid}
+.erg2 .g{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin-top:5pt}
+.erg2 .g>div{border-top:.6pt solid var(--line);padding-top:5pt}
+.erg2 .k{font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.erg2 .v{font-size:12.5pt;font-weight:680;letter-spacing:-.01em;line-height:1.2;margin-top:2pt}
+.erg2 .v em{font-style:normal;color:var(--clay-ink)}
+.erg2 .s{font-size:7.8pt;color:var(--ink-3);margin-top:2pt;line-height:1.35}
+
+@font-face{font-family:'Space Grotesk';font-weight:300 700;src:url(../assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Geist';font-weight:100 900;src:url(../assets/fonts/geist-latin-wght-normal.woff2) format('woff2')}
+:root{--clay:#2f6bff;--clay-ink:#1f4fd1;--clay-tint:#EAF0FF;--ink:#16233a;--ink-2:#3A4760;--ink-3:#5C6880;--line:#DCE2EE;--line-2:#C3CCDD;--paper-2:#F4F7FC;--font:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;--head:"Space Grotesk","Geist",Helvetica,Arial,sans-serif}
+h1,h2{letter-spacing:-.02em;font-stretch:100%}
+.acu-logo{height:22pt;width:auto;align-self:flex-start}
+.acu-cover h1{font-size:34pt}
+.hero-img{border-radius:8pt;overflow:hidden;border:.6pt solid var(--line-2)}
+.hero-img img{width:100%;aspect-ratio:16/8.4;object-fit:cover}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+.blocks li{border:.8pt solid var(--line-2);border-radius:8pt;padding:10pt 12pt}
+.blocks b{display:block;font-family:var(--head);font-size:11.5pt;font-weight:620}
+.blocks span{display:block;color:var(--ink-2);font-size:9.2pt;margin-top:3pt}
+.steps li{display:grid;grid-template-columns:62mm 1fr;gap:12pt;padding:9pt 0;border-bottom:.6pt solid var(--line);align-items:center}
+.steps li:first-child{border-top:.8pt solid var(--ink)}
+.steps .sn{font-size:7.5pt;font-weight:700;letter-spacing:.08em;color:var(--clay-ink)}
+.steps h3{margin-top:2pt}
+.steps p{color:var(--ink-2);font-size:9.2pt;margin-top:3pt}
+.steps img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:6pt}
+.g4 img{width:100%;aspect-ratio:952/531;object-fit:cover;border-radius:5pt;border:.6pt solid var(--line)}
+.pill{display:inline-block;border:.8pt solid var(--line-2);border-radius:99pt;padding:1pt 7pt;font-size:7.5pt;font-weight:650;color:var(--ink-2)}
+.pill.ok{border-color:var(--clay);color:var(--clay-ink)}
+.cta{background:#16233a}.cta ol li::before{border-color:#6f97ff;color:#9fb9ff}.cta a{border-bottom-color:#6f97ff}</style></head><body><section class="page cover acu-cover"><svg class="acu-logo" role="img" aria-label="Acuvend" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 426.9 102" width="426.9" height="102"><path d="M50 10 L94 52 L74 52 L50 30 L26 52 L6 52 Z" fill="#2f6bff"/><path d="M50 50 L94 92 L74 92 L50 70 L26 92 L6 92 Z" fill="#16233a"/><g transform="translate(118.0,74.0)"><path d="M494 142H203L153 0H34L283 696H415L664 0H544ZM462 235 349 558 235 235Z" transform="translate(0.00,0.00) scale(0.05800,-0.05800)" fill="#16233a"/><path d="M392 704Q503 704 589.5 649.5Q676 595 715 495H578Q551 550 503.0 577.0Q455 604 392 604Q323 604 269.0 573.0Q215 542 184.5 484.0Q154 426 154 349Q154 272 184.5 214.0Q215 156 269.0 124.5Q323 93 392 93Q455 93 503.0 120.0Q551 147 578 202H715Q676 102 589.5 48.0Q503 -6 392 -6Q294 -6 213.0 39.5Q132 85 84.5 166.0Q37 247 37 349Q37 451 84.5 532.0Q132 613 213.5 658.5Q295 704 392 704Z" transform="translate(43.43,0.00) scale(0.05800,-0.05800)" fill="#16233a"/><path d="M188 695V252Q188 173 229.5 133.0Q271 93 345 93Q420 93 461.5 133.0Q503 173 503 252V695H617V254Q617 169 580.0 110.0Q543 51 481.0 22.0Q419 -7 344 -7Q269 -7 207.5 22.0Q146 51 110.0 110.0Q74 169 74 254V695Z" transform="translate(91.26,0.00) scale(0.05800,-0.05800)" fill="#16233a"/><path d="M674 695 413 0H281L19 695H141L347 117L554 695Z" transform="translate(134.28,0.00) scale(0.05800,-0.05800)" fill="#2f6bff"/><path d="M189 603V399H429V306H189V93H459V0H75V696H459V603Z" transform="translate(177.53,0.00) scale(0.05800,-0.05800)" fill="#2f6bff"/><path d="M646 0H532L189 519V0H75V696H189L532 178V696H646Z" transform="translate(210.92,0.00) scale(0.05800,-0.05800)" fill="#2f6bff"/><path d="M671 345Q671 239 625.5 161.0Q580 83 496.5 41.5Q413 0 302 0H75V695H302Q413 695 496.5 652.5Q580 610 625.5 530.5Q671 451 671 345ZM554 345Q554 466 489.0 534.0Q424 602 302 602H189V93H302Q424 93 489.0 159.0Q554 225 554 345Z" transform="translate(255.74,0.00) scale(0.05800,-0.05800)" fill="#2f6bff"/></g></svg>
+  <div style="margin-top:24mm"><p class="label">Acuvend · Visuelle KI-Systeme</p>
+  <h1 style="margin-top:8pt;max-width:160mm">Ihr Kunde sieht sein Projekt, <em>bevor er entscheidet</em>.</h1>
+  <p class="lede">KI-Lösungen durch visuelle Systeme, für jede Branche. Aus Adresse, Plan oder Foto entsteht ein Bild, das der Kunde versteht: Gebäude in 3D, Kamerafahrt, Erklärseite, Angebot als PDF und ein Kunden-Link, der nur zeigt, was Sie freigeben.</p></div>
+  <div class="hero-img mt2"><img src="../../../solutions/img/kino-efh-strasse-960.webp" alt=""></div>
+  <p class="cap">Standbild aus einer Kamerafahrt. Fiktive Beispielfirma „Musterbau“, Gebäude und Umgebung als Darstellung, nicht vermessen.</p>
+  <div class="grow"></div>
+  <div class="foot-c"><span>Ein System von NextCore von M. De Luca · <a href="https://nextcore-technologies.com/solutions/#visuell">nextcore-technologies.com/solutions</a></span><span>Stand: Dezember 2026</span></div></section><section class="page "><p class="label"><b>01</b>Warum visuell</p><h2>Kunden kaufen, was sie sich vorstellen können.</h2>
+  <p class="lede">Ein Angebot aus Text und Tabellen verlangt vom Kunden, sich das Ergebnis selbst vorzustellen. Acuvend nimmt ihm diese Arbeit ab: Er sieht sein Gebäude, seine Fläche, seine Variante, mit den Zahlen aus Ihrem Katalog.</p>
+  <div class="cols mt"><div><p class="label" style="margin-bottom:4pt">Was es löst</p><ul class="does"><li>Kunden können sich das Ergebnis nicht vorstellen und schieben die Entscheidung auf.</li><li>Angebote entstehen von Hand aus Aufmaß, Mengen und Tabellen.</li><li>Anschreiben über das Produkt werden überlesen.</li></ul></div>
+  <div class="box"><p class="label">Ehrlich gesagt</p><p>Gebäude und Umgebung sind eine Darstellung, nicht vermessen. Aus der Adresse kommen Grundfläche und Dachflächen, der Rest ist illustrativ. Ohne Kartenschlüssel arbeitet die Plattform mit freien Quellen; Werte sind dann als Schätzung markiert.</p></div></div>
+  <div class="mt2"><figure class="dia"><svg class="d-d" viewBox="0 0 984 180" role="img" aria-labelledby="acu-fl-title acu-fl-desc"><title id="acu-fl-title">Vom Gebäude zum Angebot, das der Kunde versteht</title><desc id="acu-fl-desc">Aus Adresse oder Plan entstehen Gebäude und Mengen, die Planung rechnet mit Ihrem Katalog, am Ende stehen Angebot, 3D-Ansicht und Kunden-Link.</desc><defs><marker id="acu-fl-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="ah"/></marker><marker id="acu-fl-c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="ah-a"/></marker></defs><line x1="220" y1="70" x2="264" y2="70" class="dl-a" marker-end="url(#acu-fl-c)"/><line x1="468" y1="70" x2="512" y2="70" class="dl" marker-end="url(#acu-fl-a)"/><line x1="716" y1="70" x2="760" y2="70" class="dl" marker-end="url(#acu-fl-a)"/><rect x="20" y="20" width="200" height="100" rx="8" class="dmask"/><rect x="20" y="20" width="200" height="100" rx="8" class="dn"/><text x="120" y="44" text-anchor="middle" class="dk">SCHRITT 1</text><text x="120" y="76" text-anchor="middle" class="dt">Adresse oder Plan</text><text x="120" y="108" text-anchor="middle" class="ds">Luftbild, IFC, DXF, Foto</text><rect x="268" y="20" width="200" height="100" rx="8" class="dmask"/><rect x="268" y="20" width="200" height="100" rx="8" class="dn-f"/><text x="368" y="44" text-anchor="middle" class="dk">SCHRITT 2</text><text x="368" y="76" text-anchor="middle" class="dt">Gebäude und Mengen</text><text x="368" y="108" text-anchor="middle" class="ds">erkannt aus Bild und Plan</text><rect x="516" y="20" width="200" height="100" rx="8" class="dmask"/><rect x="516" y="20" width="200" height="100" rx="8" class="dn"/><text x="616" y="44" text-anchor="middle" class="dk">SCHRITT 3</text><text x="616" y="68" text-anchor="middle" class="dt">Planung mit</text><text x="616" y="86" text-anchor="middle" class="dt">Ihrem Katalog</text><text x="616" y="108" text-anchor="middle" class="ds">Ihre Preise, Ihre Regeln</text><rect x="764" y="20" width="200" height="100" rx="8" class="dmask"/><rect x="764" y="20" width="200" height="100" rx="8" class="dn"/><text x="864" y="44" text-anchor="middle" class="dk">SCHRITT 4</text><text x="864" y="68" text-anchor="middle" class="dt">Angebot, 3D,</text><text x="864" y="86" text-anchor="middle" class="dt">Kunden-Link</text><text x="864" y="108" text-anchor="middle" class="ds">als PDF und Film</text><line x1="20" y1="140" x2="964" y2="140" class="dleg"/><text x="20" y="164" class="dk">LEGENDE</text><rect x="108" y="152" width="16" height="16" rx="4" class="dn-f"/><text x="132" y="164" class="ds">Kern-Schritt</text><rect x="244" y="152" width="16" height="16" rx="4" class="dn"/><text x="268" y="164" class="ds">Weitere Schritte</text></svg><figcaption>Blau: der Schritt, den die KI übernimmt. Gerechnet wird nur mit Ihren Katalogwerten.</figcaption></figure></div>
+  <p class="label mt2" style="margin-bottom:6pt">Die vier Bausteine</p>
+  <ul class="blocks"><li><b>Projekt aus Adresse oder Plan</b><span>Luftbild, Dachflächen und Ausrichtung aus der Adresse. IFC und DXF direkt, Foto oder PDF als Entwurf.</span></li><li><b>Ihr Katalog, Ihre Preise</b><span>Jedes Gewerk hat einen eigenen Katalog mit Ihren Modulen, Preisen und Annahmen.</span></li><li><b>Kamerafahrten</b><span>Anflug, Rundflug, Dach und Straße als Bild und kurzes Video mit Ihrem Logo.</span></li><li><b>Erklärseiten und Kunden-Link</b><span>Wie ein Wert zustande kommt, mit Quellen. Der Link zeigt nur Freigegebenes, befristet und widerrufbar.</span></li></ul></section><section class="page "><p class="label"><b>02</b>Ergebnis aus einem Projekt · Solar-Kampagne</p><h2>Antwortquote von 5 % auf <em>37 %</em>.</h2>
+  <p class="lede">Im Solarprojekt hat sich das Anschreiben verändert: Statt eines Textes über Photovoltaik sah jeder angesprochene Betrieb sein eigenes Gebäude, mit Dachfläche, Belegung in 3D, Rechnung und Präsentation.</p>
+  <div class="stats mt2"><div class="stat"><span class="label">Antwortquote</span><span class="v">5 % <small>→</small> <em>37 %</em></span><p>Anteil der angesprochenen Betriebe, die geantwortet haben, vor und nach dem Einsatz des visuellen Systems.</p></div><div class="stat"><span class="label">Umsatz im Projekt</span><span class="v"><em>+180 %</em></span><p>Veränderung des Umsatzes im Solarprojekt, vor und nach dem Einsatz des visuellen Systems.</p></div></div>
+  <p class="src"><b>Quelle:</b> Projektauswertung NextCore, Solar-Kampagne.</p>
+  <div class="cols mt2"><figure><div class="shot"><img src="../../../solutions/img/kino-dach-1200.webp" alt=""></div><p class="cap">Dach-Nahaufnahme aus einer Kamerafahrt. Fiktive Testfirma.</p></figure>
+  <div><p class="label" style="margin-bottom:4pt">Was sich geändert hat</p><ul class="does"><li>Vorher: ein Anschreiben, das Photovoltaik allgemein erklärt.</li><li>Nachher: das eigene Gebäude des Betriebs, mit Dachfläche und Belegung in 3D.</li><li>Dazu Rechnung und Präsentation, mit den Werten aus dem Katalog.</li></ul></div></div>
+  <div class="honest mt2"><p class="label">Wie diese Zahlen zu lesen sind</p><ul><li>Antwortquote: Antworten geteilt durch angesprochene Betriebe, je Zeitraum.</li><li>Umsatz +180 % beschreibt die Veränderung im Solarprojekt selbst, nicht eine Prognose für andere Betriebe.</li><li>Die Zahlen beschreiben dieses eine Projekt. Sie sind keine Zusage für andere Betriebe.</li></ul></div>
+  <div class="mt2"><div class="erg2"><p class="label">Ergebnisse aus Projekten</p><div class="g"><div><p class="k">Visuelle Systeme · Acuvend</p><p class="v">Antwortquote 5 % → <em>37 %</em> · Umsatz im Projekt <em>+180 %</em></p><p class="s">Quelle: Projektauswertung NextCore, Solar-Kampagne. Keine Zusage. <a href="https://nextcore-technologies.com/katalog/berichte/solar/">Fallbericht ansehen</a></p></div><div><p class="k">Vertriebsorganisation · Direktvertrieb</p><p class="v">Cash Collect 0 € → <em>3,4 Mio. €</em> · Zeitraum <em>4 Monate</em></p><p class="s">Quelle: Projektauswertung NextCore, Vertriebsaufbau. Keine Zusage. <a href="https://nextcore-technologies.com/katalog/berichte/vertrieb/">Bericht ansehen</a></p></div></div><p class="s" style="margin-top:5pt">Solar ist einer von vielen Anwendungsfällen für visuelle Systeme. Jede Zahl beschreibt ein einzelnes Projekt und ist keine Zusage für andere Betriebe.</p></div></div></section><section class="page "><p class="label"><b>03</b>Ablauf</p><h2>In fünf Schritten zum Angebot, das der Kunde versteht.</h2>
+  <ol class="steps mt"><li><div class="shot"><img src="../../../solutions/img/acuvend-scan-1200.webp" alt=""></div><div><p class="sn">SCHRITT 1 VON 5</p><h3>Adresse eingeben, Gebäude antippen</h3><p>Die Suche findet Adresse oder Firma, das Luftbild zeigt das Grundstück. Sie tippen die Gebäude an, die ins Angebot sollen.</p><p class="cap">Luftbild © Esri, Maxar, Earthstar Geographics; Gebäude © OpenStreetMap-Mitwirkende.</p></div></li><li><div class="shot"><img src="../../../solutions/img/acuvend-katalog-1200.webp" alt=""></div><div><p class="sn">SCHRITT 2 VON 5</p><h3>Einmal Ihren Katalog hinterlegen</h3><p>Module, Preise, Annahmen, Logo und Farbe. Die Plattform rechnet nur mit diesen Werten und zeigt, ob ein Katalog vollständig ist.</p><p class="cap">Beispieldaten: Vorschau-Firma mit erfundenen Werten.</p></div></li><li><div class="shot"><img src="../../../solutions/img/acuvend-treppe-1200.webp" alt=""></div><div><p class="sn">SCHRITT 3 VON 5</p><h3>Gewerk planen und prüfen lassen</h3><p>Beispiel Innenausbau: Treppe, Galerie und Einbauschrank in den Grundriss setzen. Die Treppe wird gegen DIN 18065 geprüft, Zusammenstöße werden gemeldet.</p><p class="cap">Beispieldaten.</p></div></li><li><div class="shot"><img src="../../../solutions/img/acuvend-angebot-1200.webp" alt=""></div><div><p class="sn">SCHRITT 4 VON 5</p><h3>Angebot und Planliste als PDF</h3><p>Positionen mit Mengen aus dem Plan, Planblätter im Maßstab, Ihr Logo. Für Vorschau-Firmen steht auf jedem Angebot, dass es Beispielwerte sind.</p><p class="cap">Beispieldaten: Preise erfunden.</p></div></li><li><div class="shot"><img src="../../../solutions/img/acuvend-kunde-960.webp" alt=""></div><div><p class="sn">SCHRITT 5 VON 5</p><h3>Zeigen statt erklären</h3><p>Kamerafahrt, eine Erklärseite pro Gewerk und ein Kunden-Link, der nur Freigegebenes zeigt: 7, 14, 30 oder 90 Tage gültig, jederzeit widerrufbar.</p><p class="cap">Beispieldaten: fiktive „Muster Fliesen GmbH“.</p></div></li></ol></section><section class="page "><p class="label"><b>04</b>Fallgruppe Handwerk und Bau</p><h2>11 Gewerke, ein Aufbau.</h2>
+  <p class="lede">Jedes Gewerk ist ein eigenes Modul mit eigenem Katalog, eigener Mengenlogik und eigener Erklärseite. Ein Projekt kann mehrere Gewerke tragen. Zusammen bilden sie eine Fallgruppe: dieselbe Plattform, angepasst an die Regeln des Gewerks.</p>
+  <table class="tbl mt"><thead><tr><th>Gewerk</th><th>Was das System macht</th><th>Was Sie liefern</th></tr></thead><tbody><tr><th style="width:26%">Solar</th><td>Dach aus der Adresse, Modulbelegung in 3D, Kamerafahrt</td><td style="width:30%">Adresse, Ihr Modulkatalog und Preise</td></tr><tr><th style="width:26%">Wohnbau</th><td>Vom Grundriss ins Exposé, Gebäude als Modell, Kamerafahrt</td><td style="width:30%">Grundriss (IFC, DXF oder Foto), Ausstattungsliste</td></tr><tr><th style="width:26%">Tiny Houses</th><td>Haustyp, Anzahl und Abstände auf dem Grundstück</td><td style="width:30%">Haustypen, Preise, Grundstück</td></tr><tr><th style="width:26%">Fliesen</th><td>Flächen je Raum, Mengen, Kundenansicht</td><td style="width:30%">Grundriss, Fliesenkatalog</td></tr><tr><th style="width:26%">Innenausbau</th><td>Treppe, Galerie, Einbauten im Grundriss, Prüfung nach DIN 18065</td><td style="width:30%">Grundriss, Ihr Katalog</td></tr><tr><th style="width:26%">Garten- und Landschaftsbau</th><td>Flächen, Unterbau und Ausstattung mit Mengen aus dem Lageplan</td><td style="width:30%">Lageplan, Ihr Katalog</td></tr><tr><th style="width:26%">Pool</th><td>Umriss, Tiefenprofil, Wasserinhalt mit Erklärseite</td><td style="width:30%">Maße oder Skizze, Katalog</td></tr><tr><th style="width:26%">Architektur</th><td>Flächen nach DIN 277 und WoFlV, Planliste, Angebot</td><td style="width:30%">Pläne (IFC, DXF, PDF)</td></tr><tr><th style="width:26%">Dach</th><td>Dachflächen und Längen aus dem Gebäude-Scan</td><td style="width:30%">Gebäude-Scan, Ihr Katalog</td></tr><tr><th style="width:26%">Fenster</th><td>Fensterliste aus dem Grundriss</td><td style="width:30%">Grundriss, Ihr Katalog</td></tr><tr><th style="width:26%">Elektro</th><td>Elektro-Punkte je Raum nach Ihren Regeln</td><td style="width:30%">Grundriss, Ihre Regeln und Ihr Katalog</td></tr></tbody></table>
+  <div class="box mt"><p class="label">Ihr Gewerk fehlt?</p><p>Ein neues Modul folgt demselben Aufbau: Katalog, Mengen, Prüfregeln, Erklärseite. Zwölf Erklärseiten gibt es heute: elf zu den Gewerken und eine für Penthouse-Aufbauten, jeweils mit „Quellen und Belege“.</p></div></section><section class="page "><p class="label"><b>05</b>Was Ihr Kunde sieht</p><h2>Kamerafahrten, Erklärseiten, Kunden-Link.</h2>
+  <p class="lede">Vier Einstellungen pro Projekt: Anflug, Rundflug, Dach und Straße. Als Bild im Quer- und Hochformat und als kurzes Video mit Ihrem Logo. Gerendert wird auf eigener Hardware; das Video schalten wir pro Kunde frei.</p>
+  <div class="g4 mt"><img src="../../../solutions/img/kino-efh-anflug-960.webp" alt=""><img src="../../../solutions/img/kino-wohnbau-anflug-960.webp" alt=""><img src="../../../solutions/img/kino-tiny-strasse-960.webp" alt=""><img src="../../../solutions/img/kino-halle-anflug-960.webp" alt=""></div>
+  <p class="cap">Standbilder aus Kamerafahrten: Einfamilienhaus, Wohnbau, Tiny Houses, Halle. Fiktive Beispielfirma „Musterbau“.</p>
+  <div class="cols mt2"><figure><div class="shot"><img src="../../../solutions/img/acuvend-erklaer-1200.webp" alt=""></div><p class="cap"><span class="ex">Beispieldaten</span>Erklärseite Pool: woher der Wasserinhalt im Angebot kommt.</p></figure>
+  <div><p class="label" style="margin-bottom:4pt">Kunden-Link</p><ul class="does"><li>Nur lesen: Firmenname, Projektname und freigegebene PDFs.</li><li>Keine Notizen, keine Kontaktdaten, keine Adresse, kein Luftbild.</li><li>Befristet auf 7, 14, 30 oder 90 Tage, jederzeit widerrufbar.</li><li>Mit Zähler, wie oft er geöffnet wurde.</li></ul></div></div></section><section class="page "><p class="label"><b>06</b>Für jede Branche</p><h2>Dieselbe Maschine, <em>andere Branche</em>.</h2>
+  <p class="lede">Überall, wo Kunden sich etwas schwer vorstellen können, hilft ein Bild. Der Aufbau bleibt gleich: Daten rein, Ihr Katalog, Prüfregeln, Bild und Angebot raus. Außerhalb von Handwerk und Bau gibt es noch kein fertiges Modul; wir bauen es im Projekt und sagen Ihnen vorher, wie groß der Schritt ist.</p>
+  <table class="tbl mt"><thead><tr><th>Branche</th><th>Was der Kunde sehen würde</th><th>Aufwand bis zum Modul</th></tr></thead><tbody><tr><th style="width:28%">Immobilienvermarktung</th><td>Objekt als Kamerafahrt, Grundriss, Exposé je Einheit, Kunden-Link</td><td style="width:32%">Klein: Wohnbau-Modul und Exposé gibt es</td></tr><tr><th style="width:28%">Möbel und Interior</th><td>Raum mit Ihren Möbeln, Varianten, Stückliste mit Preisen</td><td style="width:32%">Mittel: Ihre Produktmodelle einbinden</td></tr><tr><th style="width:28%">Messebau</th><td>Stand im Hallenplan, Kamerafahrt, Mengen und Angebot</td><td style="width:32%">Mittel: neuer Katalog, Mengenlogik</td></tr><tr><th style="width:28%">Event und Veranstaltungsflächen</th><td>Bestuhlung, Bühne, Wege im Lageplan, Varianten</td><td style="width:32%">Mittel: Anordnungsregeln, Flächenprüfung</td></tr><tr><th style="width:28%">Industrieanlagen und Hallen</th><td>Halle mit Anlagen, Wege, Ausbaustufen als Film</td><td style="width:32%">Groß: neue Geometrie und Prüfregeln</td></tr><tr><th style="width:28%">Produkte mit Logo</th><td>Fotorealistische Produktbilder aus dem Logo</td><td style="width:32%">Klein: Merch-Renderings gibt es</td></tr></tbody></table>
+  <p class="cap">Aufwand ist eine erste Einschätzung, keine Zusage. Den genauen Umfang legen wir nach dem Problem-Check schriftlich fest.</p>
+  <div class="mt2"><div class="cta"><p class="label">Problem-Check</p><h2>Welches Bild braucht Ihr Kunde?</h2><p>Eine grobe Beschreibung reicht. Wir sagen Ihnen, welche Lösung passt oder ob keine passt.</p>
+  <ol><li>Antwort innerhalb eines Werktags</li><li>Ein Analyse-Gespräch von etwa 30 Minuten, ohne Präsentation</li><li>Eine schriftliche Lösungsskizze mit Preis oder ein ehrliches Nein</li></ol>
+  <p style="margin-top:12pt" class="biglink"><a href="mailto:support@nextcore-technologies.com?subject=Problem-Check">support@nextcore-technologies.com</a></p>
+  <p>Online-Formular: <a href="https://nextcore-technologies.com/solutions/#anfrage">nextcore-technologies.com/solutions/#anfrage</a></p></div></div>
+  <p class="more">Acuvend ist ein System von NextCore von M. De Luca. Leistungen ausschließlich für Unternehmen. Alle Firmen in Screenshots und Renderings sind erfunden.</p></section></body></html>

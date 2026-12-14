@@ -1,0 +1,15 @@
+# Link-Prüfung 2026-12-14 00:55 (curl -L, Status + Ziel)
+https://nextcore-technologies.com/ 200 -> https://nextcore-technologies.com/
+https://esis.live/ 200 -> https://esis.live/
+https://ie-labs.com/ 200 -> https://ie-labs.com/
+https://coredex.ai/ 200 -> https://coredex.ai/login
+https://acuvend.de/ 200 -> https://acuvend.de/
+https://demo.nextcore-web.com/ 200 -> https://demo.nextcore-web.com/
+https://plenumai.de/ 401 -> https://plenumai.de/
+https://nextcore-technologies.com/katalog/ 404 -> https://nextcore-technologies.com/katalog/
+https://nextcore-technologies.com/solutions/ 404 -> https://nextcore-technologies.com/solutions/
+https://nextcore-technologies.com/downloads/ 404 -> https://nextcore-technologies.com/downloads/
+
+Aufgenommen: nextcore-technologies.com, esis.live, ie-labs.com.
+Nicht aufgenommen: coredex.ai (nur Login-Seite mit Partner-/Umsatzzahlen), acuvend.de (Seite zu Photovoltaik-Investments, passt nicht zur Positionierung), demo.nextcore-web.com (nur persönliche Links), plenumai.de (Passwort).
+Erst nach Deploy erreichbar: /solutions/, /katalog/, /downloads/ und alle Dateien darunter.
