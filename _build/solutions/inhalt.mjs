@@ -28,7 +28,7 @@ export const ERGEBNISSE = {
       quelle: 'Projektauswertung NextCore, Solar-Kampagne', link: '/katalog/berichte/solar/', linkT: 'Fallbericht ansehen' },
     { id: 'vertrieb', label: 'Vertriebsorganisation · Direktvertrieb', titel: 'Eine Vertriebsorganisation von null aufgebaut',
       text: 'Aufbau eines Direktvertriebs mit Abläufen, CRM und Auswertung der Gespräche. Gezählt ist Cash Collect: tatsächlich eingegangene Zahlungen.',
-      kz: [['Cash Collect', '0 €', '3,4 Mio. €'], ['Zeitraum', '', '4 Monate']],
+      kz: [['Cash Collect', '0', '3,4 Mio. €'], ['Zeitraum', '', '4 Monate']],
       quelle: 'Projektauswertung NextCore, Vertriebsaufbau', link: '/katalog/berichte/vertrieb/', linkT: 'Bericht ansehen' },
   ],
 };

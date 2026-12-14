@@ -20,13 +20,18 @@ MARK = '<svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><re
 THEME_BTN = '<button class="theme" id="themeBtn" type="button" aria-pressed="false" aria-label="Dunkelmodus" title="Dunkelmodus"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="moonCut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="24" cy="4" r="7" fill="#000"/></mask></defs><circle class="orb" cx="12" cy="12" r="5" mask="url(#moonCut)"/><g class="rays"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>'
 ARROW = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>'
 
-NAV = [('/katalog/', 'Katalog', 'katalog'), ('/katalog/#acuvend-bereich', 'Acuvend', 'acuvend'),
-       ('/katalog/berichte/', 'Berichte', 'berichte'), ('/katalog/skalierung/', 'Skalierung', 'skalierung')]
+# Site-wide navigation, identical on /katalog/, /solutions/, /downloads/ and these reports.
+NAV = [('/katalog/', 'Katalog', 'katalog'), ('/solutions/', 'Solutions', 'solutions'),
+       ('/katalog/berichte/', 'Ergebnisse', 'berichte'), ('/downloads/', 'Downloads', 'downloads')]
+DRAWER = [('/katalog/berichte/', 'Berichte aus Projekten'), ('/katalog/berichte/solar/', 'Fallbericht Solar'),
+          ('/katalog/berichte/vertrieb/', 'Fallbericht Vertriebsaufbau'), ('/katalog/berichte/wirkung/', 'Wirkungsbericht'),
+          ('/katalog/berichte/branchen/', 'Branchen-Übertrag'), ('/katalog/skalierung/', 'Skalierungspläne'), ('/', 'Zur Startseite')]
 
 
 def page(path, title, desc, active, body, pdf=None, crumbs=(), extra_js=''):
-    cur = ' aria-current="true"'
+    cur = ' aria-current="page"'
     links = ''.join(f'<a href="{h}"{cur if k == active else ""}>{t}</a>' for h, t, k in NAV)
+    drawer = ''.join(f'<a href="{h}">{t}</a>' for h, t in DRAWER)
     pdf_btn = f'<a class="btn btn-quiet btn-pdf" href="{pdf}" download>PDF</a>' if pdf else ''
     cr = ''
     if crumbs:
@@ -73,14 +78,19 @@ d.setAttribute('data-theme',t);d.className+=" js";}})();
       <a class="brand" href="/katalog/" aria-label="NextCore, Katalog">{MARK}<b>Next<span>Core</span></b><small>Katalog</small></a>
       <div class="navlinks">{links}</div>
       <div class="nav-right">
-        <a class="back" href="/katalog/">&larr; Katalog</a>
         {THEME_BTN}
         {pdf_btn}
         <a class="btn btn-primary" href="/katalog/#anfrage">Anfrage</a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menü"><span></span></button>
       </div>
     </nav>
   </div>
 </header>
+<div class="drawer" id="drawer" hidden>
+  <nav class="dr-pages" aria-label="Seiten">{links}</nav>
+  <nav aria-label="Berichte">{drawer}</nav>
+  <a class="btn btn-primary" href="/katalog/#anfrage">Anfrage</a>
+</div>
 <main id="main">
 <div class="wrap">
 {body.replace('{{CRUMBS}}', cr)}
@@ -91,6 +101,8 @@ d.setAttribute('data-theme',t);d.className+=" js";}})();
     </div>
     <nav class="footnav" aria-label="Weitere Seiten">
       <a href="/katalog/">Leistungskatalog</a>
+      <a href="/solutions/">Solutions</a>
+      <a href="/downloads/">Downloads</a>
       <a href="/katalog/berichte/">Berichte</a>
       <a href="/katalog/skalierung/">Skalierung</a>
       <a href="/imprint/">Impressum</a>
@@ -613,8 +625,8 @@ hub = f'''
   <section aria-labelledby="h-erg">
     <div class="sec-head"><p class="label"><b>01</b> Ergebnisse aus Projekten</p><h2 id="h-erg">Zwei Fälle, zwei Bereiche.</h2></div>
     <div class="rcards">
-      <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht · Acuvend · Projekt Solar</span><b>Visuelle Systeme: Antwortquote von 5 % auf 37 %</b><span class="d">Die Zahlen, der Ablauf, Kampagnendaten mit Quelle, Methode und Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
-      <a class="rcard" href="/katalog/berichte/vertrieb/"><span class="label">Fallbericht · Vertriebsorganisation</span><b>Vertriebsaufbau: von 0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect in 4 Monaten</b><span class="d">Die Zahl, die fünf gebauten Bausteine, Methode und Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/vertrieb/</small></a>
+      <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht · Acuvend · Projekt Solar</span><b>Visuelle Systeme: Antwortquote von 5 % auf 37 %</b><span class="d">Die Zahlen, der Ablauf, Kampagnendaten mit Quelle, Methode und Grenzen. Keine Zusage.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
+      <a class="rcard" href="/katalog/berichte/vertrieb/"><span class="label">Fallbericht · Vertriebsorganisation</span><b>Vertriebsaufbau: von 0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect in 4 Monaten</b><span class="d">Die Zahl mit Quelle, die fünf gebauten Bausteine, Methode und Grenzen. Keine Zusage.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/vertrieb/</small></a>
     </div>
   </section>
   <section aria-labelledby="h-acu">
@@ -647,4 +659,4 @@ write('/katalog/berichte/branchen/', page('/katalog/berichte/branchen/', 'Branch
       'berichte', branchen, pdf='/katalog/berichte/nextcore-branchen-uebertrag.pdf', crumbs=(C0, C1, (None, 'Branchen-Übertrag'))))
 write('/katalog/skalierung/', page('/katalog/skalierung/', 'Skalierungspläne für Acuvend',
       'Rollout von Acuvend im Betrieb (Pilot 30 Tage, Team, Standorte), Szenario-Rechner und der Plan von NextCore für weitere Branchen.',
-      'skalierung', skalierung, pdf='/katalog/skalierung/nextcore-skalierungsplan.pdf', crumbs=(C0, (None, 'Skalierung')), extra_js=CALC_JS))
+      'katalog', skalierung, pdf='/katalog/skalierung/nextcore-skalierungsplan.pdf', crumbs=(C0, (None, 'Skalierung')), extra_js=CALC_JS))

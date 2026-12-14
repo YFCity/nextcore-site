@@ -17,6 +17,16 @@
     });
   }
 
+  /* menu drawer below 1040 px: site pages + reports */
+  var bg = document.getElementById('burger'), dr = document.getElementById('drawer');
+  if (bg && dr){
+    var close = function(){ dr.hidden = true; bg.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+    bg.addEventListener('click', function(){ var o = dr.hidden; dr.hidden = !o; bg.setAttribute('aria-expanded', o ? 'true' : 'false'); document.body.style.overflow = o ? 'hidden' : ''; });
+    dr.addEventListener('click', function(e){ if (e.target.closest('a')) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !dr.hidden){ close(); bg.focus(); } });
+    window.addEventListener('resize', function(){ if (window.innerWidth >= 1040 && !dr.hidden) close(); });
+  }
+
   var els = document.querySelectorAll('[data-reveal]');
   if (reduce || !('IntersectionObserver' in window)){ for (var i = 0; i < els.length; i++) els[i].classList.add('in'); }
   else {

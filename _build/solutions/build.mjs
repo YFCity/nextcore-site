@@ -50,17 +50,21 @@ d.setAttribute('data-theme',t);d.className+=" js";})();
 `;
 }
 
-function header({ small, links, drawer, cta = ['#anfrage', 'Problem schildern'] }) {
+// Site-wide navigation for /katalog/, /solutions/, /downloads/ and the reports (same four everywhere).
+const PAGES = [['/katalog/', 'Katalog', 'katalog'], ['/solutions/', 'Solutions', 'solutions'], ['/katalog/berichte/', 'Ergebnisse', 'ergebnisse'], ['/downloads/', 'Downloads', 'downloads']];
+function header({ small, active, drawer, cta = ['#anfrage', 'Problem schildern'] }) {
+  const pg = PAGES.map(([h, t, k]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
   return `<header id="hdr">
   <div class="wrap">
     <nav class="nav" aria-label="${esc(small)}">
       <a class="brand" href="/" aria-label="NextCore, Startseite">${MARK}<b>Next<span>Core</span></b><small>${esc(small)}</small></a>
-      <div class="navlinks">${links.map(([h, t]) => `<a href="${h}"${h.startsWith('#') ? ` data-spy="${h.slice(1)}"` : ''}>${esc(t)}</a>`).join('')}</div>
+      <div class="navlinks">${pg}</div>
       <div class="nav-right">${THEME_BTN}<a class="btn btn-primary" href="${cta[0]}">${esc(cta[1])}</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menü"><span></span></button></div>
     </nav>
   </div>
 </header>
 <div class="drawer" id="drawer" hidden>
+  <nav class="dr-pages" aria-label="Seiten">${pg}</nav>
   <nav aria-label="Abschnitte">${drawer.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</nav>
   <a class="btn btn-primary" href="${cta[0]}">${esc(cta[1])}</a>
 </div>
@@ -105,8 +109,7 @@ function script({ form = false, ref = 'solutions' } = {}) {
     bg.addEventListener('click', function(){ var o = dr.hidden; dr.hidden = !o; bg.setAttribute('aria-expanded', o ? 'true' : 'false'); document.body.style.overflow = o ? 'hidden' : ''; });
     dr.addEventListener('click', function(e){ if (e.target.closest('a')) close(); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !dr.hidden){ close(); bg.focus(); } });
-    window.addEventListener('resize', function(){ if (window.innerWidth >= 1180) close(); });
-  }
+      }
   var spy = document.querySelectorAll('.navlinks a[data-spy]');
   if (spy.length && 'IntersectionObserver' in window){
     var map = {}; spy.forEach(function(a){ map[a.getAttribute('data-spy')] = a; });
@@ -219,11 +222,10 @@ function service(l) {
 
 // ─────────────── /solutions/ ───────────────
 function solutions() {
-  const nav = [['#probleme', 'Probleme'], ['#leistungen', 'Leistungen'], ['#voice', 'Voice'], ['#visuell', 'Acuvend'], ['#ergebnisse', 'Ergebnisse'], ['#check', 'Problem-Check'], ['/downloads/', 'Downloads']];
-  const drawer = [['#probleme', 'Probleme'], ['#leistungen', 'Alle Leistungen'], ...LEISTUNGEN.map(l => ['#' + l.id, l.name]), ['#ergebnisse', 'Ergebnisse aus Projekten'], ['#check', 'Problem-Check'], ['#faq', 'Fragen'], ['/downloads/', 'Kataloge und Downloads'], ['/', 'Zur Startseite']];
+  const drawer = [['#probleme', 'Probleme'], ['#leistungen', 'Alle Leistungen'], ...LEISTUNGEN.map(l => ['#' + l.id, l.name]), ['#ergebnisse', 'Ergebnisse aus Projekten'], ['#check', 'Problem-Check'], ['#faq', 'Fragen'], ['/', 'Zur Startseite']];
   const chk = flow('fl-check', CHECK.flow);
   return head({ title: 'NextCore Solutions | Wir lösen Probleme in Ihrem Betrieb mit KI', desc: 'NextCore von M. De Luca schaut sich jedes Problem in Ihrem Betrieb an und löst es mit KI: Voice Agents, KI-Automatisierungen, KI-Assistenten, visuelle Systeme (Acuvend), Meeting-KI, CRM, Websites und Individualentwicklung.', canon: '/solutions/', preload: '<link rel="preload" as="image" href="/solutions/img/kino-efh-strasse-640.webp" imagesrcset="/solutions/img/kino-efh-strasse-640.webp 640w, /solutions/img/kino-efh-strasse-960.webp 952w" imagesizes="(min-width:1040px) 260px, 46vw" fetchpriority="high">\n' })
-    + header({ small: 'Solutions', links: nav, drawer })
+    + header({ small: 'Solutions', active: 'solutions', drawer })
     + `<main id="main">
 <div class="wrap">
   <section class="hero" aria-labelledby="h-hero">
@@ -321,7 +323,7 @@ ${footer()}</div>
 function downloads() {
   const vids = LINKS.videos;
   return head({ title: 'Downloads | NextCore von M. De Luca', desc: 'Kataloge von NextCore als PDF zum Verschicken: Solutions-Gesamtkatalog, Acuvend, Voice Agents und KI-Automatisierung, NextCore auf einen Blick, Links und Medien.', canon: '/downloads/' })
-    + header({ small: 'Downloads', links: [['#kataloge', 'Kataloge'], ['#links', 'Links'], ['#videos', 'Videos'], ['/solutions/', 'Solutions']], drawer: [['#kataloge', 'Kataloge'], ['#links', 'Links und Medien'], ['#videos', 'Videos'], ['/solutions/', 'NextCore Solutions'], ['/', 'Zur Startseite']], cta: ['/solutions/#anfrage', 'Problem schildern'] })
+    + header({ small: 'Downloads', active: 'downloads', drawer: [['#kataloge', 'Kataloge'], ['#links', 'Links und Medien'], ['#videos', 'Videos'], ['/', 'Zur Startseite']], cta: ['/solutions/#anfrage', 'Problem schildern'] })
     + `<main id="main">
 <div class="wrap">
   <section class="hero hero-s" aria-labelledby="h-hero">
@@ -351,7 +353,7 @@ ${footer()}</div>
 function linksPage() {
   const row = ([t, u, d]) => `<li><a href="${u}"><b>${esc(t)}</b><span class="u">${esc(u.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></a><p>${esc(d)}</p></li>`;
   return head({ title: 'Links und Medien | NextCore von M. De Luca', desc: 'Öffentliche Seiten, Produkte, Kundenprojekte, Videos und Downloads von NextCore von M. De Luca.', canon: '/downloads/links/' })
-    + header({ small: 'Links', links: [['#seiten', 'NextCore'], ['#web', 'Websites'], ['#videos', 'Videos'], ['#interviews', 'Interviews'], ['/downloads/', 'Downloads']], drawer: [['#seiten', 'NextCore'], ['#web', 'Websites'], ['#videos', 'Videos'], ['#interviews', 'Interviews'], ['/downloads/', 'Downloads'], ['/', 'Zur Startseite']], cta: ['/solutions/#anfrage', 'Problem schildern'] })
+    + header({ small: 'Links', active: 'downloads', drawer: [['#seiten', 'NextCore'], ['#web', 'Websites'], ['#videos', 'Videos'], ['#interviews', 'Interviews'], ['/', 'Zur Startseite']], cta: ['/solutions/#anfrage', 'Problem schildern'] })
     + `<main id="main">
 <div class="wrap">
   <section class="hero hero-s" aria-labelledby="h-hero">

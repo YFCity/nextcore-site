@@ -34,16 +34,21 @@ d.setAttribute('data-theme',t);d.className+=" js";})();
   <div class="wrap">
     <nav class="nav sub-nav" aria-label="Katalog">
       <a class="brand" href="/katalog/" aria-label="NextCore, Katalog"><svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1D1A17" class="mark-bg"/><circle cx="12" cy="12" r="6.6" stroke="#D97757" stroke-opacity=".55" stroke-width="1.2"/><circle cx="12" cy="12" r="2.7" fill="#D97757"/></svg><b>Next<span>Core</span></b><small>Katalog</small></a>
-      <div class="navlinks"><a href="/katalog/">Katalog</a><a href="/katalog/#acuvend-bereich">Acuvend</a><a href="/katalog/berichte/" aria-current="true">Berichte</a><a href="/katalog/skalierung/">Skalierung</a></div>
+      <div class="navlinks"><a href="/katalog/">Katalog</a><a href="/solutions/">Solutions</a><a href="/katalog/berichte/" aria-current="page">Ergebnisse</a><a href="/downloads/">Downloads</a></div>
       <div class="nav-right">
-        <a class="back" href="/katalog/">&larr; Katalog</a>
         <button class="theme" id="themeBtn" type="button" aria-pressed="false" aria-label="Dunkelmodus" title="Dunkelmodus"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="moonCut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="24" cy="4" r="7" fill="#000"/></mask></defs><circle class="orb" cx="12" cy="12" r="5" mask="url(#moonCut)"/><g class="rays"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
         
         <a class="btn btn-primary" href="/katalog/#anfrage">Anfrage</a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menü"><span></span></button>
       </div>
     </nav>
   </div>
 </header>
+<div class="drawer" id="drawer" hidden>
+  <nav class="dr-pages" aria-label="Seiten"><a href="/katalog/">Katalog</a><a href="/solutions/">Solutions</a><a href="/katalog/berichte/" aria-current="page">Ergebnisse</a><a href="/downloads/">Downloads</a></nav>
+  <nav aria-label="Berichte"><a href="/katalog/berichte/">Berichte aus Projekten</a><a href="/katalog/berichte/solar/">Fallbericht Solar</a><a href="/katalog/berichte/vertrieb/">Fallbericht Vertriebsaufbau</a><a href="/katalog/berichte/wirkung/">Wirkungsbericht</a><a href="/katalog/berichte/branchen/">Branchen-Übertrag</a><a href="/katalog/skalierung/">Skalierungspläne</a><a href="/">Zur Startseite</a></nav>
+  <a class="btn btn-primary" href="/katalog/#anfrage">Anfrage</a>
+</div>
 <main id="main">
 <div class="wrap">
 
@@ -58,8 +63,8 @@ d.setAttribute('data-theme',t);d.className+=" js";})();
   <section aria-labelledby="h-erg">
     <div class="sec-head"><p class="label"><b>01</b> Ergebnisse aus Projekten</p><h2 id="h-erg">Zwei Fälle, zwei Bereiche.</h2></div>
     <div class="rcards">
-      <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht · Acuvend · Projekt Solar</span><b>Visuelle Systeme: Antwortquote von 5 % auf 37 %</b><span class="d">Die Zahlen, der Ablauf, Kampagnendaten mit Quelle, Methode und Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
-      <a class="rcard" href="/katalog/berichte/vertrieb/"><span class="label">Fallbericht · Vertriebsorganisation</span><b>Vertriebsaufbau: von 0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect in 4 Monaten</b><span class="d">Die Zahl, die fünf gebauten Bausteine, Methode und Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/vertrieb/</small></a>
+      <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht · Acuvend · Projekt Solar</span><b>Visuelle Systeme: Antwortquote von 5 % auf 37 %</b><span class="d">Die Zahlen, der Ablauf, Kampagnendaten mit Quelle, Methode und Grenzen. Keine Zusage.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
+      <a class="rcard" href="/katalog/berichte/vertrieb/"><span class="label">Fallbericht · Vertriebsorganisation</span><b>Vertriebsaufbau: von 0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect in 4 Monaten</b><span class="d">Die Zahl mit Quelle, die fünf gebauten Bausteine, Methode und Grenzen. Keine Zusage.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/vertrieb/</small></a>
     </div>
   </section>
   <section aria-labelledby="h-acu">
@@ -88,6 +93,8 @@ d.setAttribute('data-theme',t);d.className+=" js";})();
     </div>
     <nav class="footnav" aria-label="Weitere Seiten">
       <a href="/katalog/">Leistungskatalog</a>
+      <a href="/solutions/">Solutions</a>
+      <a href="/downloads/">Downloads</a>
       <a href="/katalog/berichte/">Berichte</a>
       <a href="/katalog/skalierung/">Skalierung</a>
       <a href="/imprint/">Impressum</a>

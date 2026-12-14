@@ -130,7 +130,15 @@ header{position:sticky;top:0;z-index:var(--z-header);background:color-mix(in srg
 .burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
 .burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
 @media (max-width:420px){.nav-right .btn-primary{display:none}}
-@media (min-width:1180px){.navlinks{display:flex}.burger{display:none}.nav .btn-pdf{display:inline-flex}}
+@media (min-width:1180px){.nav .btn-pdf{display:inline-flex}}
+/* site-wide nav (Katalog · Solutions · Ergebnisse · Downloads), same on all B2B pages */
+.navlinks a[aria-current="page"]{color:var(--ink)}
+.navlinks a[aria-current="page"]::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:var(--clay)}
+.navlinks a,.nav .btn{white-space:nowrap}
+.drawer .dr-pages{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 18px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.drawer .dr-pages a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:1rem;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--ink);text-decoration:none}
+.drawer .dr-pages a[aria-current="page"]{border-color:var(--clay);color:var(--clay-ink)}
+@media (min-width:1040px){.navlinks{display:flex}}
 @media (min-width:1180px) and (max-width:1339px){.navlinks a{padding:10px 8px}.navlinks a[aria-current="true"]::after{left:8px;right:8px}}
 .drawer{position:fixed;inset:68px 0 0 0;z-index:var(--z-drawer);background:var(--paper);overflow:auto;padding:12px var(--gutter) 40px;border-top:1px solid var(--line)}
 .drawer[hidden]{display:none}
@@ -486,16 +494,7 @@ footer p{max-width:80ch;margin-top:6px}
         <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1D1A17" class="mark-bg"/><circle cx="12" cy="12" r="6.6" stroke="#D97757" stroke-opacity=".55" stroke-width="1.2"/><circle cx="12" cy="12" r="2.7" fill="#D97757"/></svg>
         <b>Next<span>Core</span></b><small>Katalog</small>
       </a>
-      <div class="navlinks">
-        <a href="#ergebnisse" data-spy="ergebnisse">Ergebnisse</a>
-        <a href="#uebersicht" data-spy="uebersicht">Übersicht</a>
-        <a href="#acuvend-bereich" data-spy="acuvend-bereich">Acuvend</a>
-        <a href="#vertrieb" data-spy="vertrieb">Vertrieb</a>
-        <a href="#marketing" data-spy="marketing">Marketing</a>
-        <a href="#betrieb" data-spy="betrieb">Betrieb</a>
-        <a href="#individual" data-spy="individual">Individuell</a>
-        <a href="#faq" data-spy="faq">FAQ</a>
-      </div>
+      <div class="navlinks"><a href="/katalog/" aria-current="page">Katalog</a><a href="/solutions/">Solutions</a><a href="/katalog/berichte/">Ergebnisse</a><a href="/downloads/">Downloads</a></div>
       <div class="nav-right">
         <button class="theme" id="themeBtn" type="button" aria-pressed="false" aria-label="Dunkelmodus" title="Dunkelmodus">
           <svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="moonCut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="24" cy="4" r="7" fill="#000"/></mask></defs><circle class="orb" cx="12" cy="12" r="5" mask="url(#moonCut)"/><g class="rays"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
@@ -509,6 +508,7 @@ footer p{max-width:80ch;margin-top:6px}
 </header>
 
 <div class="drawer" id="drawer" hidden>
+  <nav class="dr-pages" aria-label="Seiten"><a href="/katalog/" aria-current="page">Katalog</a><a href="/solutions/">Solutions</a><a href="/katalog/berichte/">Ergebnisse</a><a href="/downloads/">Downloads</a></nav>
   <nav aria-label="Abschnitte">
     <a href="#ergebnisse">Ergebnisse aus Projekten</a>
     <a href="#uebersicht">Übersicht</a>
@@ -634,7 +634,7 @@ footer p{max-width:80ch;margin-top:6px}
       <div class="grp wide" data-reveal>
         <span class="n">A</span><h3>Acuvend · visuelle Systeme</h3><p class="k">Für jede Branche: aus Adresse, Plan oder Foto ein Bild, das der Kunde versteht.</p>
         <ul>
-          <li><a href="#fall-solar"><span><b>Fallbeispiel visuelle Systeme</b><small>Antwortquote 5 % auf 37 %, mit Quelle</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#fall-solar"><span><b>Fallbeispiel visuelle Systeme</b><small>Antwortquote 5 % auf 37 %, mit Quelle, keine Zusage</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#acuvend"><span><b>Angebots- und 3D-Plattform</b><small>Adresse, Dach, Gewerk, Angebot, PDF</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#gewerke"><span><b>11 Gewerke mit eigenem Katalog</b><small>Solar bis Elektro, Treppen nach DIN 18065</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#kino"><span><b>Kamerafahrten</b><small>Anflug, Straße, Dach als Bild und Video</small></span><i aria-hidden="true">→</i></a></li>
@@ -648,7 +648,7 @@ footer p{max-width:80ch;margin-top:6px}
           <li><a href="#plenro"><span><b>Meeting-KI</b><small>Board, Moderatorpult, Pitch-Zahlen</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#coredex"><span><b>CRM für Vertriebsteams</b><small>Pipeline, Powerdialer, Auswertung</small></span><i aria-hidden="true">→</i></a></li>
           <li><a href="#autoagency"><span><b>Website-Akquise</b><small>Demo-Website für jeden Interessenten</small></span><i aria-hidden="true">→</i></a></li>
-          <li><a href="#fall-vertrieb"><span><b>Fallbeispiel Vertriebsaufbau</b><small>0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect, mit Quelle</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a href="#fall-vertrieb"><span><b>Fallbeispiel Vertriebsaufbau</b><small>0 auf 3,4&nbsp;Mio.&nbsp;€ Cash Collect, mit Quelle, keine Zusage</small></span><i aria-hidden="true">→</i></a></li>
         </ul>
       </div>
       <div class="grp" data-reveal>
@@ -739,7 +739,7 @@ footer p{max-width:80ch;margin-top:6px}
       <p class="label"><b>A</b> Acuvend · visuelle Systeme</p>
       <span class="acu-logo"><img src="/katalog/img/acuvend-logo.svg" width="110" height="26" alt="Acuvend"></span>
       <h2 id="h-hw" style="margin-top:18px">KI-Lösungen durch visuelle Systeme. Für jede Branche.</h2>
-      <p class="sub">Acuvend ist unsere Plattform, die aus Adresse, Plan oder Foto ein Bild macht, das Ihr Kunde versteht: Gebäude in 3D, Plan, Angebot und Kamerafahrt. Solar ist ein Fall davon. Wohnbau, Ausbau, Garten, Pool und Architektur laufen auf derselben Maschine, weitere Branchen sind möglich. Ergebnis aus einem Projekt: <a class="tlink" href="#fall-solar">Antwortquote von 5 % auf 37 %</a>.</p>
+      <p class="sub">Acuvend ist unsere Plattform, die aus Adresse, Plan oder Foto ein Bild macht, das Ihr Kunde versteht: Gebäude in 3D, Plan, Angebot und Kamerafahrt. Solar ist ein Fall davon. Wohnbau, Ausbau, Garten, Pool und Architektur laufen auf derselben Maschine, weitere Branchen sind möglich. Ergebnis aus einem Projekt: <a class="tlink" href="#fall-solar">Antwortquote von 5 % auf 37 %</a> (Quelle: Projektauswertung NextCore, Solar-Kampagne; keine Zusage).</p>
     </div>
 
     <article class="prod" id="acuvend" aria-labelledby="h-acu">
@@ -861,7 +861,7 @@ footer p{max-width:80ch;margin-top:6px}
         </ul>
       </div>
       <div class="rcards c4">
-        <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht · Projekt Solar</span><b>Visuelle Systeme: 5 % auf 37 %</b><span class="d">Zahlen, Ablauf, Kampagnendaten mit Quelle, Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
+        <a class="rcard" href="/katalog/berichte/solar/"><span class="label">Fallbericht · Projekt Solar</span><b>Visuelle Systeme: 5 % auf 37 %</b><span class="d">Zahlen, Ablauf, Kampagnendaten mit Quelle, Grenzen. Keine Zusage.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/solar/</small></a>
         <a class="rcard" href="/katalog/berichte/wirkung/"><span class="label">Wirkungsbericht</span><b>Warum visuelle Systeme verkaufen</b><span class="d">Reaktionen der Kunden, Forschung mit Quellen, Grenzen.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/wirkung/</small></a>
         <a class="rcard" href="/katalog/berichte/branchen/"><span class="label">Branchen-Übertrag</span><b>Je Branche: Bild, Daten, Aufwand</b><span class="d">Elf Gewerke vorhanden, sechs weitere als Möglichkeit.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/berichte/branchen/</small></a>
         <a class="rcard" href="/katalog/skalierung/"><span class="label">Skalierungspläne</span><b>Pilot 30 Tage, Team, Standorte</b><span class="d">Mit Szenario-Rechner und unserem Plan für Acuvend.</span><i>Lesen &rarr;</i><small class="print-only">nextcore-technologies.com/katalog/skalierung/</small></a>
@@ -1262,6 +1262,8 @@ footer p{max-width:80ch;margin-top:6px}
       <a href="/founder/">Gründer: Mario De Luca</a>
       <a href="/imprint/">Impressum</a>
       <a href="/privacy/">Datenschutz</a>
+      <a href="/solutions/">Solutions</a>
+      <a href="/downloads/">Downloads</a>
       <a href="/katalog/berichte/">Berichte</a>
       <a href="/katalog/skalierung/">Skalierung</a>
       <a class="no-print" href="/katalog/nextcore-katalog.pdf" download>Katalog als PDF</a>
@@ -1291,7 +1293,7 @@ footer p{max-width:80ch;margin-top:6px}
     });
   })();
 
-  /* mobile drawer */
+  /* menu drawer: site pages + sections of this page */
   (function(){
     var burger = document.getElementById('burger'), drawer = document.getElementById('drawer');
     if (!burger || !drawer) return;
@@ -1300,8 +1302,6 @@ footer p{max-width:80ch;margin-top:6px}
     burger.addEventListener('click', function(){ burger.getAttribute('aria-expanded') === 'true' ? close() : open(); });
     drawer.addEventListener('click', function(e){ if (e.target.closest('a')) close(); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-    var mq = matchMedia('(min-width: 1180px)');
-    (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(close);
   })();
 
   /* reveal on scroll */

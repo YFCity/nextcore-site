@@ -101,7 +101,15 @@ header{position:sticky;top:0;z-index:var(--z-header);background:color-mix(in srg
 .burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
 .burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
 @media (max-width:420px){.nav-right .btn-primary{display:none}}
-@media (min-width:1180px){.navlinks{display:flex}.burger{display:none}.nav .btn-pdf{display:inline-flex}}
+@media (min-width:1180px){.nav .btn-pdf{display:inline-flex}}
+/* site-wide nav (Katalog · Solutions · Ergebnisse · Downloads), same on all B2B pages */
+.navlinks a[aria-current="page"]{color:var(--ink)}
+.navlinks a[aria-current="page"]::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:var(--clay)}
+.navlinks a,.nav .btn{white-space:nowrap}
+.drawer .dr-pages{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 18px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.drawer .dr-pages a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:1rem;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--ink);text-decoration:none}
+.drawer .dr-pages a[aria-current="page"]{border-color:var(--clay);color:var(--clay-ink)}
+@media (min-width:1040px){.navlinks{display:flex}}
 .drawer{position:fixed;inset:68px 0 0 0;z-index:var(--z-drawer);background:var(--paper);overflow:auto;padding:12px var(--gutter) 40px;border-top:1px solid var(--line)}
 .drawer[hidden]{display:none}
 .drawer nav a{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.3125rem;font-weight:600;font-stretch:108%;letter-spacing:-.015em}
