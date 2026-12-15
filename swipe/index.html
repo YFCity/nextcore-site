@@ -74,7 +74,9 @@ footer button[disabled]{opacity:.3;cursor:default}
  .text{flex:1 1 48%;padding:48px 52px;gap:18px;justify-content:center}
  .innen > .text:only-child{max-width:820px;margin:0 auto;padding:56px 64px}
  .innen > .text:only-child .zitat,.innen > .text:only-child .gross{font-size:clamp(2.4rem,1.2rem + 2.4vw,3.6rem)}
- .bild img{object-position:left top}
+ .bild img{object-position:center 40%}
+ .bild.screen{background:#F4F2EF;display:flex;align-items:center;padding:24px}
+ .bild.screen img{object-fit:contain;height:auto;max-height:100%;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
  .kicker{font-size:.85rem}
  .zitat{font-size:clamp(2rem,1rem + 1.8vw,2.8rem)}
  .gross{font-size:clamp(2.6rem,1.2rem + 2.6vw,4rem)}
@@ -108,7 +110,7 @@ footer button[disabled]{opacity:.3;cursor:default}
 
 <section class="karte start" aria-label="Start">
  <div class="innen">
-  <div class="bild"><img src="/katalog/img/kino-efh-anflug-960.webp" srcset="/katalog/img/kino-efh-anflug-640.webp 640w,/katalog/img/kino-efh-anflug-960.webp 960w" sizes="(min-width:600px) 560px,100vw" alt="Kamerafahrt aus Acuvend: Anflug auf ein Einfamilienhaus"><small>Standbild aus Acuvend · Beispielobjekt</small></div>
+  <div class="bild"><img src="/swipe/img/start-anflug.webp" width="1080" height="1440" alt="Kamerafahrt aus Acuvend: Anflug auf eine Halle mit Solardach" fetchpriority="high"><small>Standbild aus Acuvend · Beispielobjekt</small></div>
   <div class="text">
    <div class="kicker">NextCore von M. De Luca</div>
    <h1 class="gross">Was würde Ihr Betrieb mit uns <b>anders</b> machen?</h1>
@@ -120,7 +122,7 @@ footer button[disabled]{opacity:.3;cursor:default}
 
 <section class="karte" aria-label="Angebote">
  <div class="innen">
-  <div class="bild"><img loading="lazy" src="/katalog/img/acuvend-angebot-1200.webp" srcset="/katalog/img/acuvend-angebot-640.webp 640w,/katalog/img/acuvend-angebot-1200.webp 1200w" sizes="(min-width:600px) 560px,100vw" alt="Acuvend: Angebot mit Gebäude in 3D"><small>Bildschirm aus Acuvend</small></div>
+  <div class="bild screen"><img loading="lazy" src="/katalog/img/acuvend-angebot-1200.webp" srcset="/katalog/img/acuvend-angebot-640.webp 640w,/katalog/img/acuvend-angebot-1200.webp 1200w" sizes="(min-width:900px) 1200px,100vw" alt="Acuvend: Angebot mit Gebäude in 3D"><small>Bildschirm aus Acuvend</small></div>
   <div class="text">
    <div class="kicker">Engpass 1 · Angebote</div>
    <p class="zitat">„Ein Angebot dauert bei uns Tage.“</p>
@@ -133,7 +135,7 @@ footer button[disabled]{opacity:.3;cursor:default}
 
 <section class="karte" aria-label="Termine">
  <div class="innen">
-  <div class="bild"><img loading="lazy" src="/katalog/img/plenro-board-1400.webp" srcset="/katalog/img/plenro-board-720.webp 720w,/katalog/img/plenro-board-1400.webp 1400w" sizes="(min-width:600px) 560px,100vw" alt="Meeting-Board mit Notizen und Originalzitaten"><small>Bildschirm aus der Meeting-KI · Beispieldaten</small></div>
+  <div class="bild screen"><img loading="lazy" src="/katalog/img/plenro-board-1400.webp" srcset="/katalog/img/plenro-board-720.webp 720w,/katalog/img/plenro-board-1400.webp 1400w" sizes="(min-width:900px) 1400px,100vw" alt="Meeting-Board mit Notizen und Originalzitaten"><small>Bildschirm aus der Meeting-KI · Beispieldaten</small></div>
   <div class="text">
    <div class="kicker">Engpass 2 · Termine</div>
    <p class="zitat">„Was im Termin gesagt wurde, ist danach weg.“</p>
@@ -169,7 +171,7 @@ footer button[disabled]{opacity:.3;cursor:default}
 
 <section class="karte" aria-label="Auftritt">
  <div class="innen">
-  <div class="bild"><img loading="lazy" src="/katalog/img/merch-tasse-640.webp" srcset="/katalog/img/merch-tasse-400.webp 400w,/katalog/img/merch-tasse-640.webp 640w" sizes="(min-width:600px) 560px,100vw" alt="Tasse mit Firmenlogo, gerendert"><small>Gerendert aus einem Logo · Beispielfirma</small></div>
+  <div class="bild"><img loading="lazy" src="/swipe/img/tasse.webp" width="800" height="1000" alt="Tasse mit Firmenlogo, gerendert"><small>Gerendert aus einem Logo · Beispielfirma</small></div>
   <div class="text">
    <div class="kicker">Engpass 5 · Auftritt</div>
    <p class="zitat">„Für gute Bilder und eine neue Website fehlt uns die Zeit.“</p>
