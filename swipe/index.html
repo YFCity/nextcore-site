@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NextCore in einer Minute | NextCore von M. De Luca</title>
+<meta name="description" content="Wischen Sie durch: wo es in Betrieben hakt und welches System NextCore von M. De Luca dafür baut.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151311">
+<meta property="og:title" content="NextCore in einer Minute">
+<meta property="og:description" content="Wo es in Betrieben hakt und welches System wir dafür bauen. Zum Durchwischen.">
+<meta property="og:image" content="https://nextcore-katalog.vercel.app/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#151311;--card:#1E1B18;--line:#3A342E;--ink:#F3EEE8;--mute:#B9AFA4;--clay:#D97757;--clay-soft:rgba(217,119,87,.14);
+ --font:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 10px}
+.marke{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none}
+.marke b{color:var(--clay)}
+.zum-katalog{font-size:.85rem;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.zum-katalog:hover{color:var(--ink);border-color:var(--mute)}
+.fortschritt{display:flex;gap:5px;padding:0 18px 12px}
+.fortschritt span{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.fortschritt span i{display:block;height:100%;width:0;background:var(--clay);transition:width .3s ease}
+.fortschritt span.voll i{width:100%}
+.buehne{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.buehne::-webkit-scrollbar{display:none}
+.karte{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0 18px;display:flex;justify-content:center;min-height:0}
+.innen{width:100%;max-width:520px;height:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.bild{flex:0 0 auto;aspect-ratio:16/10;background:#0F0E0C;position:relative;max-height:34%}
+.bild img{width:100%;height:100%;object-fit:cover;display:block}
+.bild small{position:absolute;left:10px;bottom:8px;font-size:.68rem;color:#E8E1D8;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:6px}
+.text{flex:1;min-height:0;overflow-y:auto;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.kicker{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);font-weight:700}
+.zitat{font-size:clamp(1.35rem,1.1rem + 1.4vw,1.75rem);line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.bringt{background:var(--clay-soft);border-left:3px solid var(--clay);border-radius:0 10px 10px 0;padding:11px 13px;font-size:1.02rem;line-height:1.4}
+.bringt strong{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin-bottom:3px}
+.was{color:var(--mute);font-size:.95rem;line-height:1.45}
+.beleg{border-top:1px solid var(--line);padding-top:12px;font-size:.8rem;color:var(--mute);line-height:1.4}
+.beleg .zahl{display:block;font-size:1.55rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
+.beleg .zahl em{font-style:normal;color:var(--clay)}
+.gross{font-size:clamp(2rem,1.5rem + 3vw,2.8rem);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.gross b{color:var(--clay)}
+.text.mitte{justify-content:center}
+.start .bild{max-height:52%;flex:1 1 auto;aspect-ratio:auto}
+.wisch{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-size:.9rem}
+.wisch i{font-style:normal;color:var(--clay);animation:stups 1.6s ease-in-out infinite}
+@keyframes stups{50%{transform:translateX(6px)}}
+.liste{list-style:none;padding:0;display:grid;gap:7px;color:var(--mute);font-size:.95rem}
+.liste li::before{content:"→ ";color:var(--clay)}
+.knopf{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:14px 16px;font-size:1rem}
+.knopf.haupt{background:var(--clay);color:#1D1A17}
+.knopf.haupt:hover{filter:brightness(1.06)}
+.knopf.neben{border:1px solid var(--line);color:var(--ink)}
+.knopf.neben:hover{border-color:var(--mute)}
+.klein{font-size:.78rem;color:var(--mute);line-height:1.4}
+footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+footer button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.1rem;color:var(--ink)}
+footer button:hover{border-color:var(--mute)}
+footer button:focus-visible,.knopf:focus-visible,.zum-katalog:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+footer button[disabled]{opacity:.3;cursor:default}
+#zaehler{min-width:56px;text-align:center;font-size:.85rem;color:var(--mute);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.wisch i{animation:none}.buehne{scroll-behavior:auto}.fortschritt span i{transition:none}}
+@media (min-width:900px){.innen{max-width:560px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="marke" href="/katalog/">Next<b>Core</b></a>
+  <a class="zum-katalog" href="/katalog/">Ganzer Katalog</a>
+</header>
+<div class="fortschritt" id="fortschritt" aria-hidden="true"></div>
+
+<main class="buehne" id="buehne" tabindex="0" aria-roledescription="Karussell" aria-label="NextCore in einer Minute">
+
+<section class="karte start" aria-label="Start">
+ <div class="innen">
+  <div class="bild"><img src="/katalog/img/kino-efh-anflug-960.webp" srcset="/katalog/img/kino-efh-anflug-640.webp 640w,/katalog/img/kino-efh-anflug-960.webp 960w" sizes="(min-width:600px) 560px,100vw" alt="Kamerafahrt aus Acuvend: Anflug auf ein Einfamilienhaus"><small>Standbild aus Acuvend · Beispielobjekt</small></div>
+  <div class="text">
+   <div class="kicker">NextCore von M. De Luca</div>
+   <h1 class="gross">Was würde Ihr Betrieb mit uns <b>anders</b> machen?</h1>
+   <p class="was">Sechs typische Engpässe, je mit dem System, das wir dafür bauen. Dauert etwa eine Minute.</p>
+   <span class="wisch">Nach links wischen <i>→</i></span>
+  </div>
+ </div>
+</section>
+
+<section class="karte" aria-label="Angebote">
+ <div class="innen">
+  <div class="bild"><img loading="lazy" src="/katalog/img/acuvend-angebot-1200.webp" srcset="/katalog/img/acuvend-angebot-640.webp 640w,/katalog/img/acuvend-angebot-1200.webp 1200w" sizes="(min-width:600px) 560px,100vw" alt="Acuvend: Angebot mit Gebäude in 3D"><small>Bildschirm aus Acuvend</small></div>
+  <div class="text">
+   <div class="kicker">Engpass 1 · Angebote</div>
+   <p class="zitat">„Ein Angebot dauert bei uns Tage.“</p>
+   <p class="bringt"><strong>Was es Ihnen bringt</strong>Ihr Kunde sieht sein eigenes Objekt als Bild, mit Plan und Angebot als PDF, statt eines Textes.</p>
+   <p class="was">Acuvend macht aus Adresse, Plan oder Foto ein Angebot mit Ihren Preisen. Für jede Branche mit Objekt.</p>
+   <p class="beleg"><span class="zahl">5 % <em>→</em> 37 %</span>Antwortquote in einem Solar-Projekt. Quelle: Projektauswertung NextCore. Keine Zusage für Ihren Betrieb.</p>
+  </div>
+ </div>
+</section>
+
+<section class="karte" aria-label="Termine">
+ <div class="innen">
+  <div class="bild"><img loading="lazy" src="/katalog/img/plenro-board-1400.webp" srcset="/katalog/img/plenro-board-720.webp 720w,/katalog/img/plenro-board-1400.webp 1400w" sizes="(min-width:600px) 560px,100vw" alt="Meeting-Board mit Notizen und Originalzitaten"><small>Bildschirm aus der Meeting-KI · Beispieldaten</small></div>
+  <div class="text">
+   <div class="kicker">Engpass 2 · Termine</div>
+   <p class="zitat">„Was im Termin gesagt wurde, ist danach weg.“</p>
+   <p class="bringt"><strong>Was es Ihnen bringt</strong>Jeder Wunsch und jeder Einwand steht danach im Projekt, mit dem Satz, aus dem er stammt.</p>
+   <p class="was">Meeting-KI: Board während des Gesprächs, jede Notiz mit Originalzitat. Wünsche gehen nach Ihrer Freigabe ins Angebot.</p>
+  </div>
+ </div>
+</section>
+
+<section class="karte" aria-label="Anfragen">
+ <div class="innen">
+  <div class="text mitte">
+   <div class="kicker">Engpass 3 · Anfragen</div>
+   <p class="zitat">„Neue Anfragen liegen zu lange.“</p>
+   <p class="bringt"><strong>Was es Ihnen bringt</strong>Ihr Team erfährt sofort von jeder neuen Anfrage, mit Quelle, und ruft zurück, solange der Kunde noch interessiert ist.</p>
+   <p class="was">CRM für Vertriebsteams: Lead-Alarm, Pipeline, Powerdialer, Wiedervorlage und Auswertung nach Herkunft.</p>
+   <ul class="liste"><li>Lead-Alarm mit Quelle</li><li>Anrufe mit Wiedervorlage</li><li>Auswertung je Kanal</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="karte" aria-label="Routine">
+ <div class="innen">
+  <div class="text mitte">
+   <div class="kicker">Engpass 4 · Routine</div>
+   <p class="zitat">„Wir machen jeden Tag dieselben Handgriffe.“</p>
+   <p class="bringt"><strong>Was es Ihnen bringt</strong>Abtippen, Erinnern, Ablegen und Nachfassen laufen von selbst. Ihr Team macht die Arbeit, für die es bezahlt wird.</p>
+   <p class="was">Automationen und KI-Assistent über WhatsApp, in Ihren eigenen Konten. Vor jedem Versand nach außen kommt Ihre Freigabe.</p>
+   <ul class="liste"><li>Tages-Briefing und Lead-Alarm</li><li>Anfragen, Termine, Belege, Berichte</li><li>Rechnungsportal mit Freigabe</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="karte" aria-label="Auftritt">
+ <div class="innen">
+  <div class="bild"><img loading="lazy" src="/katalog/img/merch-tasse-640.webp" srcset="/katalog/img/merch-tasse-400.webp 400w,/katalog/img/merch-tasse-640.webp 640w" sizes="(min-width:600px) 560px,100vw" alt="Tasse mit Firmenlogo, gerendert"><small>Gerendert aus einem Logo · Beispielfirma</small></div>
+  <div class="text">
+   <div class="kicker">Engpass 5 · Auftritt</div>
+   <p class="zitat">„Für gute Bilder und eine neue Website fehlt uns die Zeit.“</p>
+   <p class="bringt"><strong>Was es Ihnen bringt</strong>Sie sehen professionell aus, ohne wochenlange Abstimmung mit einer Agentur.</p>
+   <p class="was">Produktbilder direkt aus Ihrem Logo, Websites vom One-Pager bis zur Firmenseite, Kurzvideos und Erklärfilme.</p>
+  </div>
+ </div>
+</section>
+
+<section class="karte" aria-label="Eigene Lösung">
+ <div class="innen">
+  <div class="text mitte">
+   <div class="kicker">Engpass 6 · Sonderfall</div>
+   <p class="zitat">„Für unseren Ablauf gibt es keine passende Software.“</p>
+   <p class="bringt"><strong>Was es Ihnen bringt</strong>Ein System, das genau zu Ihrem Ablauf passt, statt Ihren Ablauf an ein Standard-Tool anzupassen.</p>
+   <p class="was">Software und KI nach Maß: Portale, Tools, Schnittstellen und Agenten. In vier Schritten: Analyse, Aufbau, Betrieb, Übergabe.</p>
+  </div>
+ </div>
+</section>
+
+<section class="karte" aria-label="Beleg">
+ <div class="innen">
+  <div class="text mitte">
+   <div class="kicker">Aus einem Projekt</div>
+   <p class="gross"><b>0 → 3,4 Mio. €</b><br>Cash Collect in 4 Monaten</p>
+   <p class="was">Für eine Vertriebsorganisation haben wir die Systeme gebaut, mit denen das Team täglich arbeitet: KI-Assistent in den Team-Gruppen, automatische Tagesberichte, Auswertung nach Herkunft und ein Kennzahlen-Cockpit.</p>
+   <p class="beleg">Quelle: Projektauswertung NextCore. Team, Angebot und Führung des Kunden haben das Ergebnis mitgetragen. Keine Zusage für Ihren Betrieb. <a href="/katalog/berichte/vertrieb/">Fallbericht lesen</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="karte ende" aria-label="Anfrage">
+ <div class="innen">
+  <div class="text mitte">
+   <div class="kicker">Ihr nächster Schritt</div>
+   <h2 class="gross">Welcher Engpass kostet Sie am <b>meisten</b> Zeit?</h2>
+   <p class="was">Schreiben Sie uns einen Satz dazu. Sie bekommen eine Antwort innerhalb eines Werktags, direkt von Mario De Luca.</p>
+   <a class="knopf haupt" id="anfragen" href="mailto:support@nextcore-technologies.com?subject=Anfrage%20aus%20der%20Kurz%C3%BCbersicht">Projekt anfragen</a>
+   <a class="knopf neben" href="/katalog/">Ganzen Katalog ansehen</a>
+   <p class="klein">Nur für Unternehmen. Preis auf Anfrage, nach festem Umfang. Nichts geht ohne Ihr Okay raus.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <button id="zurueck" aria-label="Vorherige Karte">←</button>
+ <span id="zaehler" aria-live="polite"></span>
+ <button id="weiter" aria-label="Nächste Karte">→</button>
+</footer>
+
+<script>
+(()=>{
+ const b=document.getElementById('buehne'),karten=[...b.querySelectorAll('.karte')],n=karten.length;
+ const fp=document.getElementById('fortschritt'),z=document.getElementById('zaehler');
+ const zur=document.getElementById('zurueck'),wei=document.getElementById('weiter');
+ karten.forEach(()=>{const s=document.createElement('span');s.appendChild(document.createElement('i'));fp.appendChild(s)});
+ const balken=[...fp.children];let akt=0;
+ const glatt=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function zeige(i){akt=i;balken.forEach((s,k)=>s.classList.toggle('voll',k<=i));z.textContent=(i+1)+' / '+n;zur.disabled=i===0;wei.disabled=i===n-1;
+  karten.forEach((k,j)=>k.setAttribute('aria-hidden',j!==i))}
+ function geh(i){i=Math.max(0,Math.min(n-1,i));b.scrollTo({left:karten[i].offsetLeft-b.offsetLeft,behavior:glatt?'smooth':'auto'})}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)zeige(karten.indexOf(e.target))}),{root:b,threshold:[.6]});
+ karten.forEach(k=>io.observe(k));
+ zur.onclick=()=>geh(akt-1);wei.onclick=()=>geh(akt+1);
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')geh(akt+1);else if(e.key==='ArrowLeft')geh(akt-1)});
+ zeige(0);
+})();
+</script>
+</body>
+</html>
