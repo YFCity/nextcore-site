@@ -399,7 +399,7 @@ function links() {
   <p class="label mt" style="margin-bottom:3pt"><b>01</b>Seiten von NextCore</p>${rows(LINKS.nextcore)}
   <p class="label mt" style="margin-bottom:3pt"><b>02</b>Produkte und Kundenprojekte</p>${rows(LINKS.web)}
   <p class="label mt" style="margin-bottom:3pt"><b>03</b>Videos</p>${rows(LINKS.videos)}
-  <p class="label mt" style="margin-bottom:3pt"><b>04</b>Interviews</p><div class="honest"><p><b>Interviews folgen.</b> Öffentliche Interviews und Gespräche stellen wir hier ein, sobald sie erschienen sind.</p></div>
+  <p class="label mt" style="margin-bottom:3pt"><b>04</b>Gründer und Kanäle</p>${rows(LINKS.gruender)}
   <p class="label mt" style="margin-bottom:3pt"><b>05</b>Kataloge als PDF</p>${rows(DOWNLOADS.filter(d => !d.file.includes('links')).map(d => [d.t, `${SITE}/downloads/${d.file}`, d.d]))}
   <div class="mt">${ergBlock()}</div>
   <p class="more">Kontakt: ${L('mailto:' + MAIL, MAIL)} · Auch als Seite: ${L(SITE + '/downloads/links/')}</p>

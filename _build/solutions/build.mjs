@@ -354,7 +354,7 @@ ${footer()}</div>
 function linksPage() {
   const row = ([t, u, d]) => `<li><a href="${u}"><b>${esc(t)}</b><span class="u">${esc(u.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></a><p>${esc(d)}</p></li>`;
   return head({ title: 'Links und Medien | NextCore von M. De Luca', desc: 'Öffentliche Seiten, Produkte, Kundenprojekte, Videos und Downloads von NextCore von M. De Luca.', canon: '/downloads/links/' })
-    + header({ small: 'Links', active: 'downloads', drawer: [['#seiten', 'NextCore'], ['#web', 'Websites'], ['#videos', 'Videos'], ['#interviews', 'Interviews'], ['/', 'Zur Startseite']], cta: ['/solutions/#anfrage', 'Problem schildern'] })
+    + header({ small: 'Links', active: 'downloads', drawer: [['#seiten', 'NextCore'], ['#web', 'Websites'], ['#videos', 'Videos'], ['#interviews', 'Gründer'], ['/', 'Zur Startseite']], cta: ['/solutions/#anfrage', 'Problem schildern'] })
     + `<main id="main">
 <div class="wrap">
   <section class="hero hero-s" aria-labelledby="h-hero">
@@ -365,7 +365,7 @@ function linksPage() {
   <section id="seiten" aria-labelledby="h-s"><div class="sec-head"><p class="label"><b>01</b> NextCore</p><h2 id="h-s">Seiten von NextCore</h2></div><ul class="lk mt">${LINKS.nextcore.map(row).join('')}</ul></section>
   <section id="web" aria-labelledby="h-w"><div class="sec-head"><p class="label"><b>02</b> Websites</p><h2 id="h-w">Produkte und Kundenprojekte</h2></div><ul class="lk mt">${LINKS.web.map(row).join('')}</ul></section>
   <section id="videos" aria-labelledby="h-v"><div class="sec-head"><p class="label"><b>03</b> Videos</p><h2 id="h-v">Videos</h2><p class="sub">Kurze Bildschirmaufnahmen aus Vorlagen mit Beispielinhalten, ohne Ton.</p></div><ul class="lk mt">${LINKS.videos.map(row).join('')}</ul></section>
-  <section id="interviews" aria-labelledby="h-i"><div class="sec-head"><p class="label"><b>04</b> Interviews</p><h2 id="h-i">Interviews folgen</h2><p class="sub">Öffentliche Interviews und Gespräche stellen wir hier ein, sobald sie erschienen sind.</p></div></section>
+  <section id="interviews" aria-labelledby="h-i"><div class="sec-head"><p class="label"><b>04</b> Gründer und Kanäle</p><h2 id="h-i">Mario De Luca</h2><p class="sub">Eigene Kanäle des Gründers. Interviews mit Dritten stellen wir hier ein, sobald sie erschienen sind.</p></div><ul class="lk mt">${LINKS.gruender.map(row).join('')}</ul></section>
   <section id="dl" aria-labelledby="h-d"><div class="sec-head"><p class="label"><b>05</b> Downloads</p><h2 id="h-d">Kataloge als PDF</h2></div><ul class="lk mt">${DOWNLOADS.filter(d => !d.file.includes('links')).map(d => row([d.t, `${SITE}/downloads/${d.file}`, d.d])).join('')}</ul></section>
 ${footer()}</div>
 </main>
@@ -390,9 +390,11 @@ ${LINKS.web.map(r).join('\n')}
 
 ${LINKS.videos.map(r).join('\n')}
 
-## Interviews
+## Gründer und Kanäle
 
-Interviews folgen. Öffentliche Interviews und Gespräche stellen wir hier ein, sobald sie erschienen sind.
+${LINKS.gruender.map(r).join('\n')}
+
+Interviews mit Dritten stellen wir hier ein, sobald sie erschienen sind.
 
 ## Kataloge als PDF
 

@@ -315,6 +315,15 @@ export const LINKS = {
   web: [
     ['IEL · Innovative Energy Labs GmbH', 'https://ie-labs.com/', 'Kundenprojekt: Website für einen Photovoltaik-Anbieter aus Mönchengladbach.'],
   ],
+  gruender: [
+    ['Gründer · Mario De Luca', SITE + '/founder/', 'Wer hinter NextCore steht: Werdegang, Projekte, Kontakt.'],
+    ['YouTube · realsalesgenius', 'https://www.youtube.com/@realsalesgenius', 'Eigener Kanal von Mario De Luca: KI-Agenten, Vertrieb, Einblicke.'],
+    ['Video: 116 KI-Mitarbeiter arbeiten 24 Stunden allein', 'https://www.youtube.com/watch?v=0QRlY8HU2_g', 'Einblick in ein eigenes System aus KI-Agenten, das einen Tag ohne Eingriff läuft.'],
+    ['LinkedIn · Mario De Luca', 'https://www.linkedin.com/in/mariodeluca-realsalesgenius/', 'Beruflicher Werdegang und Neuigkeiten.'],
+    ['Instagram · @realsalesgenius', 'https://www.instagram.com/realsalesgenius/', 'Kurzvideos zu KI-Agenten und Vertrieb.'],
+    ['TikTok · @realsalesgenius', 'https://www.tiktok.com/@realsalesgenius', 'Kurzvideos.'],
+    ['X · @realsalesgenius', 'https://x.com/realsalesgenius', 'Kurze Beiträge.'],
+  ],
   videos: [
     ['Vorschau: KI-Automatisierung', SITE + '/downloads/medien/automation-anfrage.mp4', 'Eine Anfrage läuft durch einen Ablauf mit KI-Schritt. 8 Sekunden, ohne Ton.', 'automation-anfrage'],
     ['Vorschau: KI-Assistent im Kundenservice', SITE + '/downloads/medien/kundenservice-antwortentwurf.mp4', 'Ein Antwortentwurf mit Quelle aus der Wissensbasis. 8 Sekunden, ohne Ton.', 'kundenservice-antwortentwurf'],

@@ -31,9 +31,24 @@ Stand: Dezember 2026. Kontakt: support@nextcore-technologies.com
 - **Vorschau: Anfrage-Pipeline mit KI-Einordnung**: https://nextcore-technologies.com/downloads/medien/vertrieb-pipeline.mp4  
   Eine Anfrage wird eingeordnet, der Antwortentwurf wartet auf Freigabe. 8 Sekunden, ohne Ton.
 
-## Interviews
+## Gründer und Kanäle
 
-Interviews folgen. Öffentliche Interviews und Gespräche stellen wir hier ein, sobald sie erschienen sind.
+- **Gründer · Mario De Luca**: https://nextcore-technologies.com/founder/  
+  Wer hinter NextCore steht: Werdegang, Projekte, Kontakt.
+- **YouTube · realsalesgenius**: https://www.youtube.com/@realsalesgenius  
+  Eigener Kanal von Mario De Luca: KI-Agenten, Vertrieb, Einblicke.
+- **Video: 116 KI-Mitarbeiter arbeiten 24 Stunden allein**: https://www.youtube.com/watch?v=0QRlY8HU2_g  
+  Einblick in ein eigenes System aus KI-Agenten, das einen Tag ohne Eingriff läuft.
+- **LinkedIn · Mario De Luca**: https://www.linkedin.com/in/mariodeluca-realsalesgenius/  
+  Beruflicher Werdegang und Neuigkeiten.
+- **Instagram · @realsalesgenius**: https://www.instagram.com/realsalesgenius/  
+  Kurzvideos zu KI-Agenten und Vertrieb.
+- **TikTok · @realsalesgenius**: https://www.tiktok.com/@realsalesgenius  
+  Kurzvideos.
+- **X · @realsalesgenius**: https://x.com/realsalesgenius  
+  Kurze Beiträge.
+
+Interviews mit Dritten stellen wir hier ein, sobald sie erschienen sind.
 
 ## Kataloge als PDF
 
