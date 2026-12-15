@@ -148,6 +148,7 @@ ${form ? `  /* enquiry form: same endpoint as home page and /katalog/, source ma
   })();
 ` : ''}})();
 </script>
+<script src="/frische.js" defer></script>
 </body>
 </html>
 `;

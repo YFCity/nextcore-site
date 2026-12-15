@@ -116,6 +116,7 @@ d.setAttribute('data-theme',t);d.className+=" js";}})();
 </main>
 <script src="/katalog/bericht.js" defer></script>
 {extra_js}
+<script src="/frische.js" defer></script>
 </body>
 </html>
 '''
