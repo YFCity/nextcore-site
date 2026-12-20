@@ -35,6 +35,17 @@
       return r.ok ? r.text().then(hash) : null;
     }).catch(function () { return null; });
   }
+  // Text der gezeigten Fassung aus dem Browser-Speicher. Liegt sie dort nicht mehr, liefert der Speicher schon eine
+  // neuere Fassung (Last-Modified juenger als die gezeigte Seite): dann ist der gezeigte Text unbekannt ("?"), und jeder
+  // frische Text zaehlt als Unterschied. Sonst vergliche das Skript neu mit neu und der Besucher bliebe auf der alten Seite.
+  function basis() {
+    return fetch(url, { cache: "force-cache", credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) return null;
+      var lm = Date.parse(r.headers.get("last-modified") || "") || 0;
+      if (gezeigt && lm && lm - gezeigt > 2000) return "?";
+      return r.text().then(hash);
+    }).catch(function () { return null; });
+  }
   function kennung() {
     return fetch(url, { method: "HEAD", cache: "no-store", credentials: "same-origin" }).then(function (r) {
       if (!r.ok) return null;
@@ -99,7 +110,7 @@
   // Ausgang erst nach dem Laden holen, damit die Seite nicht gebremst wird: Text der gezeigten Fassung aus dem Speicher.
   function los() {
     setTimeout(function () {
-      text("force-cache").then(function (h) { basisText = h; pruefen(true); });
+      basis().then(function (h) { basisText = h; pruefen(true); });
     }, 1500);
   }
   if (document.readyState === "complete") los();
